@@ -39,6 +39,12 @@ abstract final class AppSizes {
   /// Single-column flows (onboarding, sheets) stay this wide on tablets/web.
   static const double formMaxWidth = 480;
 
+  /// Single-column content pages (Home, timetable) on wide screens.
+  static const double columnMaxWidth = 640;
+
+  /// The "next" pill and other small badges.
+  static const double badgeHeight = 20;
+
   /// Big icon tile at the top of a flow step.
   static const double heroIcon = 88;
   static const double heroIconGlyph = 44;

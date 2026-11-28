@@ -40,3 +40,28 @@ class PrayerSchedule {
     return null;
   }
 }
+
+/// Today's and tomorrow's schedules, so "what comes next" works across
+/// midnight (after Iftar the countdown moves to tomorrow's Sehri).
+class DaySchedules {
+  const DaySchedules({required this.today, required this.tomorrow});
+
+  final PrayerSchedule today;
+  final PrayerSchedule tomorrow;
+
+  ({FastingEvent event, DateTime at}) nextFastingEvent(DateTime now) =>
+      today.nextFastingEvent(now) ??
+      (event: FastingEvent.sehriEnd, at: tomorrow.sehriEnd);
+
+  /// The day whose Sehri and Iftar matter now: today until Iftar, then
+  /// tomorrow.
+  PrayerSchedule fastingDay(DateTime now) =>
+      today.nextFastingEvent(now) == null ? tomorrow : today;
+
+  /// The next of the five prayers; after Isha it is tomorrow's Fajr.
+  ({Prayer prayer, DateTime at}) nextPrayer(DateTime now) {
+    final prayer = today.nextPrayer(now);
+    if (prayer != null) return (prayer: prayer, at: today.times[prayer]!);
+    return (prayer: Prayer.fajr, at: tomorrow.times[Prayer.fajr]!);
+  }
+}

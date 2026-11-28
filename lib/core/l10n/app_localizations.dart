@@ -433,6 +433,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// No description provided for @hijriMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month, select, 1{Muharram} 2{Safar} 3{Rabi al-Awwal} 4{Rabi al-Thani} 5{Jumada al-Ula} 6{Jumada al-Akhirah} 7{Rajab} 8{Sha\'ban} 9{Ramadan} 10{Shawwal} 11{Dhu al-Qadah} 12{Dhu al-Hijjah} other{}}'**
+  String hijriMonth(String month);
+
+  /// No description provided for @hijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {month} {year}'**
+  String hijriDate(String day, String month, String year);
+
+  /// No description provided for @ramadanDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan {day}'**
+  String ramadanDay(String day);
+
+  /// No description provided for @nextPrayerIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer: {prayer}'**
+  String nextPrayerIs(String prayer);
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location: {district}'**
+  String changeLocation(String district);
+
+  /// No description provided for @fullTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Full timetable'**
+  String get fullTimetable;
+
+  /// No description provided for @ramadanTimetableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan timetable {year}'**
+  String ramadanTimetableTitle(String year);
+
+  /// No description provided for @districtName.
+  ///
+  /// In en, this message translates to:
+  /// **'{district} district'**
+  String districtName(String district);
+
+  /// No description provided for @ashraMercy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercy'**
+  String get ashraMercy;
+
+  /// No description provided for @ashraForgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness'**
+  String get ashraForgiveness;
+
+  /// No description provided for @ashraSalvation.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvation'**
+  String get ashraSalvation;
+
+  /// No description provided for @ashraRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to}'**
+  String ashraRange(String from, String to);
+
+  /// No description provided for @columnFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get columnFast;
+
+  /// No description provided for @columnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get columnDate;
+
+  /// No description provided for @columnSehri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sehri'**
+  String get columnSehri;
+
+  /// No description provided for @moonSightingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.'**
+  String get moonSightingNote;
+
+  /// No description provided for @timeWithPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} {period}'**
+  String timeWithPeriod(String time, String period);
+
+  /// No description provided for @periodAm.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get periodAm;
+
+  /// No description provided for @periodPm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get periodPm;
+
+  /// No description provided for @periodDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'dawn'**
+  String get periodDawn;
+
+  /// No description provided for @periodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'morning'**
+  String get periodMorning;
+
+  /// No description provided for @periodNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'noon'**
+  String get periodNoon;
+
+  /// No description provided for @periodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'afternoon'**
+  String get periodAfternoon;
+
+  /// No description provided for @periodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'evening'**
+  String get periodEvening;
+
+  /// No description provided for @periodNight.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get periodNight;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
 }
 
 class _AppLocalizationsDelegate

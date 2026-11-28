@@ -157,6 +157,15 @@ district (default Dhaka) drives prayer times; "use current location" (GPS,
 coarse only) picks the nearest district, or explains why it couldn't.
 Adjustments are zero until Remote Config offsets arrive (week 2).
 
+Home shows the Hijri date, civil date, district, a live countdown (Ramadan:
+Sehri/Iftar, rolling to tomorrow's Sehri after Iftar; otherwise the next
+prayer) and today's prayers; "Full timetable" opens the 30-day Ramadan
+timetable (`/timetable`, three ashra tabs). Dates come from `core/calendar/`:
+tabular Hijri calendar + a day offset (built-in default −1 for Bangladesh),
+and the Ramadan start is derived from it (1448 → 9 Feb 2027) — both become
+Remote Config values in week 2. Not built yet: compact (iPhone SE) and
+tablet/desktop Home variants, district chip → Settings.
+
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
 for offsets and FCM topics) and `core/settings/` (`AppSettings` in
@@ -581,3 +590,5 @@ moderation for Group Khatm.
 | 2026-11-29 | District coordinates from nuhil/bangladesh-geocode (MIT, credited in the JSON); district slug = Remote Config / FCM key |
 | 2026-11-29 | App-wide settings and district data live in `core/`; onboarding requires an explicit district choice (no preselection) |
 | 2026-11-29 | GPS via `geolocator` behind `core/platform/location/`; coarse permission only; GPS maps to the nearest district (≤100 km from its HQ, else "outside Bangladesh") — only the district id is stored |
+| 2026-11-29 | Hijri date = tabular calendar + `hijri_offset` (default −1 for Bangladesh: matches 1 Ramadan 19 Feb 2026 and Eid 21 Mar 2026); Ramadan start derived from it (default 9 Feb 2027) until Remote Config |
+| 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |

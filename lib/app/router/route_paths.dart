@@ -2,6 +2,7 @@
 /// never with a typed string.
 abstract final class RoutePaths {
   static const String home = '/';
+  static const String timetable = '/timetable';
   static const String quran = '/quran';
   static const String tracker = '/tracker';
   static const String duas = '/duas';

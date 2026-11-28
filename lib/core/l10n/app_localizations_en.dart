@@ -188,4 +188,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String hijriMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Muharram',
+      '2': 'Safar',
+      '3': 'Rabi al-Awwal',
+      '4': 'Rabi al-Thani',
+      '5': 'Jumada al-Ula',
+      '6': 'Jumada al-Akhirah',
+      '7': 'Rajab',
+      '8': 'Sha\'ban',
+      '9': 'Ramadan',
+      '10': 'Shawwal',
+      '11': 'Dhu al-Qadah',
+      '12': 'Dhu al-Hijjah',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hijriDate(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String ramadanDay(String day) {
+    return 'Ramadan $day';
+  }
+
+  @override
+  String nextPrayerIs(String prayer) {
+    return 'Next prayer: $prayer';
+  }
+
+  @override
+  String changeLocation(String district) {
+    return 'Location: $district';
+  }
+
+  @override
+  String get fullTimetable => 'Full timetable';
+
+  @override
+  String ramadanTimetableTitle(String year) {
+    return 'Ramadan timetable $year';
+  }
+
+  @override
+  String districtName(String district) {
+    return '$district district';
+  }
+
+  @override
+  String get ashraMercy => 'Mercy';
+
+  @override
+  String get ashraForgiveness => 'Forgiveness';
+
+  @override
+  String get ashraSalvation => 'Salvation';
+
+  @override
+  String ashraRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get columnFast => 'Fast';
+
+  @override
+  String get columnDate => 'Date';
+
+  @override
+  String get columnSehri => 'Sehri';
+
+  @override
+  String get moonSightingNote =>
+      'Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.';
+
+  @override
+  String timeWithPeriod(String time, String period) {
+    return '$time $period';
+  }
+
+  @override
+  String get periodAm => 'AM';
+
+  @override
+  String get periodPm => 'PM';
+
+  @override
+  String get periodDawn => 'dawn';
+
+  @override
+  String get periodMorning => 'morning';
+
+  @override
+  String get periodNoon => 'noon';
+
+  @override
+  String get periodAfternoon => 'afternoon';
+
+  @override
+  String get periodEvening => 'evening';
+
+  @override
+  String get periodNight => 'night';
+
+  @override
+  String get today => 'Today';
 }

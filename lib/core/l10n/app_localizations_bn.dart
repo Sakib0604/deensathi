@@ -188,4 +188,116 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notNow => 'এখন না';
+
+  @override
+  String hijriMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'মুহাররম',
+      '2': 'সফর',
+      '3': 'রবিউল আউয়াল',
+      '4': 'রবিউস সানি',
+      '5': 'জমাদিউল আউয়াল',
+      '6': 'জমাদিউস সানি',
+      '7': 'রজব',
+      '8': 'শাবান',
+      '9': 'রমজান',
+      '10': 'শাওয়াল',
+      '11': 'জিলকদ',
+      '12': 'জিলহজ',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hijriDate(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String ramadanDay(String day) {
+    return '$day রমজান';
+  }
+
+  @override
+  String nextPrayerIs(String prayer) {
+    return 'পরবর্তী নামাজ: $prayer';
+  }
+
+  @override
+  String changeLocation(String district) {
+    return 'লোকেশন: $district';
+  }
+
+  @override
+  String get fullTimetable => 'পুরো সময়সূচি';
+
+  @override
+  String ramadanTimetableTitle(String year) {
+    return 'রমজান সময়সূচি $year';
+  }
+
+  @override
+  String districtName(String district) {
+    return '$district জেলা';
+  }
+
+  @override
+  String get ashraMercy => 'রহমত';
+
+  @override
+  String get ashraForgiveness => 'মাগফিরাত';
+
+  @override
+  String get ashraSalvation => 'নাজাত';
+
+  @override
+  String ashraRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get columnFast => 'রোজা';
+
+  @override
+  String get columnDate => 'তারিখ';
+
+  @override
+  String get columnSehri => 'সেহরি';
+
+  @override
+  String get moonSightingNote =>
+      'চাঁদ দেখার উপর নির্ভর করে রমজান এক দিন আগে-পরে শুরু হতে পারে। ঘোষণা এলে সময়সূচি নিজে থেকেই ঠিক হয়ে যাবে।';
+
+  @override
+  String timeWithPeriod(String time, String period) {
+    return '$period $time';
+  }
+
+  @override
+  String get periodAm => 'পূর্বাহ্ণ';
+
+  @override
+  String get periodPm => 'অপরাহ্ণ';
+
+  @override
+  String get periodDawn => 'ভোর';
+
+  @override
+  String get periodMorning => 'সকাল';
+
+  @override
+  String get periodNoon => 'দুপুর';
+
+  @override
+  String get periodAfternoon => 'বিকাল';
+
+  @override
+  String get periodEvening => 'সন্ধ্যা';
+
+  @override
+  String get periodNight => 'রাত';
+
+  @override
+  String get today => 'আজ';
 }
