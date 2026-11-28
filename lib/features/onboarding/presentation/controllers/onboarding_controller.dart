@@ -1,10 +1,20 @@
+import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum OnboardingStep { language, location, reminders }
+
+/// Why "use current location" didn't pick a district.
+enum LocationIssue {
+  permissionDenied,
+  serviceDisabled,
+  outsideBangladesh,
+  failed,
+}
 
 class OnboardingState {
   const OnboardingState({
@@ -13,6 +23,9 @@ class OnboardingState {
     this.query = '',
     this.districtId,
     this.isFinishing = false,
+    this.isLocating = false,
+    this.locatedDistrictId,
+    this.locationIssue,
   });
 
   /// Steps shown on this platform (no reminders step on web).
@@ -21,23 +34,50 @@ class OnboardingState {
   final String query;
   final String? districtId;
   final bool isFinishing;
+  final bool isLocating;
+
+  /// Set when GPS found the district (shown as a confirmation).
+  final String? locatedDistrictId;
+  final LocationIssue? locationIssue;
 
   int get stepNumber => steps.indexOf(step) + 1;
   int get stepCount => steps.length;
   bool get canGoBack => stepNumber > 1;
   bool get canLeaveLocation => districtId != null;
 
+  /// GPS found the district that is still selected.
+  bool get isSelectedFromLocation =>
+      locatedDistrictId != null && locatedDistrictId == districtId;
+
   OnboardingState copyWith({
     OnboardingStep? step,
     String? query,
     String? districtId,
     bool? isFinishing,
+    bool? isLocating,
   }) => OnboardingState(
     steps: steps,
     step: step ?? this.step,
     query: query ?? this.query,
     districtId: districtId ?? this.districtId,
     isFinishing: isFinishing ?? this.isFinishing,
+    isLocating: isLocating ?? this.isLocating,
+    locatedDistrictId: locatedDistrictId,
+    locationIssue: locationIssue,
+  );
+
+  /// The outcome of a GPS attempt replaces the previous one.
+  OnboardingState withLocationResult({
+    String? districtId,
+    LocationIssue? issue,
+  }) => OnboardingState(
+    steps: steps,
+    step: step,
+    query: query,
+    districtId: districtId ?? this.districtId,
+    isFinishing: isFinishing,
+    locatedDistrictId: districtId,
+    locationIssue: issue,
   );
 }
 
@@ -66,6 +106,31 @@ class OnboardingController extends Notifier<OnboardingState> {
   void search(String query) => state = state.copyWith(query: query);
 
   void chooseDistrict(String id) => state = state.copyWith(districtId: id);
+
+  /// GPS → nearest district. Leaves the manual list as the fallback.
+  Future<void> useCurrentLocation() async {
+    if (state.isLocating) return;
+    state = state.copyWith(isLocating: true);
+    final result = await ref
+        .read(deviceLocationServiceProvider)
+        .currentPosition();
+    state = result.fold(
+      onOk: (point) {
+        final district = ref.read(districtsProvider).nearestTo(point);
+        return district == null
+            ? state.withLocationResult(issue: LocationIssue.outsideBangladesh)
+            : state.withLocationResult(districtId: district.id);
+      },
+      onErr: (failure) => state.withLocationResult(
+        issue: switch (failure.type) {
+          FailureType.locationPermissionDenied =>
+            LocationIssue.permissionDenied,
+          FailureType.locationServiceDisabled => LocationIssue.serviceDisabled,
+          _ => LocationIssue.failed,
+        },
+      ),
+    );
+  }
 
   void next() {
     if (state.step == OnboardingStep.location) {
@@ -125,4 +190,13 @@ final onboardingDistrictsProvider = Provider.autoDispose<List<District>>((ref) {
     appSettingsProvider.select((s) => s.languageCode == 'bn'),
   );
   return ref.watch(districtsProvider).search(query, bangla: bangla);
+});
+
+/// The district GPS found, while it is still the selection.
+final onboardingLocatedDistrictProvider = Provider.autoDispose<District?>((
+  ref,
+) {
+  final state = ref.watch(onboardingControllerProvider);
+  if (!state.isSelectedFromLocation) return null;
+  return ref.watch(districtsProvider).byId(state.locatedDistrictId);
 });

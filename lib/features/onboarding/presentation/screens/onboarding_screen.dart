@@ -1,8 +1,10 @@
+import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/features/onboarding/presentation/controllers/onboarding_controller.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/language_step.dart';
+import 'package:deensathi/features/onboarding/presentation/widgets/locate_me_section.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/location_step.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/onboarding_header.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/reminders_step.dart';
@@ -75,6 +77,14 @@ class _StepBody extends ConsumerWidget {
         onNext: state.canLeaveLocation && !state.isFinishing
             ? controller.next
             : null,
+        locateMe: LocateMeSection(
+          isLocating: state.isLocating,
+          foundDistrictName: ref
+              .watch(onboardingLocatedDistrictProvider)
+              ?.name(bangla: context.isBangla),
+          issue: state.locationIssue,
+          onLocate: controller.useCurrentLocation,
+        ),
       ),
       OnboardingStep.reminders => RemindersStep(
         isBusy: state.isFinishing,

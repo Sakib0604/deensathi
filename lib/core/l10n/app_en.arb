@@ -48,6 +48,20 @@
   "getStarted": "Get started",
   "chooseAreaTitle": "Choose your area",
   "chooseAreaBody": "We need your district to show accurate Sehri, Iftar and prayer times.",
+  "useCurrentLocation": "Use current location",
+  "orSearchDistrict": "or search for your district",
+  "locationFound": "Your district: {district}",
+  "@locationFound": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDenied": "Location permission wasn't given. Choose your district below.",
+  "locationDisabled": "Location is turned off. Turn it on, or choose your district below.",
+  "locationOutsideBangladesh": "You seem to be outside Bangladesh. For now, choose a district below.",
+  "locationFailed": "Couldn't get your location. Try again or choose your district below.",
   "districtSearchLabel": "District name",
   "districtSearchHint": "e.g. Dhaka, Sylhet",
   "noDistrictFound": "No district found",

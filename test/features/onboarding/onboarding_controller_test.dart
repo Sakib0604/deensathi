@@ -1,4 +1,8 @@
+import 'package:deensathi/core/error/app_failure.dart';
+import 'package:deensathi/core/error/result.dart';
+import 'package:deensathi/core/location/geo_point.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/onboarding/presentation/controllers/onboarding_controller.dart';
@@ -9,15 +13,19 @@ import '../../support/fakes.dart';
 
 void main() {
   late InMemorySettingsRepository settings;
+  late FakeDeviceLocationService gps;
 
   Future<ProviderContainer> containerWith(
-    FakeNotificationService notifications,
-  ) async {
+    FakeNotificationService notifications, {
+    Result<GeoPoint> position = const Ok(GeoPoint(24.90, 91.87)),
+  }) async {
     settings = InMemorySettingsRepository();
+    gps = FakeDeviceLocationService(position);
     final container = ProviderContainer(
       overrides: [
         settingsRepositoryProvider.overrideWithValue(settings),
         notificationServiceProvider.overrideWithValue(notifications),
+        deviceLocationServiceProvider.overrideWithValue(gps),
         districtsProvider.overrideWithValue(await loadBundledDistricts()),
       ],
     );
@@ -119,5 +127,66 @@ void main() {
     expect(stateOf(c).canGoBack, isFalse);
     controllerOf(c).back();
     expect(stateOf(c).step, OnboardingStep.language);
+  });
+
+  group('use current location', () {
+    test('selects the nearest district and confirms it', () async {
+      final c = await containerWith(FakeNotificationService());
+      await controllerOf(c).useCurrentLocation();
+      expect(stateOf(c).districtId, 'sylhet');
+      expect(stateOf(c).canLeaveLocation, isTrue);
+      expect(c.read(onboardingLocatedDistrictProvider)?.id, 'sylhet');
+      expect(stateOf(c).locationIssue, isNull);
+      expect(stateOf(c).isLocating, isFalse);
+    });
+
+    test('a manual pick afterwards hides the GPS confirmation', () async {
+      final c = await containerWith(FakeNotificationService());
+      await controllerOf(c).useCurrentLocation();
+      controllerOf(c).chooseDistrict('dhaka');
+      expect(c.read(onboardingLocatedDistrictProvider), isNull);
+    });
+
+    test('maps each failure to a reason and keeps the choice', () async {
+      final cases = {
+        FailureType.locationPermissionDenied: LocationIssue.permissionDenied,
+        FailureType.locationServiceDisabled: LocationIssue.serviceDisabled,
+        FailureType.timeout: LocationIssue.failed,
+        FailureType.unknown: LocationIssue.failed,
+      };
+      for (final entry in cases.entries) {
+        final c = await containerWith(
+          FakeNotificationService(),
+          position: Err(AppFailure(entry.key)),
+        );
+        controllerOf(c).chooseDistrict('khulna');
+        await controllerOf(c).useCurrentLocation();
+        expect(stateOf(c).locationIssue, entry.value, reason: '${entry.key}');
+        expect(stateOf(c).districtId, 'khulna');
+      }
+    });
+
+    test('outside Bangladesh selects nothing', () async {
+      final c = await containerWith(
+        FakeNotificationService(),
+        position: const Ok(GeoPoint(51.51, -0.13)),
+      );
+      await controllerOf(c).useCurrentLocation();
+      expect(stateOf(c).locationIssue, LocationIssue.outsideBangladesh);
+      expect(stateOf(c).districtId, isNull);
+    });
+
+    test('a later success clears an earlier problem', () async {
+      final c = await containerWith(
+        FakeNotificationService(),
+        position: const Err(AppFailure(FailureType.timeout)),
+      );
+      await controllerOf(c).useCurrentLocation();
+      expect(stateOf(c).locationIssue, LocationIssue.failed);
+      gps.result = const Ok(GeoPoint(23.78, 90.40));
+      await controllerOf(c).useCurrentLocation();
+      expect(stateOf(c).locationIssue, isNull);
+      expect(stateOf(c).districtId, 'dhaka');
+    });
   });
 }

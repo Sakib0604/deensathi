@@ -128,6 +128,33 @@ class AppLocalizationsBn extends AppLocalizations {
       'সঠিক সেহরি, ইফতার ও নামাজের সময় দেখাতে আপনার জেলা দরকার।';
 
   @override
+  String get useCurrentLocation => 'বর্তমান লোকেশন ব্যবহার করুন';
+
+  @override
+  String get orSearchDistrict => 'অথবা জেলা খুঁজুন';
+
+  @override
+  String locationFound(String district) {
+    return 'আপনার জেলা: $district';
+  }
+
+  @override
+  String get locationDenied =>
+      'লোকেশনের অনুমতি পাওয়া যায়নি। নিচে থেকে জেলা বেছে নিন।';
+
+  @override
+  String get locationDisabled =>
+      'ফোনের লোকেশন বন্ধ আছে। চালু করুন অথবা নিচে থেকে জেলা বেছে নিন।';
+
+  @override
+  String get locationOutsideBangladesh =>
+      'আপনি বাংলাদেশের বাইরে আছেন মনে হচ্ছে। আপাতত নিচে থেকে একটি জেলা বেছে নিন।';
+
+  @override
+  String get locationFailed =>
+      'লোকেশন পাওয়া যায়নি। আবার চেষ্টা করুন বা নিচে থেকে জেলা বেছে নিন।';
+
+  @override
   String get districtSearchLabel => 'জেলার নাম';
 
   @override

@@ -326,6 +326,48 @@ abstract class AppLocalizations {
   /// **'We need your district to show accurate Sehri, Iftar and prayer times.'**
   String get chooseAreaBody;
 
+  /// No description provided for @useCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location'**
+  String get useCurrentLocation;
+
+  /// No description provided for @orSearchDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'or search for your district'**
+  String get orSearchDistrict;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district: {district}'**
+  String locationFound(String district);
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission wasn\'t given. Choose your district below.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off. Turn it on, or choose your district below.'**
+  String get locationDisabled;
+
+  /// No description provided for @locationOutsideBangladesh.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be outside Bangladesh. For now, choose a district below.'**
+  String get locationOutsideBangladesh;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Try again or choose your district below.'**
+  String get locationFailed;
+
   /// No description provided for @districtSearchLabel.
   ///
   /// In en, this message translates to:
