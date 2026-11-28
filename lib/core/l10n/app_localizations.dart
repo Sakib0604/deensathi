@@ -241,6 +241,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorGeneric;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @onboardingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingProgress(String current, String total);
+
+  /// No description provided for @welcomeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu Alaikum'**
+  String get welcomeGreeting;
+
+  /// No description provided for @chooseLanguagePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'ভাষা বেছে নিন · Choose your language'**
+  String get chooseLanguagePrompt;
+
+  /// No description provided for @languageBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'বাংলা'**
+  String get languageBangla;
+
+  /// No description provided for @languageBanglaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'পুরো অ্যাপ বাংলায়'**
+  String get languageBanglaHint;
+
+  /// No description provided for @languageBanglaInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'অ'**
+  String get languageBanglaInitial;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageEnglishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole app in English'**
+  String get languageEnglishHint;
+
+  /// No description provided for @languageEnglishInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get languageEnglishInitial;
+
+  /// No description provided for @changeLaterInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings'**
+  String get changeLaterInSettings;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @chooseAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your area'**
+  String get chooseAreaTitle;
+
+  /// No description provided for @chooseAreaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We need your district to show accurate Sehri, Iftar and prayer times.'**
+  String get chooseAreaBody;
+
+  /// No description provided for @districtSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'District name'**
+  String get districtSearchLabel;
+
+  /// No description provided for @districtSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dhaka, Sylhet'**
+  String get districtSearchHint;
+
+  /// No description provided for @noDistrictFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No district found'**
+  String get noDistrictFound;
+
+  /// No description provided for @locationPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location stays on this phone. We never send it anywhere.'**
+  String get locationPrivacy;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss Sehri or Iftar'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders work without internet. You can change when they come in Settings.'**
+  String get remindersBody;
+
+  /// No description provided for @reminderBeforeSehri.
+  ///
+  /// In en, this message translates to:
+  /// **'30 minutes before Sehri ends'**
+  String get reminderBeforeSehri;
+
+  /// No description provided for @reminderBeforeIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes before Iftar'**
+  String get reminderBeforeIftar;
+
+  /// No description provided for @reminderPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Five daily prayers (optional)'**
+  String get reminderPrayers;
+
+  /// No description provided for @enableReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get enableReminders;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
 }
 
 class _AppLocalizationsDelegate
