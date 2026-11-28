@@ -42,6 +42,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+
+  firebase_core: ^5.1.0
   adhan_dart: ^2.0.2
 
 dev_dependencies:
