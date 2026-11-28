@@ -52,6 +52,24 @@ class RamadanPeriod {
     return null;
   }
 
+  /// Largest difference accepted between an announced and a calculated
+  /// start.
+  static const int maxStartShiftDays = 3;
+
+  /// This Ramadan starting on [announced] instead, if it is a plausible
+  /// correction; otherwise unchanged.
+  RamadanPeriod withAnnouncedStart(DateTime? announced) {
+    if (announced == null) return this;
+    final day = _dateOnly(announced);
+    final shift = DateTime.utc(
+      day.year,
+      day.month,
+      day.day,
+    ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+    if (shift.abs() > maxStartShiftDays) return this;
+    return RamadanPeriod(hijriYear: hijriYear, start: day);
+  }
+
   /// Ashra (ten-day part) 0, 1 or 2 for a 1-based day.
   static int ashraOf(int day) => ((day - 1) ~/ 10).clamp(0, 2);
 

@@ -162,8 +162,16 @@ Sehri/Iftar, rolling to tomorrow's Sehri after Iftar; otherwise the next
 prayer) and today's prayers; "Full timetable" opens the 30-day Ramadan
 timetable (`/timetable`, three ashra tabs). Dates come from `core/calendar/`:
 tabular Hijri calendar + a day offset (built-in default −1 for Bangladesh),
-and the Ramadan start is derived from it (1448 → 9 Feb 2027) — both become
-Remote Config values in week 2. Not built yet: compact (iPhone SE) and
+and the Ramadan start is derived from it (1448 → 9 Feb 2027).
+
+Remote Config is connected: `core/config/` — `AppFlags` (validated values with
+safe built-in defaults), `FeatureFlags` (the only reader; live updates), and
+the Firebase source started in `bootstrap()` (fetch in the background; 1 min
+interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
+`ramadan_start_bd` (accepted only within 3 days of the calculated start) and
+`district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
+parameter; a test keeps it equal to the app's defaults. Feature switches exist
+but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
 tablet/desktop Home variants, district chip → Settings.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
@@ -174,8 +182,8 @@ in `bootstrap()` before the first frame.
 
 Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
 the flavor's `firebase_options_<flavor>.dart`; Android reads
-`android/app/src/<flavor>/google-services.json`. No Firebase service (Crashlytics,
-Remote Config, FCM…) is used yet. To regenerate, run `flutterfire configure`
+`android/app/src/<flavor>/google-services.json`. Remote Config is in use;
+Crashlytics and FCM are not yet. To regenerate, run `flutterfire configure`
 with the project IDs from section 1.
 
 Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
@@ -592,3 +600,4 @@ moderation for Group Khatm.
 | 2026-11-29 | GPS via `geolocator` behind `core/platform/location/`; coarse permission only; GPS maps to the nearest district (≤100 km from its HQ, else "outside Bangladesh") — only the district id is stored |
 | 2026-11-29 | Hijri date = tabular calendar + `hijri_offset` (default −1 for Bangladesh: matches 1 Ramadan 19 Feb 2026 and Eid 21 Mar 2026); Ramadan start derived from it (default 9 Feb 2027) until Remote Config |
 | 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |
+| 2026-11-29 | Remote Config parameter names fixed in `FlagKeys` + `firebase/remoteconfig.template.json`; invalid values fall back to defaults; a district offset entry with any invalid value is ignored whole; announced Ramadan start must be within 3 days of the calculated one |

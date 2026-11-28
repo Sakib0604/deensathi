@@ -103,7 +103,12 @@ void main() {
   test('provider builds the adhan repository for the chosen location', () {
     const chittagong = PrayerLocation(latitude: 22.3569, longitude: 91.7832);
     final container = ProviderContainer(
-      overrides: [prayerLocationProvider.overrideWithValue(chittagong)],
+      overrides: [
+        prayerLocationProvider.overrideWithValue(chittagong),
+        prayerCalculationSettingsProvider.overrideWithValue(
+          const PrayerCalculationSettings.bangladesh(),
+        ),
+      ],
     );
     addTearDown(container.dispose);
 
