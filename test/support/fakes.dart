@@ -1,13 +1,18 @@
 import 'dart:io';
 
+import 'package:deensathi/core/calendar/calendar_providers.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/geo_point.dart';
+import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
 import 'package:deensathi/core/settings/app_settings.dart';
+import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/settings/settings_repository.dart';
+import 'package:deensathi/core/utils/clock_provider.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// The real bundled district file, read from disk.
 Future<List<District>> loadBundledDistricts() async {
@@ -71,4 +76,27 @@ class FakeDeviceLocationService implements DeviceLocationService {
     calls++;
     return result;
   }
+}
+
+/// Overrides for a fixed moment and district, using the real calculator.
+Future<List<Override>> fixedDayOverrides(
+  DateTime now, {
+  String districtId = 'dhaka',
+  String language = 'bn',
+}) async {
+  final districts = await loadBundledDistricts();
+  return [
+    clockProvider.overrideWith((ref) => Stream.value(now)),
+    todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
+    districtsProvider.overrideWithValue(districts),
+    settingsRepositoryProvider.overrideWithValue(
+      InMemorySettingsRepository(
+        AppSettings(
+          languageCode: language,
+          districtId: districtId,
+          hasOnboarded: true,
+        ),
+      ),
+    ),
+  ];
 }

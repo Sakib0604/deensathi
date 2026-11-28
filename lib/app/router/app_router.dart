@@ -5,6 +5,7 @@ import 'package:deensathi/features/duas/presentation/screens/duas_screen.dart';
 import 'package:deensathi/features/home/presentation/screens/home_screen.dart';
 import 'package:deensathi/features/more/presentation/screens/more_screen.dart';
 import 'package:deensathi/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:deensathi/features/prayer_times/presentation/screens/timetable_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
 import 'package:deensathi/features/tracker/presentation/screens/tracker_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -56,6 +57,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.home,
                 builder: (context, state) => const HomeScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.timetable,
+                builder: (context, state) => const TimetableScreen(),
               ),
             ],
           ),

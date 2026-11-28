@@ -72,5 +72,106 @@
   "reminderBeforeIftar": "10 minutes before Iftar",
   "reminderPrayers": "Five daily prayers (optional)",
   "enableReminders": "Turn on reminders",
-  "notNow": "Not now"
+  "notNow": "Not now",
+  "hijriMonth": "{month, select, 1{Muharram} 2{Safar} 3{Rabi al-Awwal} 4{Rabi al-Thani} 5{Jumada al-Ula} 6{Jumada al-Akhirah} 7{Rajab} 8{Sha'ban} 9{Ramadan} 10{Shawwal} 11{Dhu al-Qadah} 12{Dhu al-Hijjah} other{}}",
+  "@hijriMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriDate": "{day} {month} {year}",
+  "@hijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanDay": "Ramadan {day}",
+  "@ramadanDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPrayerIs": "Next prayer: {prayer}",
+  "@nextPrayerIs": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "changeLocation": "Location: {district}",
+  "@changeLocation": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "fullTimetable": "Full timetable",
+  "ramadanTimetableTitle": "Ramadan timetable {year}",
+  "@ramadanTimetableTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "districtName": "{district} district",
+  "@districtName": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "ashraMercy": "Mercy",
+  "ashraForgiveness": "Forgiveness",
+  "ashraSalvation": "Salvation",
+  "ashraRange": "{from}–{to}",
+  "@ashraRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "columnFast": "Fast",
+  "columnDate": "Date",
+  "columnSehri": "Sehri",
+  "moonSightingNote": "Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.",
+  "timeWithPeriod": "{time} {period}",
+  "@timeWithPeriod": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "periodAm": "AM",
+  "periodPm": "PM",
+  "periodDawn": "dawn",
+  "periodMorning": "morning",
+  "periodNoon": "noon",
+  "periodAfternoon": "afternoon",
+  "periodEvening": "evening",
+  "periodNight": "night",
+  "today": "Today"
 }
