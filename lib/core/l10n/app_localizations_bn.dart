@@ -81,4 +81,84 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get back => 'পিছনে';
+
+  @override
+  String onboardingProgress(String current, String total) {
+    return 'ধাপ $current, মোট $total';
+  }
+
+  @override
+  String get welcomeGreeting => 'আসসালামু আলাইকুম';
+
+  @override
+  String get chooseLanguagePrompt => 'ভাষা বেছে নিন · Choose your language';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaHint => 'পুরো অ্যাপ বাংলায়';
+
+  @override
+  String get languageBanglaInitial => 'অ';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishHint => 'Whole app in English';
+
+  @override
+  String get languageEnglishInitial => 'A';
+
+  @override
+  String get changeLaterInSettings => 'পরে সেটিংস থেকে বদলানো যাবে';
+
+  @override
+  String get getStarted => 'শুরু করুন';
+
+  @override
+  String get chooseAreaTitle => 'আপনার এলাকা বেছে নিন';
+
+  @override
+  String get chooseAreaBody =>
+      'সঠিক সেহরি, ইফতার ও নামাজের সময় দেখাতে আপনার জেলা দরকার।';
+
+  @override
+  String get districtSearchLabel => 'জেলার নাম';
+
+  @override
+  String get districtSearchHint => 'যেমন: ঢাকা, সিলেট';
+
+  @override
+  String get noDistrictFound => 'কোনো জেলা পাওয়া যায়নি';
+
+  @override
+  String get locationPrivacy =>
+      'আপনার লোকেশন শুধু এই ফোনেই থাকে। আমরা কোথাও পাঠাই না।';
+
+  @override
+  String get remindersTitle => 'সেহরি-ইফতার মিস হবে না';
+
+  @override
+  String get remindersBody =>
+      'ইন্টারনেট ছাড়াও রিমাইন্ডার আসবে। কখন আসবে, পরে সেটিংসে বদলাতে পারবেন।';
+
+  @override
+  String get reminderBeforeSehri => 'সেহরি শেষের ৩০ মিনিট আগে';
+
+  @override
+  String get reminderBeforeIftar => 'ইফতারের ১০ মিনিট আগে';
+
+  @override
+  String get reminderPrayers => 'পাঁচ ওয়াক্ত নামাজ (ঐচ্ছিক)';
+
+  @override
+  String get enableReminders => 'রিমাইন্ডার চালু করুন';
+
+  @override
+  String get notNow => 'এখন না';
 }

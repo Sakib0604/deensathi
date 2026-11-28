@@ -7,6 +7,9 @@ abstract final class RoutePaths {
   static const String duas = '/duas';
   static const String more = '/more';
 
+  /// First-run flow: language → location → reminders.
+  static const String welcome = '/welcome';
+
   // Added in later weeks:
   // static String join(String code) => '/join/$code';
 }

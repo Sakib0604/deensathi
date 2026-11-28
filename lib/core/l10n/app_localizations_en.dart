@@ -81,4 +81,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String onboardingProgress(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get welcomeGreeting => 'Assalamu Alaikum';
+
+  @override
+  String get chooseLanguagePrompt => 'ভাষা বেছে নিন · Choose your language';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaHint => 'পুরো অ্যাপ বাংলায়';
+
+  @override
+  String get languageBanglaInitial => 'অ';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishHint => 'Whole app in English';
+
+  @override
+  String get languageEnglishInitial => 'A';
+
+  @override
+  String get changeLaterInSettings => 'You can change this later in Settings';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get chooseAreaTitle => 'Choose your area';
+
+  @override
+  String get chooseAreaBody =>
+      'We need your district to show accurate Sehri, Iftar and prayer times.';
+
+  @override
+  String get districtSearchLabel => 'District name';
+
+  @override
+  String get districtSearchHint => 'e.g. Dhaka, Sylhet';
+
+  @override
+  String get noDistrictFound => 'No district found';
+
+  @override
+  String get locationPrivacy =>
+      'Your location stays on this phone. We never send it anywhere.';
+
+  @override
+  String get remindersTitle => 'Never miss Sehri or Iftar';
+
+  @override
+  String get remindersBody =>
+      'Reminders work without internet. You can change when they come in Settings.';
+
+  @override
+  String get reminderBeforeSehri => '30 minutes before Sehri ends';
+
+  @override
+  String get reminderBeforeIftar => '10 minutes before Iftar';
+
+  @override
+  String get reminderPrayers => 'Five daily prayers (optional)';
+
+  @override
+  String get enableReminders => 'Turn on reminders';
+
+  @override
+  String get notNow => 'Not now';
 }

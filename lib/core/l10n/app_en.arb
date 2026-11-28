@@ -23,5 +23,40 @@
   "errorNoInternet": "No internet connection. Check your connection and try again.",
   "errorTimeout": "This is taking too long. Try again.",
   "errorServerBusy": "It's very busy right now. Try again in a little while.",
-  "errorGeneric": "Something went wrong. Try again."
+  "errorGeneric": "Something went wrong. Try again.",
+  "back": "Back",
+  "onboardingProgress": "Step {current} of {total}",
+  "@onboardingProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeGreeting": "Assalamu Alaikum",
+  "chooseLanguagePrompt": "ভাষা বেছে নিন · Choose your language",
+  "languageBangla": "বাংলা",
+  "languageBanglaHint": "পুরো অ্যাপ বাংলায়",
+  "languageBanglaInitial": "অ",
+  "languageEnglish": "English",
+  "languageEnglishHint": "Whole app in English",
+  "languageEnglishInitial": "A",
+  "changeLaterInSettings": "You can change this later in Settings",
+  "getStarted": "Get started",
+  "chooseAreaTitle": "Choose your area",
+  "chooseAreaBody": "We need your district to show accurate Sehri, Iftar and prayer times.",
+  "districtSearchLabel": "District name",
+  "districtSearchHint": "e.g. Dhaka, Sylhet",
+  "noDistrictFound": "No district found",
+  "locationPrivacy": "Your location stays on this phone. We never send it anywhere.",
+  "remindersTitle": "Never miss Sehri or Iftar",
+  "remindersBody": "Reminders work without internet. You can change when they come in Settings.",
+  "reminderBeforeSehri": "30 minutes before Sehri ends",
+  "reminderBeforeIftar": "10 minutes before Iftar",
+  "reminderPrayers": "Five daily prayers (optional)",
+  "enableReminders": "Turn on reminders",
+  "notNow": "Not now"
 }
