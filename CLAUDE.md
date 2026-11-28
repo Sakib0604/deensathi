@@ -27,8 +27,8 @@ this file in the same pull request and add a line to the Decision log at the end
 | Android application ID / iOS bundle ID | `com.studio71.deensathi` |
 | Staging application ID | `com.studio71.deensathi.staging` |
 | Dart package | `deensathi` (imports: `package:deensathi/...`) |
-| Firebase projects | `deen-sathi-staging`, `deen-sathi` (fallback `deen-sathi-app`) |
-| Public web address | `https://deen-sathi.web.app` (follows the prod project ID) |
+| Firebase projects | staging `deen-sathi-staging`, prod `deen-sathi-35833` (display name "Deen Sathi") |
+| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid) |
 | Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
 
 ### Key dates
@@ -154,10 +154,15 @@ responsive 5-tab shell, `NotificationService` interface (stubs), Android
 (**fixed sample times — must be replaced by the `adhan_dart` repository in week 1;
 never ship it**).
 
-Not set up yet: Firebase (`firebase_core` and the `firebase_options_*.dart`
-files are added in week 2 with Crashlytics/Remote Config; `bootstrap()` has the
-TODO) and the bundled fonts (Hind Siliguri, Amiri — files go in `assets/fonts/`,
-then declare them in `pubspec.yaml`; until then the system font is used).
+Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
+the flavor's `firebase_options_<flavor>.dart`; Android reads
+`android/app/src/<flavor>/google-services.json`. No Firebase service (Crashlytics,
+Remote Config, FCM…) is used yet. To regenerate, run `flutterfire configure`
+with the project IDs from section 1.
+
+Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
+`assets/fonts/`, then declare them in `pubspec.yaml`; until then the system
+font is used).
 
 ### Branches
 
@@ -218,7 +223,7 @@ content must be reviewed by a knowledgeable person before release.
 
 ## 6. Firebase
 
-Two projects (`deen-sathi-staging`, `deen-sathi`), Spark plan, Google Analytics
+Two projects (`deen-sathi-staging`, `deen-sathi-35833`), Spark plan, Google Analytics
 **off**. Android and web apps registered with the IDs in section 1. Each flavor
 has its own `google-services.json` in `android/app/src/<flavor>/`. Options files
 and JSON files are committed (public IDs); service account keys never are.
@@ -561,3 +566,5 @@ moderation for Group Khatm.
 | 2026-11-28 | Git flow: `main` (releases) ← `dev` (integration) ← feature branches; PRs target `dev` |
 | 2026-11-28 | Firebase deferred to week 2: the Day 1 skeleton runs without `firebase_core` |
 | 2026-11-28 | Flutter 3.38.6 pinned in CI; Riverpod 3, go_router 17, dio 5 |
+| 2026-11-29 | Prod Firebase project is `deen-sathi-35833` (`deen-sathi` was taken); public web address `deen-sathi-35833.web.app` |
+| 2026-11-29 | Firebase core connected ahead of week 2 (both flavors, Android + web) |
