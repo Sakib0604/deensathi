@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "645326995947",
+    "project_id": "deen-sathi-35833",
+    "storage_bucket": "deen-sathi-35833.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:645326995947:android:4872a463f58ba71ef959ae",
+        "android_client_info": {
+          "package_name": "com.studio71.deensathi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZXoJ1oPjeGKufasR7YzJxKzOVmo9G4fY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

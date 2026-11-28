@@ -1,0 +1,36 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "deen-sathi-staging",
+          "appId": "1:794863017725:android:d9cb99ce6f80a70286a894",
+          "fileOutput": "android/app/src/staging/google-services.json"
+        },
+        "buildConfigurations": {
+          "src/prod": {
+            "projectId": "deen-sathi-35833",
+            "appId": "1:645326995947:android:4872a463f58ba71ef959ae",
+            "fileOutput": "android/app/src/prod/google-services.json"
+          }
+        }
+      },
+      "dart": {
+        "lib/firebase_options_staging.dart": {
+          "projectId": "deen-sathi-staging",
+          "configurations": {
+            "android": "1:794863017725:android:d9cb99ce6f80a70286a894",
+            "web": "1:794863017725:web:fd212ecb84c4f55786a894"
+          }
+        },
+        "lib/firebase_options_prod.dart": {
+          "projectId": "deen-sathi-35833",
+          "configurations": {
+            "android": "1:645326995947:android:4872a463f58ba71ef959ae",
+            "web": "1:645326995947:web:8c5cbc27e21fdf01f959ae"
+          }
+        }
+      }
+    }
+  }
+}

@@ -49,16 +49,16 @@ Open pull requests into `dev`.
            weight: 700
    ```
 
-2. **Firebase (week 2).** `flutter pub add firebase_core`, then one options
-   file per flavor:
+## Firebase
 
-   ```bash
-   flutterfire configure --project=deen-sathi-staging --out=lib/firebase_options_staging.dart \
-     --platforms=android,web --android-package-name=com.studio71.deensathi.staging
-   flutterfire configure --project=deen-sathi --out=lib/firebase_options_prod.dart \
-     --platforms=android,web --android-package-name=com.studio71.deensathi
-   ```
+Staging uses `deen-sathi-staging`, prod uses `deen-sathi-35833`. Options files
+and `google-services.json` are committed (public IDs). To regenerate:
 
-   Move each `google-services.json` to `android/app/src/staging/` and
-   `android/app/src/prod/`, pass the options into `bootstrap()`, and call
-   `Firebase.initializeApp` there.
+```bash
+flutterfire configure --project=deen-sathi-staging --out=lib/firebase_options_staging.dart \
+  --platforms=android,web --android-package-name=com.studio71.deensathi.staging \
+  --android-out=android/app/src/staging/google-services.json
+flutterfire configure --project=deen-sathi-35833 --out=lib/firebase_options_prod.dart \
+  --platforms=android,web --android-package-name=com.studio71.deensathi \
+  --android-out=android/app/src/prod/google-services.json
+```
