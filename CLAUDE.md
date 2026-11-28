@@ -149,10 +149,11 @@ lib/
 
 The Day 1 skeleton from the starter: theme, shared widgets, `ApiClient`, l10n,
 responsive 5-tab shell, `NotificationService` interface (stubs), Android
-`staging`/`prod` flavors, and a Home screen showing the countdown from
-`PlaceholderPrayerTimesRepository`
-(**fixed sample times — must be replaced by the `adhan_dart` repository in week 1;
-never ship it**).
+`staging`/`prod` flavors, and a Home screen whose countdown and prayer list come
+from `AdhanPrayerTimesRepository` (Karachi, Hanafi, Sehri = Fajr, Iftar =
+Maghrib, per-prayer minute adjustments). Location is fixed to Dhaka until
+onboarding saves a district; adjustments are zero until Remote Config offsets
+arrive (week 2).
 
 Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
 the flavor's `firebase_options_<flavor>.dart`; Android reads
@@ -568,3 +569,4 @@ moderation for Group Khatm.
 | 2026-11-28 | Flutter 3.38.6 pinned in CI; Riverpod 3, go_router 17, dio 5 |
 | 2026-11-29 | Prod Firebase project is `deen-sathi-35833` (`deen-sathi` was taken); public web address `deen-sathi-35833.web.app` |
 | 2026-11-29 | Firebase core connected ahead of week 2 (both flavors, Android + web) |
+| 2026-11-29 | Prayer times are absolute instants shown in the device's local zone; Dhaka is the default location until onboarding |
