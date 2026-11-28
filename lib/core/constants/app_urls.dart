@@ -1,0 +1,26 @@
+/// The ONLY file where URLs are written.
+/// Widgets, controllers and repositories refer to these names.
+abstract final class AppUrls {
+  // ── API base URLs (per flavor) ─────────────────────────────────────────
+  // The Spring Boot server arrives after Eid; until then these stay unused.
+  static const String stagingApiBase = 'https://api-staging.example.com';
+  static const String prodApiBase = 'https://api.example.com';
+
+  // ── API endpoints (relative to the base URL) ──────────────────────────
+  // Add endpoints here as the server gains them, e.g.:
+  // static const String groups = '/v1/groups';
+  // static String group(String id) => '/v1/groups/$id';
+
+  // ── External links ────────────────────────────────────────────────────
+  static const String tanzil = 'https://tanzil.net';
+  static const String quranEnc = 'https://quranenc.com';
+  static const String privacyPolicy = 'https://deensathi.web.app/privacy';
+  static const String accountDeletion =
+      'https://deensathi.web.app/delete-account';
+  static const String playStore =
+      'https://play.google.com/store/apps/details?id=com.studio71.deensathi';
+
+  // ── Invite links ──────────────────────────────────────────────────────
+  static const String webAppBase = 'https://deensathi.web.app';
+  static String groupInvite(String code) => '$webAppBase/join/$code';
+}

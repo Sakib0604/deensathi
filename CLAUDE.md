@@ -1,0 +1,563 @@
+# CLAUDE.md — Deen Sathi (দ্বীন সাথী)
+
+This file is the single source of truth for this project. Read it fully, then
+`CONVENTIONS.md`, before changing anything. When a decision here changes, update
+this file in the same pull request and add a line to the Decision log at the end.
+
+---
+
+## 1. The product
+
+- **Name:** দ্বীন সাথী · Deen Sathi ("companion in faith")
+- **What:** a Bangla-first, ad-free, privacy-first Islamic companion app, launched
+  for **Ramadan 2027** and useful all year.
+- **Who:** Bangladesh first (~91% Android), plus the Bangla-speaking diaspora.
+  English is the second language.
+- **Positioning:** the local "district timetable" apps are cluttered and
+  ad-heavy; the global leaders aren't Bangla-first. Deen Sathi wins on quality,
+  trust, privacy and one unique feature: **Group Khatm** (a family or friends
+  split the 30 juz together).
+- **Owner/developer:** one engineer, 8 hours a day, 5 days a week (weekends are
+  reserve). Former Flutter developer.
+
+### Fixed identifiers (never change these)
+
+| Thing | Value |
+|---|---|
+| Android application ID / iOS bundle ID | `com.studio71.deensathi` |
+| Staging application ID | `com.studio71.deensathi.staging` |
+| Dart package | `deensathi` (imports: `package:deensathi/...`) |
+| Firebase projects | `deen-sathi-staging`, `deen-sathi` (fallback `deen-sathi-app`) |
+| Public web address | `https://deen-sathi.web.app` (follows the prod project ID) |
+| Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
+
+### Key dates
+
+| Date | Milestone |
+|---|---|
+| Nov 30, 2026 | Development starts |
+| Dec 18 | Closed test starts (Google Play needs 12+ testers for 14 days; aim for 15–20) |
+| Jan 2, 2027 | Apply for Play production access |
+| ~Jan 6 | v1 live on Google Play |
+| ~Jan 13 | v1.1: Group Khatm switched on |
+| ~Jan 20 | v1.2: tracker sync |
+| ~Jan 28 | PWA Lite launches |
+| **Feb 1** | **Feature freeze.** After this: fixes and config only. |
+| Feb 8 or 9 | Ramadan starts (Gulf forecasts Feb 8; Bangladesh usually one day later — follow the Islamic Foundation's expected date) |
+
+Store accounts (Play Console, App Store) are handled by the owner, not by you.
+
+---
+
+## 2. Scope
+
+### v1 — offline core (works with no internet, no account)
+
+- Onboarding: language → location (GPS or district) → reminder permission
+- Prayer times + live Sehri/Iftar countdown, 30-day Ramadan timetable
+- Reminders: Sehri, Iftar, five prayers (Android/iOS only, scheduled on device)
+- Hijri date with a remote day offset (moon sighting)
+- Quran reader: Arabic + Bangla + English, surah/para lists, last read, bookmarks, footnotes
+- Khatm planner (pages per day, recalculates when behind)
+- Ramadan tracker (fast, 5 prayers, taraweeh, Quran pages) — on device
+- Duas (with Arabic, Bangla pronunciation, meaning, source), tasbih, Qibla
+- Last 10 nights mode (automatic from 21 Ramadan), Android home-screen widget
+- Settings, Prayer-time settings, Sources/About screen
+
+### v2 — online features (shipped as updates, each behind a feature switch)
+
+- Group Khatm (Firestore), report and block
+- Optional sign-in (anonymous → Google; Sign in with Apple on iOS) and tracker sync
+- Account deletion (in app + web page) — required by the stores once accounts exist
+
+### Admin panel (Flutter Web, for the owner and helpers)
+
+Prayer times control, feature switches, moderation, push notifications,
+users, audit log.
+
+### PWA Lite (same Flutter codebase, web build)
+
+Everything except: reminders (none on web), home-screen widget (none), live
+compass (shows a bearing card instead). Shows an "Get the Android app for
+reminders" banner on Android browsers and an install guide on iPhone.
+
+### Explicitly NOT before Eid
+
+iOS release, Quran audio and tafsir, an always-on Spring Boot server, custom
+domain, dark mode, admin dashboard and content modules, web push reminders,
+mosque/community groups, recurring monthly khatm.
+
+---
+
+## 3. Stack and costs ($0 except the $25 Play fee)
+
+| Layer | Choice |
+|---|---|
+| App | Flutter (Android, web now; iOS later from the same code) |
+| State | Riverpod (`Notifier`/`AsyncNotifier`, no code generation) |
+| Routing | go_router with `StatefulShellRoute` (5 tabs), path URLs on web |
+| HTTP | dio, wrapped by `ApiClient` (only used once a server exists) |
+| Local DB | drift (SQLite); `shared_preferences` for settings |
+| Prayer times | `adhan_dart` (offline calculation) |
+| Notifications | `flutter_local_notifications` + `timezone` |
+| Qibla / widget | `flutter_qiblah`, `home_widget` |
+| Backend | **Firebase Spark plan (free, no card)**: Auth, Firestore, Remote Config, FCM, Crashlytics, App Check, Hosting |
+| Scheduled jobs | **Spring Boot command-line jobs run by GitHub Actions** (no always-on server) |
+| Admin panel | Flutter Web on Firebase Hosting |
+| PWA hosting | GitHub Pages or Cloudflare Pages (Firebase Hosting free transfer is only 360 MB/day) |
+| CI/CD | GitHub Actions (+ Codemagic later for iOS builds) |
+
+**Never** add a paid service, upgrade Firebase to Blaze, or add a package that
+needs either. If something seems to need it, stop and ask.
+
+Spark limits to design around: Firestore **50,000 reads and 20,000 writes per
+day**. Exceeding them makes requests fail until the daily reset (around 2 PM
+Bangladesh time); it never bills. The offline core uses zero reads.
+
+---
+
+## 4. Architecture
+
+Feature-first, three layers. Full rules in `CONVENTIONS.md`.
+
+```
+lib/
+  app/              config (flavors), router, app shell
+  core/             constants (AppUrls), error (AppFailure, Result), l10n,
+                    network (ApiClient), platform (interfaces), theme, utils, widgets
+  features/<name>/
+    domain/         entities + repository interfaces (plain Dart only)
+    data/           repository implementations, data sources, DTOs, providers
+    presentation/   controllers, screens, feature widgets
+```
+
+- Dependency rule: `presentation → domain ← data`. Widgets never touch
+  `ApiClient`, Firestore or plugins.
+- Repositories return `Result<T>` (`Ok`/`Err`) and never throw. Errors become
+  `AppFailure`; users see an l10n message chosen from its type.
+- Shared widgets are mandatory: `AppText`, `AppArabicText`, `AppButton`,
+  `AppIconButton`, `AppTextField`, `AppCard`, `AsyncValueView`.
+- No colour, font size, spacing, URL, route or user-facing string written
+  inline. Use `AppColors`, `AppTextStyles`, `AppSpacing`/`AppRadius`, `AppUrls`,
+  `RoutePaths`, and both ARB files (`app_bn.arb`, `app_en.arb`).
+- Platform-specific code sits behind interfaces in `core/platform/` with a
+  conditional import (mobile vs web), e.g. `NotificationService`.
+- Flavors: `staging` and `prod`, entry points `lib/main_staging.dart` and
+  `lib/main_prod.dart`, each with its own Firebase options file.
+
+### Current state of the repo
+
+The Day 1 skeleton from the starter: theme, shared widgets, `ApiClient`, l10n,
+responsive 5-tab shell, `NotificationService` interface (stubs), Android
+`staging`/`prod` flavors, and a Home screen showing the countdown from
+`PlaceholderPrayerTimesRepository`
+(**fixed sample times — must be replaced by the `adhan_dart` repository in week 1;
+never ship it**).
+
+Not set up yet: Firebase (`firebase_core` and the `firebase_options_*.dart`
+files are added in week 2 with Crashlytics/Remote Config; `bootstrap()` has the
+TODO) and the bundled fonts (Hind Siliguri, Amiri — files go in `assets/fonts/`,
+then declare them in `pubspec.yaml`; until then the system font is used).
+
+### Branches
+
+`main` = released code. `dev` = integration branch. Every task gets a feature
+branch from `dev` (`feat/…`, `fix/…`, `chore/…`) and a pull request back into
+`dev`; `dev` merges into `main` for releases. CI runs on every PR and on pushes
+to `main` and `dev`.
+
+---
+
+## 5. Data sources
+
+### Prayer times
+
+- Calculate on device with `adhan_dart`.
+- Bangladesh defaults: **Karachi method (18°/18°), Hanafi Asr**.
+- **Sehri end = Fajr start** (the Islamic Foundation dropped its 3-minute
+  buffer in 2025).
+- 64 district coordinates bundled as JSON.
+- Calibrate against the Islamic Foundation's district tables: store per-district
+  minute offsets in Remote Config (never hard-coded). 2026 tables are the test
+  data now; the 2027 tables usually appear mid/late January.
+- Outside Bangladesh: method chosen by country (Muslim World League fallback),
+  user can override.
+- CI regression test: all 64 districts within 1 minute of the official table.
+
+### Quran
+
+- **Arabic:** Tanzil Uthmani text, CC BY 3.0. Use **verbatim**; credit and link
+  tanzil.net.
+- **Bangla:** Dr. Abu Bakr Muhammad Zakaria, King Fahd Quran Printing Complex,
+  via **QuranEnc.com**. Conditions: no modification, credit publisher and
+  QuranEnc, show the version number, keep it updated, report errors to QuranEnc,
+  no inappropriate ads.
+- **English:** a QuranEnc translation (e.g. Saheeh International), same terms.
+- **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
+  metadata. Bangla surah names written by us.
+- Build script merges everything into one bundled SQLite file (drift). Also
+  output one JSON file per surah for the web build.
+- CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
+- **Never edit, trim or "fix" Quran or translation text in code.**
+- Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
+
+### Duas
+
+Arabic + Bangla pronunciation + meaning + source on every dua, e.g. Iftar dua
+(Sunan Abu Dawud 2357), Laylatul Qadr dua (Jami at-Tirmidhi 3513). All dua
+content must be reviewed by a knowledgeable person before release.
+
+### Sources screen text (required attributions)
+
+- Quran text: Tanzil Project · CC BY 3.0 · unchanged · tanzil.net
+- Bangla translation: Dr. Abu Bakr Muhammad Zakaria · King Fahd Complex ·
+  QuranEnc.com · version [X]
+- English translation: [name] · QuranEnc.com · version [X]
+
+---
+
+## 6. Firebase
+
+Two projects (`deen-sathi-staging`, `deen-sathi`), Spark plan, Google Analytics
+**off**. Android and web apps registered with the IDs in section 1. Each flavor
+has its own `google-services.json` in `android/app/src/<flavor>/`. Options files
+and JSON files are committed (public IDs); service account keys never are.
+
+| When | Service | Notes |
+|---|---|---|
+| Week 2 | Crashlytics | Both projects |
+| Week 2 | Remote Config | Parameters in section 9 |
+| Week 2 | FCM | Topics: `bd`, `district-<name>`, `lang-bn`, `lang-en` (subscribed on device; no location on the server) |
+| Week 3 | Auth | Anonymous + Google; add SHA-1/SHA-256 (debug for staging, Play signing for prod) |
+| Week 3 | App Check | Play Integrity (Android), reCAPTCHA **v3** (web). Monitor mode, enforce in week 8 |
+| Week 3 | Hosting | Privacy policy, account-deletion page; admin panel in week 6 |
+| Week 4 | Firestore | Production mode; location **`asia-south1`** (permanent) |
+
+Always test rules, config and jobs in staging first.
+
+---
+
+## 7. Users, roles and groups
+
+### App users
+
+| Type | Account | Can do |
+|---|---|---|
+| Guest | none (most users) | Everything offline; never touches the server |
+| Named member | Firebase anonymous + display name | + Group Khatm (data tied to this phone) |
+| Signed-in member | Google (Apple on iOS later), linked to the anonymous account | + tracker sync across devices |
+| Blocked | flag set by a moderator | Offline only; can't create/join groups; name hidden |
+
+No emails or phone numbers in Firestore. District stays on the device.
+
+### Admin roles (Firebase custom claims, set by a job)
+
+- **Owner:** everything. Cannot approve their own prayer-time draft.
+- **Reviewer:** approves/rejects prayer-time drafts only.
+- **Moderator:** reports, reset names, rename/delete groups, block devices.
+
+Rule: whoever creates a prayer-time draft can never approve it.
+
+### Group Khatm
+
+- One type: **private, invite-only** (no directory, no search).
+- Roles: **owner** (rename, settings, remove member, reassign juz, new invite
+  code, hand over, delete) and **member** (claim/release own juz, mark done,
+  leave, report). If the owner leaves without handing over, the longest-standing
+  member becomes owner.
+- Settings: name, deadline (10 days / 20 days / within Ramadan), split mode
+  (members choose / split evenly), max members.
+- Life cycle: active → completed (push to all; "start another round" keeps
+  members) → archived (30 days after Eid or 30 days inactive, read-only) → deleted.
+- Limits: a user joins ≤10 groups, owns ≤5; a group has ≤30 members.
+
+### Firestore model
+
+```
+users/{uid}                     displayName, provider, blocked, groupIds (≤10), syncEnabled
+users/{uid}/tracker/{yyyy-mm}   one doc per month, only if sync is on
+groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers, status,
+                                members: {uid: {name, joinedAt}},
+                                juz: {"1": {uid, status: claimed|done, at}, ...}, doneCount
+inviteCodes/{code}              groupId   (get by exact code only; listing denied)
+reports/{reportId}              target, reason, reporterUid, createdAt, status
+config/flags                    online feature switches mirrored here so rules can read them
+admin/drafts, admin/pushQueue, admin/audit   staff only
+```
+
+- **One group = one document** → opening a group costs one read.
+- Invite codes: long and random (≥128 bits).
+- Security rules: members write only their own juz and member entry; only the
+  owner changes settings; `ownerUid` changes only via handover; writes to an
+  online feature are denied when `config/flags` has it off.
+- Every rule has an emulator test in CI.
+- App shows cached group data when a read fails (offline or quota exceeded).
+
+---
+
+## 8. Scheduled jobs (Spring Boot CLI on GitHub Actions)
+
+All times Bangladesh (UTC+6). Rule: maintenance runs after Isha (users are at
+Taraweeh); **never send pushes during Taraweeh**.
+
+| Job | When | Cron (UTC) |
+|---|---|---|
+| Backup (encrypted, kept as private workflow artifact) | 8:37 PM | `37 14 * * *` |
+| Config publisher (validated drafts → Remote Config + `config/flags`, audit log) | 8:37 PM | `37 14 * * *` |
+| Offset pipeline (watch for Islamic Foundation tables, parse, validate, create draft) | 8:37 PM, January only | `37 14 * * *` |
+| Auto-moderation scan (Bangla/English word list → report queue) | 8:37 PM | `37 14 * * *` |
+| Firestore usage check (alert near the free limit) | 1:45 PM | `45 7 * * *` |
+| Push job (Khatm reminders, group completed, queued messages) | 4:40 PM | `40 10 * * *` |
+| Moon-sighting watcher | Maghrib → 11 PM on 29 Sha'ban and 29 Ramadan | manual / dated |
+| Emergency publish | immediately | `workflow_dispatch` |
+
+Every job also has a manual `workflow_dispatch` trigger. Odd minutes avoid
+GitHub's busy top-of-hour. Keep private-repo Actions minutes low (cache Gradle).
+
+### Moon-sighting watcher
+
+- Two pre-validated Remote Config drafts: "starts tomorrow" / "starts the day after".
+- From 6 PM, every 2 minutes, check BSS + two major news sites + Islamic
+  Foundation pages. Classify each article: sighted / not sighted / unclear
+  (keyword rules in Bangla and English).
+- Publish only if **BSS + at least one other source agree**, after a
+  **15-minute veto window** (push to the owner with Cancel). The "Ramadan starts
+  tomorrow" push goes out on publish.
+- Disagreement or nothing by 10 PM → publish nothing, keep the default, alert the owner.
+- Same pipeline for Eid. Backtest against the 2026 announcements before use.
+
+### Offset pipeline safety gates (all must pass to auto-draft)
+
+All 64 districts × 30 days present; every time within ±3 min of `adhan_dart`;
+smooth day-to-day change (≤2 min); consistent per-district offset; Dhaka day 1
+matches news-reported times. Then staged publish (10% → wait 2 h → 100%) with a
+30-minute veto. Any failed gate → draft + alert, nothing published.
+
+---
+
+## 9. Remote Config and feature switches
+
+Parameters: `ramadan_start_<country>`, `hijri_offset_<country>`,
+`district_offsets` (JSON), `announcement_banner` (JSON), and one boolean per
+switchable feature. Conditions by platform (Android/web/iOS), country, app
+version and percentage rollout. The app ships **safe built-in defaults**, fetches
+on open, and listens for live updates. One `FeatureFlags` service is the only
+code that reads Remote Config; screens check e.g. `flags.groupKhatm`.
+
+| Group | Features | Switchable? |
+|---|---|---|
+| Core | Prayer times & countdown, reminders, Quran reader | **No — locked on** |
+| Ramadan tools | Khatm planner, tracker, duas, tasbih, Qibla, Last 10 nights, widget | Per platform |
+| Online | Group Khatm, tracker sync, Google sign-in, report button | Per platform + % rollout |
+| Banners | Announcement, "Get the Android app" (web) | Per platform |
+| Emergency | Turn off all online features | Publishes immediately |
+
+- Hidden feature = tab/tile removed; deep links show "এই ফিচার এখন বন্ধ আছে";
+  local data kept.
+- The report button cannot be off while Group Khatm is on.
+- Normal publishing happens with the 8:37 PM run; "Publish now" is for
+  emergencies (with confirmation). Every change is audit-logged with rollback.
+
+---
+
+## 10. Admin panel
+
+Flutter Web on Firebase Hosting, English UI, Google sign-in + admin custom claim,
+2-Step Verification required on admin Google accounts. Screens: Prayer times
+(district offsets with preview vs official table, Ramadan start, draft → review →
+publish, rollback), Feature switches, Moderation (report queue, groups, reset
+name, block device, delete group), Push notifications (compose, audience by
+country/district/language/platform, queue, test to own phone), Users, Audit log.
+
+Prayer-time editor safety: offsets limited to ±5 min, Ramadan date only Feb 7–9,
+preview before publish, two-person approval, one-click rollback. The admin panel
+writes drafts/requests to Firestore; the jobs validate and publish.
+
+---
+
+## 11. Design
+
+Design canvas (for the owner): https://claude.ai/artifact/THB6q5wKYxs2SRZvCwoBrk
+— pages: App screens, Responsive layouts, Web & PWA, Admin panel, Foundations
+(style guide, responsive rules, app icon). Ask the owner for screenshots or
+details of a screen when needed.
+
+### Tokens (already in `core/theme/`)
+
+| Token | Hex | Use |
+|---|---|---|
+| primary | `#1F3A7A` | cobalt: hero card, buttons, active nav, links |
+| primaryDark | `#172C5E` | pressed/hover |
+| primarySoft | `#E4E9F5` | selected rows, icon circles |
+| onPrimaryMuted | `#D4DAF0` | secondary text on cobalt |
+| accent | `#E0A231` | gold: progress, highlights — fills only |
+| accentText | `#8A5A00` | gold-toned text |
+| accentSoft / onAccentSoft | `#FBF0DA` / `#5C3D00` | notice cards |
+| background | `#F3F6F4` | screen background |
+| surface | `#FFFFFF` | cards, nav bar |
+| ink / inkMuted | `#13231F` / `#50605B` | main / secondary text |
+| outline / divider | `#DCE4E0` / `#EEF2F0` | borders / separators |
+| danger | `#9E2A22` | destructive actions |
+
+Type: Hind Siliguri (Bangla + Latin), Amiri (Arabic), bundled as assets.
+Scale: countdown 46/700, headline 24/700, title 20/700, section 17/700, body
+15/400, label 13/600, caption 12/400, button 16/700, Arabic 26 (line height 1.9).
+Radius: inputs/buttons 12–14, cards 16, hero 20. Bangla digits on every number
+when the language is Bangla.
+
+### Screens (all designed)
+
+Splash · Onboarding (language, location, reminders) · Home · Last 10 nights home
+· 30-day timetable · Quran list · Quran reader · Khatm planner · Tracker · Duas ·
+Qibla · Tasbih · More · Settings · Prayer-time settings · Name & sign-in sheet ·
+Group list · New group · Group detail (30-juz grid) · Join group · Report sheet ·
+Account & sync (with deletion) · Sources · States (offline, server busy, no
+location, empty) · Widgets (Android 2×2, 4×2, 4×1; iOS small/medium/lock screen)
+· PWA home + iPhone install guide · Tablet and desktop layouts · Admin screens.
+
+### Responsive and platform rules
+
+- Layout by width, never by platform: **<600** bottom nav, one column;
+  **600–839** navigation rail, two columns; **≥840** rail (tablet) or 240-wide
+  sidebar (web ≥1200), 2–3 columns, content max 1160.
+- Smallest screen to support: iPhone SE 375×667 (compact home layout).
+- `SafeArea` everywhere; never hard-code status bar heights.
+- Touch targets ≥48; survive 200% system text size (min heights, countdown shrinks).
+- Phones portrait only; tablets and web rotate.
+- Adaptive dialogs/switches, platform page transitions, native share sheet,
+  light haptic on tasbih taps. Exact-alarm and battery-saver help: Android only.
+
+---
+
+## 12. Security checklist
+
+- No secrets in the app; restrict Firebase API keys to the app's package + SHA.
+- App Check on Firestore (and verified on any future server).
+- Release builds: `--obfuscate --split-debug-info`; tokens in secure storage;
+  no personal data in logs.
+- Firestore rules = backend security; emulator tests in CI.
+- Tracker data reveals religious practice → treat as sensitive: opt-in sync,
+  minimum data, deleted with the account.
+- Moon-watcher classifier reads untrusted news text: only fixed outputs
+  accepted, two sources must agree, veto window.
+- Service account (Remote Config + Firestore only) lives in GitHub encrypted
+  secrets. Play App Signing; upload key only in CI secrets; pinned action versions.
+- Before launch: OWASP Mobile Top 10 review, rules audit, App Check enforcing.
+
+---
+
+## 13. Development plan (8 h/day, 5 days/week)
+
+Check items off here as they're merged.
+
+### Week 1 · Nov 30 – Dec 6 · Foundation and prayer engine
+- [ ] Day 1 skeleton running in both flavors, CI green (starter)
+- [ ] 64-district JSON + onboarding flow (language → location → reminders)
+- [ ] `AdhanPrayerTimesRepository` (Karachi, Hanafi, Sehri = Fajr, adjustments) replacing the placeholder
+- [ ] Regression test vs Islamic Foundation 2026 tables (all 64 districts, ±1 min)
+- [ ] Home screen + 30-day timetable from real data
+
+### Week 2 · Dec 7 – 13 · Notifications, Remote Config, Quran
+- [ ] Notification scheduler: channels, exact-alarm flow, reschedule after reboot, battery help screen; iOS 64-notification limit handled by rescheduling
+- [ ] Remote Config (offsets, Ramadan start, feature switches, banner) + `FeatureFlags` service; Crashlytics; FCM topics
+- [ ] Quran build script → SQLite (+ per-surah JSON); CI checksum test
+- [ ] Quran reader, surah/para lists, last read, bookmarks, footnotes
+- [ ] Khatm planner
+
+### Week 3 · Dec 14 – 20 · Finish v1, closed test
+- [ ] Tracker, duas, tasbih, Qibla
+- [ ] Settings, prayer-time settings, Sources, privacy policy on Hosting
+- [ ] Hardening: obfuscation, App Check (monitor), key restrictions
+- [ ] Release pipeline (signing, Fastlane to internal track) — owner handles Play Console
+- [ ] Closed test starts Dec 18 (owner); real-device testing (Xiaomi, Samsung, low-end)
+- [ ] Firebase Auth (anonymous + Google) in the app
+
+### Week 4 · Dec 21 – 27 · Group Khatm
+- [ ] Firestore model + security rules + emulator tests in CI
+- [ ] Invite links (random codes, App Links), join flow
+- [ ] Group screens (list, create, detail with 30-juz grid, join), report + block
+- [ ] Tester fixes
+
+### Week 5 · Dec 28 – Jan 3 · Jobs and extras
+- [ ] Spring Boot CLI jobs project + GitHub Actions + secrets
+- [ ] Config publisher job (validation, `config/flags` mirror, audit, rollback)
+- [ ] Push job; nightly encrypted backup + tested restore
+- [ ] Android home-screen widget; Last 10 nights mode
+- [ ] Apply for production Jan 2 (owner)
+
+### Week 6 · Jan 4 – 10 · v1 launch, admin part 1
+- [ ] v1 release (online features switched off)
+- [ ] Admin panel: Flutter Web on Hosting, admin claims, audit log, moderation, users, push composer
+- [ ] In-app account deletion + web deletion page
+
+### Week 7 · Jan 11 – 17 · Group Khatm live, prayer-time editor
+- [ ] v1.1: Group Khatm on (20% → 100%)
+- [ ] Admin prayer-time editor + feature switches screen
+- [ ] Offset pipeline job; check the 2027 Islamic Foundation tables
+- [ ] Daily Firestore usage alert; start tracker sync
+- [ ] PWA weekend task (Sat Jan 16): web versions of platform interfaces, web DB, per-surah Quran loading
+
+### Week 8 · Jan 18 – 24 · Sync and moon watcher
+- [ ] Tracker sync (opt-in, one doc per user per month); v1.2 release
+- [ ] Moon-sighting watcher + 2026 backtest
+- [ ] Security review: rules audit, App Check enforce, dependency scan
+- [ ] PWA weekend task (Sat Jan 23): hosting + rewrites, `assetlinks.json`, App Check web, Analytics off on web, deploy job
+
+### Week 9 · Jan 25 – 31 · Buffer and PWA launch
+- [ ] Moon-sighting night dry run on staging
+- [ ] Quota-exceeded fallbacks verified
+- [ ] PWA: Workbox service worker, manifest/icons, Bangla loading screen, iPhone install guide, Android banner, device testing → launch ~Jan 28
+- [ ] Store listing refresh (owner)
+
+### Feb 1 – 7 · Freeze
+Monitoring only. Set the Bangladesh default start date from the Islamic
+Foundation. Moon watcher ready for the committee evening.
+
+### If time runs short, cut in this order
+Admin dashboard → content module → PWA (move after Eid) → widget → Last 10
+nights mode. **Never** cut accurate prayer times, reliable reminders or
+moderation for Group Khatm.
+
+---
+
+## 14. How to work on this repo (instructions for Claude Code)
+
+1. **One task from section 13 per session.** Small branch, small pull request.
+2. **Before saying a task is done:** `dart format .`, `flutter analyze` (zero
+   issues, infos included), `flutter test` all pass. Add tests for every domain
+   rule, controller and repository you touch.
+3. **Follow `CONVENTIONS.md` strictly** — especially no inline colours, sizes,
+   URLs, routes or strings; logic out of `build()`; widgets never call data
+   sources directly.
+4. **New user-facing text** goes into both `app_bn.arb` and `app_en.arb`.
+   Bangla is the default language.
+5. **Ask before:** adding a package, changing the architecture, changing
+   anything in sections 1, 3, 7 or 9, or touching Firebase project settings.
+6. **Never:** modify Quran/translation text; add paid services or Blaze-only
+   features; commit service account keys; ship the placeholder repository;
+   send pushes during Taraweeh hours; hard-code prayer offsets or the Ramadan date.
+7. **Web and iOS must keep compiling** even though they ship later: guard
+   platform code behind `core/platform/` interfaces.
+8. When a task reveals a decision this file doesn't cover, propose it, and once
+   the owner agrees, record it in the Decision log.
+9. Commits use Conventional Commits (`feat:`, `fix:`, `chore:`, `test:`).
+
+---
+
+## 15. Decision log
+
+| Date | Decision |
+|---|---|
+| 2026-11-27 | Ramadan 2027 launch; Bangla-first, ad-free, privacy-first positioning |
+| 2026-11-27 | Flutter front end; Spring Boot preferred for backend (server deferred to after Eid) |
+| 2026-11-28 | Primary colour cobalt `#1F3A7A` with gold accent (Islamic architecture: blue + gold + white) |
+| 2026-11-28 | $0 stack: Firebase Spark + Spring Boot CLI jobs on GitHub Actions; Android-first, iOS later |
+| 2026-11-28 | Prayer times on device (`adhan_dart`), calibrated to Islamic Foundation tables via Remote Config |
+| 2026-11-28 | Quran: Tanzil Arabic + QuranEnc translations (licence-safe), bundled offline |
+| 2026-11-28 | Scheduled maintenance after Isha; pushes never during Taraweeh |
+| 2026-11-28 | Full custom admin panel (Flutter Web); feature switches with core features locked |
+| 2026-11-28 | PWA Lite added (no reminders/widget on web) |
+| 2026-11-28 | Name: দ্বীন সাথী · Deen Sathi; package `com.studio71.deensathi`; Dart package `deensathi` |
+| 2026-11-28 | Git flow: `main` (releases) ← `dev` (integration) ← feature branches; PRs target `dev` |
+| 2026-11-28 | Firebase deferred to week 2: the Day 1 skeleton runs without `firebase_core` |
+| 2026-11-28 | Flutter 3.38.6 pinned in CI; Riverpod 3, go_router 17, dio 5 |
