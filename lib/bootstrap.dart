@@ -1,5 +1,8 @@
 import 'package:deensathi/app/app.dart';
 import 'package:deensathi/app/config/app_config.dart';
+import 'package:deensathi/core/config/app_flags.dart';
+import 'package:deensathi/core/config/feature_flags.dart';
+import 'package:deensathi/core/config/firebase_remote_config_source.dart';
 import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
@@ -39,6 +42,15 @@ Future<void> bootstrap({
         onErr: (_) => const <District>[],
       );
 
+  // Remote values start from the built-in defaults and refresh in the
+  // background, so a slow or missing network never delays the first frame.
+  final remoteConfig = await FirebaseRemoteConfigSource.start(
+    defaults: AppFlags.defaultValues,
+    minimumFetchInterval: config.isProd
+        ? const Duration(hours: 1)
+        : const Duration(minutes: 1),
+  );
+
   runApp(
     ProviderScope(
       overrides: [
@@ -47,6 +59,7 @@ Future<void> bootstrap({
           PrefsSettingsRepository(prefs),
         ),
         districtsProvider.overrideWithValue(districts),
+        remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],
       child: const DeenSathiApp(),
     ),

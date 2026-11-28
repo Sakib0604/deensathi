@@ -1,0 +1,123 @@
+{
+  "parameters": {
+    "feature_khatm_planner": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: Khatm planner. Switch per platform with conditions.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_tracker": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: tracker.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_duas": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: duas.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_tasbih": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: tasbih.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_qibla": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: Qibla.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_last10_nights": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: Last 10 nights mode.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_widget": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Ramadan tool: Android home-screen widget.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_group_khatm": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "Online: Group Khatm. Roll out with a percentage condition. Forces the report button on.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_tracker_sync": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "Online: tracker sync.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_google_sign_in": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "Online: Google sign-in.",
+      "valueType": "BOOLEAN"
+    },
+    "feature_report_button": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "Online: report button. Always on while Group Khatm is on.",
+      "valueType": "BOOLEAN"
+    },
+    "banner_get_android_app": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Web only: 'Get the Android app for reminders' banner.",
+      "valueType": "BOOLEAN"
+    },
+    "announcement_banner": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Home banner: {\"bn\": \"...\", \"en\": \"...\"}. Empty = none. Bangla text required.",
+      "valueType": "JSON"
+    },
+    "emergency_online_off": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "description": "EMERGENCY: turns every online feature off at once.",
+      "valueType": "BOOLEAN"
+    },
+    "hijri_offset_bd": {
+      "defaultValue": {
+        "value": "-1"
+      },
+      "description": "Days from the tabular Hijri calendar to Bangladesh's sighting (-3..3). -1 => 1 Ramadan 1448 = 9 Feb 2027; 0 => 8 Feb.",
+      "valueType": "NUMBER"
+    },
+    "ramadan_start_bd": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Announced 1 Ramadan, YYYY-MM-DD. Empty = calculated. Ignored if more than 3 days from the calculated date.",
+      "valueType": "STRING"
+    },
+    "district_offsets": {
+      "defaultValue": {
+        "value": "{}"
+      },
+      "description": "Islamic Foundation calibration: {\"dhaka\": {\"fajr\": -1, \"maghrib\": 2}}. District ids from assets/data/districts.json; prayers fajr, sunrise, dhuhr, asr, maghrib, isha; each within +-5. A district with any invalid value is ignored.",
+      "valueType": "JSON"
+    }
+  }
+}

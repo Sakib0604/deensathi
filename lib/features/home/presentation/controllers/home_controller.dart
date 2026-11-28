@@ -40,16 +40,21 @@ class HomeController extends AsyncNotifier<HomeData> {
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
     final todayResult = await repository.scheduleFor(today);
     final tomorrowResult = await repository.scheduleFor(tomorrow);
+    final ramadanDay = ramadan.dayNumberOf(today);
     return HomeData(
       // A failure becomes the AsyncError state shown by AsyncValueView.
       schedules: DaySchedules(
         today: todayResult.getOrThrow(),
         tomorrow: tomorrowResult.getOrThrow(),
       ),
-      hijri: hijri,
+      // In Ramadan the date follows the (possibly announced) Ramadan start,
+      // so the header and the countdown always agree.
+      hijri: ramadanDay == null
+          ? hijri
+          : HijriDate(ramadan.hijriYear, HijriDate.ramadan, ramadanDay),
       date: today,
       district: district,
-      ramadanDay: ramadan.dayNumberOf(today),
+      ramadanDay: ramadanDay,
     );
   }
 

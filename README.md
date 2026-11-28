@@ -66,3 +66,16 @@ flutterfire configure --project=deen-sathi-35833 --out=lib/firebase_options_prod
   --platforms=android,web --android-package-name=com.studio71.deensathi \
   --android-out=android/app/src/prod/google-services.json
 ```
+
+## Remote Config
+
+All parameters, with defaults and descriptions, are in
+`firebase/remoteconfig.template.json` (a test keeps it equal to the app's
+built-in defaults). Publish it to a project — staging first — with:
+
+```bash
+firebase deploy --only remoteconfig --project deen-sathi-staging
+```
+
+This replaces that project's whole Remote Config template, so add conditions
+(platform, percentage) in the console afterwards or in the file.
