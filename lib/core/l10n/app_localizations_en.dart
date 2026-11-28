@@ -128,6 +128,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'We need your district to show accurate Sehri, Iftar and prayer times.';
 
   @override
+  String get useCurrentLocation => 'Use current location';
+
+  @override
+  String get orSearchDistrict => 'or search for your district';
+
+  @override
+  String locationFound(String district) {
+    return 'Your district: $district';
+  }
+
+  @override
+  String get locationDenied =>
+      'Location permission wasn\'t given. Choose your district below.';
+
+  @override
+  String get locationDisabled =>
+      'Location is turned off. Turn it on, or choose your district below.';
+
+  @override
+  String get locationOutsideBangladesh =>
+      'You seem to be outside Bangladesh. For now, choose a district below.';
+
+  @override
+  String get locationFailed =>
+      'Couldn\'t get your location. Try again or choose your district below.';
+
+  @override
   String get districtSearchLabel => 'District name';
 
   @override

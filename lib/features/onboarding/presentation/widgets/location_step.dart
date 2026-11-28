@@ -16,8 +16,11 @@ class LocationStep extends StatelessWidget {
     required this.onSearch,
     required this.onChoose,
     required this.onNext,
+    required this.locateMe,
   });
 
+  /// The "use current location" block shown above the search field.
+  final Widget locateMe;
   final List<District> districts;
   final String? selectedId;
   final ValueChanged<String> onSearch;
@@ -37,8 +40,8 @@ class LocationStep extends StatelessWidget {
         const SizedBox(height: AppSpacing.xxs),
         AppText(l10n.chooseAreaBody, color: AppColors.inkMuted),
         const SizedBox(height: AppSpacing.lg),
-        // TODO(week1): "Use current location" button once a GPS package is
-        // approved (designed above the search field).
+        locateMe,
+        const SizedBox(height: AppSpacing.sm),
         AppTextField(
           label: l10n.districtSearchLabel,
           hint: l10n.districtSearchHint,

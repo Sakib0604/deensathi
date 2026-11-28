@@ -153,9 +153,9 @@ responsive 5-tab shell, `NotificationService` interface (stubs), Android
 from `AdhanPrayerTimesRepository` (Karachi, Hanafi, Sehri = Fajr, Iftar =
 Maghrib, per-prayer minute adjustments). First launch shows onboarding
 (language → district → reminders; no reminders step on web); the chosen
-district (default Dhaka) drives prayer times. Adjustments are zero until Remote
-Config offsets arrive (week 2). GPS location is not built yet (needs a package
-decision).
+district (default Dhaka) drives prayer times; "use current location" (GPS,
+coarse only) picks the nearest district, or explains why it couldn't.
+Adjustments are zero until Remote Config offsets arrive (week 2).
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -580,3 +580,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Firebase core connected ahead of week 2 (both flavors, Android + web) |
 | 2026-11-29 | District coordinates from nuhil/bangladesh-geocode (MIT, credited in the JSON); district slug = Remote Config / FCM key |
 | 2026-11-29 | App-wide settings and district data live in `core/`; onboarding requires an explicit district choice (no preselection) |
+| 2026-11-29 | GPS via `geolocator` behind `core/platform/location/`; coarse permission only; GPS maps to the nearest district (≤100 km from its HQ, else "outside Bangladesh") — only the district id is stored |

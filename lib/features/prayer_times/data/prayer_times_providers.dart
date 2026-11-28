@@ -10,8 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// District used before the user picks one (and if a saved id is unknown).
 const String defaultDistrictId = 'dhaka';
 
-/// The location prayer times are calculated for: the chosen district.
-// TODO(week1): GPS location once a location package is approved.
+/// The location prayer times are calculated for: the chosen district
+/// (picked from the list or found by GPS during onboarding).
 final prayerLocationProvider = Provider<PrayerLocation>((ref) {
   final districts = ref.watch(districtsProvider);
   final chosen = ref.watch(appSettingsProvider.select((s) => s.districtId));
