@@ -151,6 +151,7 @@ The Day 1 skeleton from the starter: theme, shared widgets, `ApiClient`, l10n,
 responsive 5-tab shell, `NotificationService` interface (stubs), Android
 `staging`/`prod` flavors, and a Home screen whose countdown and prayer list come
 from `AdhanPrayerTimesRepository` (Karachi, Hanafi, Sehri = Fajr, Iftar =
+
 Maghrib, per-prayer minute adjustments). First launch shows onboarding
 (language → district → reminders; no reminders step on web); the chosen
 district (default Dhaka) drives prayer times. Adjustments are zero until Remote
@@ -162,6 +163,11 @@ Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 for offsets and FCM topics) and `core/settings/` (`AppSettings` in
 shared_preferences: language, district, reminders, onboarded). Both are loaded
 in `bootstrap()` before the first frame.
+
+Maghrib, per-prayer minute adjustments). Location is fixed to Dhaka until
+onboarding saves a district; adjustments are zero until Remote Config offsets
+arrive (week 2).
+
 
 Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
 the flavor's `firebase_options_<flavor>.dart`; Android reads
@@ -578,5 +584,9 @@ moderation for Group Khatm.
 | 2026-11-29 | Prayer times are absolute instants shown in the device's local zone; Dhaka is the default location until onboarding |
 | 2026-11-29 | Prod Firebase project is `deen-sathi-35833` (`deen-sathi` was taken); public web address `deen-sathi-35833.web.app` |
 | 2026-11-29 | Firebase core connected ahead of week 2 (both flavors, Android + web) |
+
 | 2026-11-29 | District coordinates from nuhil/bangladesh-geocode (MIT, credited in the JSON); district slug = Remote Config / FCM key |
 | 2026-11-29 | App-wide settings and district data live in `core/`; onboarding requires an explicit district choice (no preselection) |
+
+| 2026-11-29 | Prayer times are absolute instants shown in the device's local zone; Dhaka is the default location until onboarding |
+
