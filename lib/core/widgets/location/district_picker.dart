@@ -8,8 +8,10 @@ import 'package:deensathi/core/widgets/app_text_field.dart';
 import 'package:deensathi/core/widgets/choice_row.dart';
 import 'package:flutter/material.dart';
 
-class LocationStep extends StatelessWidget {
-  const LocationStep({
+/// District search list with the "use current location" block on top.
+/// Used by onboarding and by Settings › Location.
+class DistrictPicker extends StatelessWidget {
+  const DistrictPicker({
     super.key,
     required this.districts,
     required this.selectedId,
@@ -17,7 +19,11 @@ class LocationStep extends StatelessWidget {
     required this.onChoose,
     required this.onNext,
     required this.locateMe,
+    this.nextLabel,
   });
+
+  /// Label of the bottom button (default "Next").
+  final String? nextLabel;
 
   /// The "use current location" block shown above the search field.
   final Widget locateMe;
@@ -76,7 +82,7 @@ class LocationStep extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        AppButton(label: l10n.next, onPressed: onNext),
+        AppButton(label: nextLabel ?? l10n.next, onPressed: onNext),
       ],
     );
   }

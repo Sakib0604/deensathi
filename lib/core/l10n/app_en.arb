@@ -376,5 +376,96 @@
       }
     }
   },
-  "quranSajda": "Sajda"
+  "quranSajda": "Sajda",
+  "moreQibla": "Qibla",
+  "moreTasbih": "Tasbih",
+  "moreTimetable": "Ramadan timetable",
+  "moreZakat": "Zakat calculator",
+  "moreSettings": "Settings",
+  "moreGroupKhatm": "Group Khatm",
+  "moreAccount": "Account & sync",
+  "moreSources": "Sources & privacy",
+  "moreSoon": "Soon",
+  "moreFooter": "Ad-free · your data stays on this phone",
+  "settingsPrayerSection": "Prayer times",
+  "settingsLocation": "Location",
+  "settingsMethod": "Calculation method",
+  "settingsMadhab": "Asr madhab",
+  "settingsAdjust": "Adjust times (minutes)",
+  "settingsAdjustAuto": "Automatic",
+  "settingsAdjustCustom": "Adjusted",
+  "settingsAppSection": "App",
+  "settingsLanguage": "Language",
+  "methodKarachi": "Karachi (University of Islamic Sciences)",
+  "methodKarachiHint": "Bangladesh, India, Pakistan · recommended",
+  "methodMwl": "Muslim World League",
+  "methodMwlHint": "Europe and other regions",
+  "methodUmmAlQura": "Umm al-Qura",
+  "methodUmmAlQuraHint": "Saudi Arabia",
+  "methodIsna": "ISNA",
+  "methodIsnaHint": "North America",
+  "madhabHanafi": "Hanafi",
+  "madhabShafi": "Shafi'i and others",
+  "prayerSettingsTitle": "Prayer time calculation",
+  "prayerCalibrated": "Matched to the Islamic Foundation timetable for {district}",
+  "@prayerCalibrated": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustTitle": "Adjust by hand (minutes)",
+  "prayerAdjustHint": "Only change these if your local mosque's times differ.",
+  "prayerAdjustLess": "{prayer} one minute earlier",
+  "@prayerAdjustLess": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustMore": "{prayer} one minute later",
+  "@prayerAdjustMore": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "locationSaved": "Prayer times now follow {district}.",
+  "@locationSaved": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "sourcesTitle": "Sources & about",
+  "sourcesQuranArabic": "Quran Arabic text",
+  "sourcesTanzil": "Tanzil Project · CC BY 3.0 · unchanged",
+  "sourcesBanglaTranslations": "Bangla translations",
+  "sourcesEnglishTranslation": "English translation",
+  "sourcesTranslationLine": "{publisher} · QuranEnc.com · version {version}",
+  "@sourcesTranslationLine": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesReportErrors": "Found a mistake in a translation? Tell QuranEnc",
+  "sourcesPrayerTimes": "Prayer times",
+  "sourcesPrayerTimesBody": "Astronomical calculation (adhan_dart, MIT), matched in Bangladesh to the Islamic Foundation's district timetables.",
+  "sourcesDistricts": "District locations",
+  "sourcesDistrictsBody": "bangladesh-geocode by Nuhil Mehdy (MIT).",
+  "sourcesPrivacy": "Privacy policy",
+  "sourcesLicenses": "Open-source licences",
+  "sourcesFooter": "Deen Sathi · ad-free",
+  "methodKarachiShort": "Karachi",
+  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)"
 }

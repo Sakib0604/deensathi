@@ -28,7 +28,7 @@ this file in the same pull request and add a line to the Decision log at the end
 | Staging application ID | `com.studio71.deensathi.staging` |
 | Dart package | `deensathi` (imports: `package:deensathi/...`) |
 | Firebase projects | staging `deen-sathi-staging`, prod `deen-sathi-35833` (display name "Deen Sathi") |
-| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid) |
+| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid; `AppUrls`) |
 | Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
 
 ### Key dates
@@ -172,7 +172,18 @@ interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
 `district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
 parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
-tablet/desktop Home variants, district chip → Settings.
+tablet/desktop Home variants.
+
+More tab: tiles follow the feature switches (Qibla, Tasbih, Zakat show
+"শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
+the shared district picker with GPS; the Home district chip opens it),
+calculation (`/settings/prayer`: Karachi / MWL / Umm al-Qura / ISNA, Asr
+madhab, hand adjustments ±10 min for Fajr/Maghrib/Isha that add to the
+Remote Config district calibration), language. Sources (`/sources`): Tanzil,
+both Bangla translations and Saheeh with versions read from the bundled
+data, adhan_dart and district-data credits, privacy policy URL, Flutter's
+licence page. Links are shown as selectable text until a link-opening
+package is approved. Reminder switches wait for the notification scheduler.
 
 Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
 bookmark lists with search, a "continue reading" card, and a reader that
@@ -632,3 +643,5 @@ moderation for Group Khatm.
 | 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
 | 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |
 | 2026-11-29 | Quran data = split JSON on every platform (no SQLite/drift for the Quran): least memory and load time; footnotes in separate files loaded on demand |
+| 2026-11-29 | Prayer-time settings: user method/madhab override and ±10 min hand adjustments (Fajr, Maghrib, Isha) on top of the remote district calibration |
+| 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |

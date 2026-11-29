@@ -1,10 +1,10 @@
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
+import 'package:deensathi/core/location/location_issue.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
-import 'package:deensathi/features/onboarding/presentation/controllers/onboarding_controller.dart';
 import 'package:flutter/material.dart';
 
 /// "Use current location" button, its result or problem, and the

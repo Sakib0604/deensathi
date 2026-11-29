@@ -2,7 +2,7 @@ import 'package:deensathi/features/prayer_times/domain/entities/prayer_schedule.
 
 /// Calculation methods the app offers. Bangladesh uses [karachi]; other
 /// countries default to [muslimWorldLeague] until per-country defaults land.
-enum CalculationMethodType { karachi, muslimWorldLeague }
+enum CalculationMethodType { karachi, muslimWorldLeague, ummAlQura, isna }
 
 /// Asr shadow rule: Hanafi (shadow ×2, Bangladesh default) or Shafi (×1).
 enum AsrMadhab { hanafi, shafi }

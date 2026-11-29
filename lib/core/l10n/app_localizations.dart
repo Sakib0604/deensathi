@@ -895,6 +895,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sajda'**
   String get quranSajda;
+
+  /// No description provided for @moreQibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get moreQibla;
+
+  /// No description provided for @moreTasbih.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih'**
+  String get moreTasbih;
+
+  /// No description provided for @moreTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan timetable'**
+  String get moreTimetable;
+
+  /// No description provided for @moreZakat.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat calculator'**
+  String get moreZakat;
+
+  /// No description provided for @moreSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get moreSettings;
+
+  /// No description provided for @moreGroupKhatm.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Khatm'**
+  String get moreGroupKhatm;
+
+  /// No description provided for @moreAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & sync'**
+  String get moreAccount;
+
+  /// No description provided for @moreSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources & privacy'**
+  String get moreSources;
+
+  /// No description provided for @moreSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get moreSoon;
+
+  /// No description provided for @moreFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad-free · your data stays on this phone'**
+  String get moreFooter;
+
+  /// No description provided for @settingsPrayerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get settingsPrayerSection;
+
+  /// No description provided for @settingsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get settingsLocation;
+
+  /// No description provided for @settingsMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation method'**
+  String get settingsMethod;
+
+  /// No description provided for @settingsMadhab.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr madhab'**
+  String get settingsMadhab;
+
+  /// No description provided for @settingsAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust times (minutes)'**
+  String get settingsAdjust;
+
+  /// No description provided for @settingsAdjustAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsAdjustAuto;
+
+  /// No description provided for @settingsAdjustCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted'**
+  String get settingsAdjustCustom;
+
+  /// No description provided for @settingsAppSection.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get settingsAppSection;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @methodKarachi.
+  ///
+  /// In en, this message translates to:
+  /// **'Karachi (University of Islamic Sciences)'**
+  String get methodKarachi;
+
+  /// No description provided for @methodKarachiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangladesh, India, Pakistan · recommended'**
+  String get methodKarachiHint;
+
+  /// No description provided for @methodMwl.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim World League'**
+  String get methodMwl;
+
+  /// No description provided for @methodMwlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe and other regions'**
+  String get methodMwlHint;
+
+  /// No description provided for @methodUmmAlQura.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura'**
+  String get methodUmmAlQura;
+
+  /// No description provided for @methodUmmAlQuraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Arabia'**
+  String get methodUmmAlQuraHint;
+
+  /// No description provided for @methodIsna.
+  ///
+  /// In en, this message translates to:
+  /// **'ISNA'**
+  String get methodIsna;
+
+  /// No description provided for @methodIsnaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'North America'**
+  String get methodIsnaHint;
+
+  /// No description provided for @madhabHanafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get madhabHanafi;
+
+  /// No description provided for @madhabShafi.
+  ///
+  /// In en, this message translates to:
+  /// **'Shafi\'i and others'**
+  String get madhabShafi;
+
+  /// No description provided for @prayerSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer time calculation'**
+  String get prayerSettingsTitle;
+
+  /// No description provided for @prayerCalibrated.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched to the Islamic Foundation timetable for {district}'**
+  String prayerCalibrated(String district);
+
+  /// No description provided for @prayerAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust by hand (minutes)'**
+  String get prayerAdjustTitle;
+
+  /// No description provided for @prayerAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only change these if your local mosque\'s times differ.'**
+  String get prayerAdjustHint;
+
+  /// No description provided for @prayerAdjustLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} one minute earlier'**
+  String prayerAdjustLess(String prayer);
+
+  /// No description provided for @prayerAdjustMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayer} one minute later'**
+  String prayerAdjustMore(String prayer);
+
+  /// No description provided for @locationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times now follow {district}.'**
+  String locationSaved(String district);
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources & about'**
+  String get sourcesTitle;
+
+  /// No description provided for @sourcesQuranArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Arabic text'**
+  String get sourcesQuranArabic;
+
+  /// No description provided for @sourcesTanzil.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanzil Project · CC BY 3.0 · unchanged'**
+  String get sourcesTanzil;
+
+  /// No description provided for @sourcesBanglaTranslations.
+  ///
+  /// In en, this message translates to:
+  /// **'Bangla translations'**
+  String get sourcesBanglaTranslations;
+
+  /// No description provided for @sourcesEnglishTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'English translation'**
+  String get sourcesEnglishTranslation;
+
+  /// No description provided for @sourcesTranslationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher} · QuranEnc.com · version {version}'**
+  String sourcesTranslationLine(String publisher, String version);
+
+  /// No description provided for @sourcesReportErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Found a mistake in a translation? Tell QuranEnc'**
+  String get sourcesReportErrors;
+
+  /// No description provided for @sourcesPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get sourcesPrayerTimes;
+
+  /// No description provided for @sourcesPrayerTimesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronomical calculation (adhan_dart, MIT), matched in Bangladesh to the Islamic Foundation\'s district timetables.'**
+  String get sourcesPrayerTimesBody;
+
+  /// No description provided for @sourcesDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'District locations'**
+  String get sourcesDistricts;
+
+  /// No description provided for @sourcesDistrictsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'bangladesh-geocode by Nuhil Mehdy (MIT).'**
+  String get sourcesDistrictsBody;
+
+  /// No description provided for @sourcesPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get sourcesPrivacy;
+
+  /// No description provided for @sourcesLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get sourcesLicenses;
+
+  /// No description provided for @sourcesFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Deen Sathi · ad-free'**
+  String get sourcesFooter;
+
+  /// No description provided for @methodKarachiShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Karachi'**
+  String get methodKarachiShort;
+
+  /// No description provided for @sourcesTanzilTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanzil Quran Text (Uthmani)'**
+  String get sourcesTanzilTitle;
 }
 
 class _AppLocalizationsDelegate

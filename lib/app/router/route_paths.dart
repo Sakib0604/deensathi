@@ -13,6 +13,10 @@ abstract final class RoutePaths {
   static const String tracker = '/tracker';
   static const String duas = '/duas';
   static const String more = '/more';
+  static const String settings = '/settings';
+  static const String settingsLocation = '/settings/location';
+  static const String settingsPrayer = '/settings/prayer';
+  static const String sources = '/sources';
 
   /// First-run flow: language → location → reminders.
   static const String welcome = '/welcome';

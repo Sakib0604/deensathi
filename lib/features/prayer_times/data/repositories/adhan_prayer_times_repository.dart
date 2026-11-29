@@ -63,6 +63,10 @@ class AdhanPrayerTimesRepository implements PrayerTimesRepository {
         adhan.CalculationMethodParameters.karachi(),
       CalculationMethodType.muslimWorldLeague =>
         adhan.CalculationMethodParameters.muslimWorldLeague(),
+      CalculationMethodType.ummAlQura =>
+        adhan.CalculationMethodParameters.ummAlQura(),
+      CalculationMethodType.isna =>
+        adhan.CalculationMethodParameters.northAmerica(),
     };
     params.madhab = switch (settings.madhab) {
       AsrMadhab.hanafi => adhan.Madhab.hanafi,

@@ -488,4 +488,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quranSajda => 'Sajda';
+
+  @override
+  String get moreQibla => 'Qibla';
+
+  @override
+  String get moreTasbih => 'Tasbih';
+
+  @override
+  String get moreTimetable => 'Ramadan timetable';
+
+  @override
+  String get moreZakat => 'Zakat calculator';
+
+  @override
+  String get moreSettings => 'Settings';
+
+  @override
+  String get moreGroupKhatm => 'Group Khatm';
+
+  @override
+  String get moreAccount => 'Account & sync';
+
+  @override
+  String get moreSources => 'Sources & privacy';
+
+  @override
+  String get moreSoon => 'Soon';
+
+  @override
+  String get moreFooter => 'Ad-free · your data stays on this phone';
+
+  @override
+  String get settingsPrayerSection => 'Prayer times';
+
+  @override
+  String get settingsLocation => 'Location';
+
+  @override
+  String get settingsMethod => 'Calculation method';
+
+  @override
+  String get settingsMadhab => 'Asr madhab';
+
+  @override
+  String get settingsAdjust => 'Adjust times (minutes)';
+
+  @override
+  String get settingsAdjustAuto => 'Automatic';
+
+  @override
+  String get settingsAdjustCustom => 'Adjusted';
+
+  @override
+  String get settingsAppSection => 'App';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get methodKarachi => 'Karachi (University of Islamic Sciences)';
+
+  @override
+  String get methodKarachiHint => 'Bangladesh, India, Pakistan · recommended';
+
+  @override
+  String get methodMwl => 'Muslim World League';
+
+  @override
+  String get methodMwlHint => 'Europe and other regions';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura';
+
+  @override
+  String get methodUmmAlQuraHint => 'Saudi Arabia';
+
+  @override
+  String get methodIsna => 'ISNA';
+
+  @override
+  String get methodIsnaHint => 'North America';
+
+  @override
+  String get madhabHanafi => 'Hanafi';
+
+  @override
+  String get madhabShafi => 'Shafi\'i and others';
+
+  @override
+  String get prayerSettingsTitle => 'Prayer time calculation';
+
+  @override
+  String prayerCalibrated(String district) {
+    return 'Matched to the Islamic Foundation timetable for $district';
+  }
+
+  @override
+  String get prayerAdjustTitle => 'Adjust by hand (minutes)';
+
+  @override
+  String get prayerAdjustHint =>
+      'Only change these if your local mosque\'s times differ.';
+
+  @override
+  String prayerAdjustLess(String prayer) {
+    return '$prayer one minute earlier';
+  }
+
+  @override
+  String prayerAdjustMore(String prayer) {
+    return '$prayer one minute later';
+  }
+
+  @override
+  String locationSaved(String district) {
+    return 'Prayer times now follow $district.';
+  }
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get sourcesTitle => 'Sources & about';
+
+  @override
+  String get sourcesQuranArabic => 'Quran Arabic text';
+
+  @override
+  String get sourcesTanzil => 'Tanzil Project · CC BY 3.0 · unchanged';
+
+  @override
+  String get sourcesBanglaTranslations => 'Bangla translations';
+
+  @override
+  String get sourcesEnglishTranslation => 'English translation';
+
+  @override
+  String sourcesTranslationLine(String publisher, String version) {
+    return '$publisher · QuranEnc.com · version $version';
+  }
+
+  @override
+  String get sourcesReportErrors =>
+      'Found a mistake in a translation? Tell QuranEnc';
+
+  @override
+  String get sourcesPrayerTimes => 'Prayer times';
+
+  @override
+  String get sourcesPrayerTimesBody =>
+      'Astronomical calculation (adhan_dart, MIT), matched in Bangladesh to the Islamic Foundation\'s district timetables.';
+
+  @override
+  String get sourcesDistricts => 'District locations';
+
+  @override
+  String get sourcesDistrictsBody => 'bangladesh-geocode by Nuhil Mehdy (MIT).';
+
+  @override
+  String get sourcesPrivacy => 'Privacy policy';
+
+  @override
+  String get sourcesLicenses => 'Open-source licences';
+
+  @override
+  String get sourcesFooter => 'Deen Sathi · ad-free';
+
+  @override
+  String get methodKarachiShort => 'Karachi';
+
+  @override
+  String get sourcesTanzilTitle => 'Tanzil Quran Text (Uthmani)';
 }

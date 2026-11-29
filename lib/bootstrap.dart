@@ -10,6 +10,8 @@ import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
+import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
+import 'package:deensathi/features/prayer_times/data/repositories/prefs_prayer_user_settings_repository.dart';
 import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/prefs_quran_prefs_repository.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -32,11 +34,12 @@ Future<void> bootstrap({
   // Small local data the first frame needs: saved settings (language,
   // district, onboarding done) and the bundled district list.
   final prefs = await SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(
+    cacheOptions: SharedPreferencesWithCacheOptions(
       allowList: {
         ...PrefsSettingsRepository.keys,
         ...PrefsKhatmRepository.keys,
         ...PrefsQuranPrefsRepository.keys,
+        ...PrefsPrayerUserSettingsRepository.keys,
       },
     ),
   );
@@ -68,6 +71,9 @@ Future<void> bootstrap({
         ),
         districtsProvider.overrideWithValue(districts),
         khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
+        prayerUserSettingsRepositoryProvider.overrideWithValue(
+          PrefsPrayerUserSettingsRepository(prefs),
+        ),
         quranPrefsRepositoryProvider.overrideWithValue(
           PrefsQuranPrefsRepository(prefs),
         ),

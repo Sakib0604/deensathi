@@ -14,6 +14,9 @@ import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
+import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
+import 'package:deensathi/features/prayer_times/domain/entities/prayer_user_settings.dart';
+import 'package:deensathi/features/prayer_times/domain/repositories/prayer_user_settings_repository.dart';
 import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
@@ -90,12 +93,16 @@ Future<List<Override>> fixedDayOverrides(
   String districtId = 'dhaka',
   String language = 'bn',
   KhatmRepository? khatm,
+  PrayerUserSettingsRepository? prayer,
 }) async {
   final districts = await loadBundledDistricts();
   return [
     clockProvider.overrideWith((ref) => Stream.value(now)),
     todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
     districtsProvider.overrideWithValue(districts),
+    prayerUserSettingsRepositoryProvider.overrideWithValue(
+      prayer ?? InMemoryPrayerUserSettingsRepository(),
+    ),
     khatmRepositoryProvider.overrideWithValue(
       khatm ?? InMemoryKhatmRepository(),
     ),
@@ -151,3 +158,21 @@ List<Override> quranOverrides(InMemoryQuranPrefsRepository prefs) => [
   quranRepositoryProvider.overrideWithValue(diskQuranRepository()),
   quranPrefsRepositoryProvider.overrideWithValue(prefs),
 ];
+
+class InMemoryPrayerUserSettingsRepository
+    implements PrayerUserSettingsRepository {
+  InMemoryPrayerUserSettingsRepository([
+    this.saved = const PrayerUserSettings(),
+  ]);
+
+  PrayerUserSettings saved;
+
+  @override
+  Result<PrayerUserSettings> read() => Ok(saved);
+
+  @override
+  Future<Result<void>> save(PrayerUserSettings settings) async {
+    saved = settings;
+    return const Ok(null);
+  }
+}
