@@ -69,5 +69,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/districts.json
+    - assets/quran/
+    - assets/quran/ar/
+    - assets/quran/tr/bengali_zakaria/
+    - assets/quran/tr/bengali_rwwad/
+    - assets/quran/tr/english_saheeh/
+    - assets/quran/fn/bengali_zakaria/
+    - assets/quran/fn/bengali_rwwad/
+    - assets/quran/fn/english_saheeh/
   # TODO(week1): add the HindSiliguri and Amiri font families once the .ttf
   # files are in assets/fonts/ (see README step 4).

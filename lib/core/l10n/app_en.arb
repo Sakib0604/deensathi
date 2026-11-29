@@ -278,5 +278,103 @@
       }
     }
   },
-  "featureOff": "This feature is turned off for now"
+  "featureOff": "This feature is turned off for now",
+  "quranSearchHint": "Surah name or number",
+  "quranLastRead": "Where you left off",
+  "quranContinue": "Continue",
+  "quranSurahAyah": "{surah} · Ayah {ayah}",
+  "@quranSurahAyah": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTabSurah": "Surah",
+  "quranTabPara": "Para",
+  "quranTabBookmarks": "Bookmarks",
+  "quranMeccan": "Meccan",
+  "quranMedinan": "Medinan",
+  "quranSurahMeta": "{type} · {count} ayahs",
+  "@quranSurahMeta": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranParaName": "Para {number}",
+  "@quranParaName": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranParaStart": "Starts: {surah} {ayah} · page {page}",
+  "@quranParaStart": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "quranNoBookmarks": "No bookmarks yet. Tap the bookmark icon on an ayah to save it.",
+  "quranNoSurahFound": "No surah found",
+  "quranReaderSubtitle": "Surah {number} · {type} · {count} ayahs",
+  "@quranReaderSubtitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTranslation": "Translation",
+  "quranTextSettings": "Text size and translation",
+  "quranTextSize": "Text size",
+  "quranSmaller": "Smaller",
+  "quranLarger": "Larger",
+  "quranChooseTranslation": "Choose translation",
+  "quranTranslationVersion": "{publisher} · version {version}",
+  "@quranTranslationVersion": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "quranLastReadMarker": "Last read",
+  "quranBookmarkAdd": "Bookmark this ayah",
+  "quranBookmarkRemove": "Remove bookmark",
+  "quranFootnotes": "Footnotes",
+  "quranAyahNumber": "Ayah {number}",
+  "@quranAyahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSajda": "Sajda"
 }

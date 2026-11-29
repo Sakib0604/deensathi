@@ -8,6 +8,7 @@ import 'package:deensathi/features/more/presentation/screens/more_screen.dart';
 import 'package:deensathi/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:deensathi/features/prayer_times/presentation/screens/timetable_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
+import 'package:deensathi/features/quran/presentation/screens/surah_reader_screen.dart';
 import 'package:deensathi/features/tracker/presentation/screens/tracker_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,6 +75,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.quran,
                 builder: (context, state) => const QuranScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.surahPattern,
+                builder: (context, state) => SurahReaderScreen(
+                  surahId:
+                      int.tryParse(state.pathParameters['surah'] ?? '') ?? 1,
+                  initialAyah:
+                      int.tryParse(state.uri.queryParameters['ayah'] ?? '') ??
+                      1,
+                ),
               ),
             ],
           ),

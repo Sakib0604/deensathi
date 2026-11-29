@@ -5,6 +5,11 @@ abstract final class RoutePaths {
   static const String timetable = '/timetable';
   static const String khatm = '/khatm';
   static const String quran = '/quran';
+
+  /// Reader route pattern; build links with [surah].
+  static const String surahPattern = '/quran/:surah';
+  static String surah(int id, {int? ayah}) =>
+      ayah == null ? '/quran/$id' : '/quran/$id?ayah=$ayah';
   static const String tracker = '/tracker';
   static const String duas = '/duas';
   static const String more = '/more';

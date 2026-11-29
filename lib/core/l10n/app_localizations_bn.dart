@@ -389,4 +389,103 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get featureOff => 'এই ফিচার এখন বন্ধ আছে';
+
+  @override
+  String get quranSearchHint => 'সূরার নাম বা নম্বর';
+
+  @override
+  String get quranLastRead => 'শেষ যেখানে পড়েছেন';
+
+  @override
+  String get quranContinue => 'চালিয়ে যান';
+
+  @override
+  String quranSurahAyah(String surah, String ayah) {
+    return '$surah · আয়াত $ayah';
+  }
+
+  @override
+  String get quranTabSurah => 'সূরা';
+
+  @override
+  String get quranTabPara => 'পারা';
+
+  @override
+  String get quranTabBookmarks => 'বুকমার্ক';
+
+  @override
+  String get quranMeccan => 'মক্কী';
+
+  @override
+  String get quranMedinan => 'মাদানী';
+
+  @override
+  String quranSurahMeta(String type, String count) {
+    return '$type · $count আয়াত';
+  }
+
+  @override
+  String quranParaName(String number) {
+    return 'পারা $number';
+  }
+
+  @override
+  String quranParaStart(String surah, String ayah, String page) {
+    return 'শুরু: $surah $ayah · পৃষ্ঠা $page';
+  }
+
+  @override
+  String get quranNoBookmarks =>
+      'কোনো বুকমার্ক নেই। আয়াতের বুকমার্ক চিহ্নে চাপ দিয়ে সংরক্ষণ করুন।';
+
+  @override
+  String get quranNoSurahFound => 'কোনো সূরা পাওয়া যায়নি';
+
+  @override
+  String quranReaderSubtitle(String number, String type, String count) {
+    return 'সূরা $number · $type · $count আয়াত';
+  }
+
+  @override
+  String get quranTranslation => 'অনুবাদ';
+
+  @override
+  String get quranTextSettings => 'লেখার আকার ও অনুবাদ';
+
+  @override
+  String get quranTextSize => 'লেখার আকার';
+
+  @override
+  String get quranSmaller => 'ছোট করুন';
+
+  @override
+  String get quranLarger => 'বড় করুন';
+
+  @override
+  String get quranChooseTranslation => 'অনুবাদ বেছে নিন';
+
+  @override
+  String quranTranslationVersion(String publisher, String version) {
+    return '$publisher · সংস্করণ $version';
+  }
+
+  @override
+  String get quranLastReadMarker => 'শেষ পড়া';
+
+  @override
+  String get quranBookmarkAdd => 'আয়াতটি বুকমার্ক করুন';
+
+  @override
+  String get quranBookmarkRemove => 'বুকমার্ক সরান';
+
+  @override
+  String get quranFootnotes => 'টীকা';
+
+  @override
+  String quranAyahNumber(String number) {
+    return 'আয়াত $number';
+  }
+
+  @override
+  String get quranSajda => 'সিজদা';
 }

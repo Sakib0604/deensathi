@@ -80,4 +80,9 @@ abstract final class AppTextStyles {
     height: 1.9,
     color: AppColors.ink,
   );
+
+  /// Arabic sizes: ayah text (scaled by the reader's text size) and the
+  /// Arabic surah name in lists.
+  static const double arabicSize = 26;
+  static const double arabicNameSize = 20;
 }

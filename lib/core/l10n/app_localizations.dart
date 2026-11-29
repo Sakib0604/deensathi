@@ -727,6 +727,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This feature is turned off for now'**
   String get featureOff;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah name or number'**
+  String get quranSearchHint;
+
+  /// No description provided for @quranLastRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you left off'**
+  String get quranLastRead;
+
+  /// No description provided for @quranContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get quranContinue;
+
+  /// No description provided for @quranSurahAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} · Ayah {ayah}'**
+  String quranSurahAyah(String surah, String ayah);
+
+  /// No description provided for @quranTabSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah'**
+  String get quranTabSurah;
+
+  /// No description provided for @quranTabPara.
+  ///
+  /// In en, this message translates to:
+  /// **'Para'**
+  String get quranTabPara;
+
+  /// No description provided for @quranTabBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get quranTabBookmarks;
+
+  /// No description provided for @quranMeccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get quranMeccan;
+
+  /// No description provided for @quranMedinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get quranMedinan;
+
+  /// No description provided for @quranSurahMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {count} ayahs'**
+  String quranSurahMeta(String type, String count);
+
+  /// No description provided for @quranParaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Para {number}'**
+  String quranParaName(String number);
+
+  /// No description provided for @quranParaStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts: {surah} {ayah} · page {page}'**
+  String quranParaStart(String surah, String ayah, String page);
+
+  /// No description provided for @quranNoBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet. Tap the bookmark icon on an ayah to save it.'**
+  String get quranNoBookmarks;
+
+  /// No description provided for @quranNoSurahFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No surah found'**
+  String get quranNoSurahFound;
+
+  /// No description provided for @quranReaderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {number} · {type} · {count} ayahs'**
+  String quranReaderSubtitle(String number, String type, String count);
+
+  /// No description provided for @quranTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get quranTranslation;
+
+  /// No description provided for @quranTextSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size and translation'**
+  String get quranTextSettings;
+
+  /// No description provided for @quranTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get quranTextSize;
+
+  /// No description provided for @quranSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller'**
+  String get quranSmaller;
+
+  /// No description provided for @quranLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get quranLarger;
+
+  /// No description provided for @quranChooseTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose translation'**
+  String get quranChooseTranslation;
+
+  /// No description provided for @quranTranslationVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher} · version {version}'**
+  String quranTranslationVersion(String publisher, String version);
+
+  /// No description provided for @quranLastReadMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Last read'**
+  String get quranLastReadMarker;
+
+  /// No description provided for @quranBookmarkAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark this ayah'**
+  String get quranBookmarkAdd;
+
+  /// No description provided for @quranBookmarkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get quranBookmarkRemove;
+
+  /// No description provided for @quranFootnotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Footnotes'**
+  String get quranFootnotes;
+
+  /// No description provided for @quranAyahNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {number}'**
+  String quranAyahNumber(String number);
+
+  /// No description provided for @quranSajda.
+  ///
+  /// In en, this message translates to:
+  /// **'Sajda'**
+  String get quranSajda;
 }
 
 class _AppLocalizationsDelegate

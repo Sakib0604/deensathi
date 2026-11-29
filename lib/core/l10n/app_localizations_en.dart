@@ -389,4 +389,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureOff => 'This feature is turned off for now';
+
+  @override
+  String get quranSearchHint => 'Surah name or number';
+
+  @override
+  String get quranLastRead => 'Where you left off';
+
+  @override
+  String get quranContinue => 'Continue';
+
+  @override
+  String quranSurahAyah(String surah, String ayah) {
+    return '$surah · Ayah $ayah';
+  }
+
+  @override
+  String get quranTabSurah => 'Surah';
+
+  @override
+  String get quranTabPara => 'Para';
+
+  @override
+  String get quranTabBookmarks => 'Bookmarks';
+
+  @override
+  String get quranMeccan => 'Meccan';
+
+  @override
+  String get quranMedinan => 'Medinan';
+
+  @override
+  String quranSurahMeta(String type, String count) {
+    return '$type · $count ayahs';
+  }
+
+  @override
+  String quranParaName(String number) {
+    return 'Para $number';
+  }
+
+  @override
+  String quranParaStart(String surah, String ayah, String page) {
+    return 'Starts: $surah $ayah · page $page';
+  }
+
+  @override
+  String get quranNoBookmarks =>
+      'No bookmarks yet. Tap the bookmark icon on an ayah to save it.';
+
+  @override
+  String get quranNoSurahFound => 'No surah found';
+
+  @override
+  String quranReaderSubtitle(String number, String type, String count) {
+    return 'Surah $number · $type · $count ayahs';
+  }
+
+  @override
+  String get quranTranslation => 'Translation';
+
+  @override
+  String get quranTextSettings => 'Text size and translation';
+
+  @override
+  String get quranTextSize => 'Text size';
+
+  @override
+  String get quranSmaller => 'Smaller';
+
+  @override
+  String get quranLarger => 'Larger';
+
+  @override
+  String get quranChooseTranslation => 'Choose translation';
+
+  @override
+  String quranTranslationVersion(String publisher, String version) {
+    return '$publisher · version $version';
+  }
+
+  @override
+  String get quranLastReadMarker => 'Last read';
+
+  @override
+  String get quranBookmarkAdd => 'Bookmark this ayah';
+
+  @override
+  String get quranBookmarkRemove => 'Remove bookmark';
+
+  @override
+  String get quranFootnotes => 'Footnotes';
+
+  @override
+  String quranAyahNumber(String number) {
+    return 'Ayah $number';
+  }
+
+  @override
+  String get quranSajda => 'Sajda';
 }

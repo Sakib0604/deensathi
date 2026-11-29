@@ -58,6 +58,10 @@ abstract final class AppSizes {
 
   /// List rows: a plain option, and a two-line choice with an icon tile.
   static const double listRow = 52;
+  static const double listRowTall = 60;
+
+  /// Number tile in Quran lists.
+  static const double numberTile = 36;
   static const double choiceRow = 72;
 
   /// Progress ring (Khatm today) and bars.

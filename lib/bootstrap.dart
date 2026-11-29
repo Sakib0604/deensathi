@@ -10,6 +10,8 @@ import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
+import 'package:deensathi/features/quran/data/quran_providers.dart';
+import 'package:deensathi/features/quran/data/repositories/prefs_quran_prefs_repository.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -34,6 +36,7 @@ Future<void> bootstrap({
       allowList: {
         ...PrefsSettingsRepository.keys,
         ...PrefsKhatmRepository.keys,
+        ...PrefsQuranPrefsRepository.keys,
       },
     ),
   );
@@ -65,6 +68,9 @@ Future<void> bootstrap({
         ),
         districtsProvider.overrideWithValue(districts),
         khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
+        quranPrefsRepositoryProvider.overrideWithValue(
+          PrefsQuranPrefsRepository(prefs),
+        ),
         remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],
       child: const DeenSathiApp(),

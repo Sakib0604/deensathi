@@ -97,7 +97,7 @@ mosque/community groups, recurring monthly khatm.
 | State | Riverpod (`Notifier`/`AsyncNotifier`, no code generation) |
 | Routing | go_router with `StatefulShellRoute` (5 tabs), path URLs on web |
 | HTTP | dio, wrapped by `ApiClient` (only used once a server exists) |
-| Local DB | drift (SQLite); `shared_preferences` for settings |
+| Local DB | Quran: bundled split JSON (no DB); drift (SQLite) when app data needs it; `shared_preferences` for settings |
 | Prayer times | `adhan_dart` (offline calculation) |
 | Notifications | `flutter_local_notifications` + `timezone` |
 | Qibla / widget | `flutter_qiblah`, `home_widget` |
@@ -174,6 +174,14 @@ parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
 tablet/desktop Home variants, district chip → Settings.
 
+Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
+bookmark lists with search, a "continue reading" card, and a reader that
+builds only visible ayahs outward from the opening ayah, saves the top ayah
+as last read when scrolling stops, toggles translation, changes text size,
+switches between the three translations, and opens footnotes on demand
+(`<b>` rendered as bold, text otherwise untouched). Reading prefs live in
+shared_preferences. The Arabic uses the system font until Amiri is bundled.
+
 Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
 khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
 extra reading spreads over the remaining days (day 1 = 21 pages). The log is
@@ -237,11 +245,14 @@ to `main` and `dev`.
 - **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
   metadata. Bangla surah names written by us.
 - Build script `tool/quran/build_quran.py` (Python standard library):
-  `fetch` downloads into `tool/quran/sources/`, `build` writes
-  `assets/quran/quran.sqlite` + `assets/quran/surah/NNN.json` + `index.json`,
-  `verify` (CI) checks counts and that every text is byte-identical to the
-  source. Zakaria's footnotes are long commentary, so the data is large
-  (SQLite 21 MB, JSON 19 MB; ~4.5 MB each compressed).
+  `fetch` downloads into `tool/quran/sources/`, `build` writes split JSON to
+  `assets/quran/` — `index.json`, `ar/NNN.json` (Arabic + juz/page/sajda),
+  `tr/<key>/NNN.json` (translation text), `fn/<key>/NNN.json` (footnotes,
+  loaded only when opened) — and `verify` (CI) checks counts and that every
+  text is byte-identical to the source. Same files on every platform; opening
+  Al-Baqarah loads ~280 KB (Zakaria's footnotes alone are 1 MB, so they stay
+  separate). Bangla surah names: `tool/quran/surah_names_bn.json` (ours;
+  review before release).
 - CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
 - **Never edit, trim or "fix" Quran or translation text in code.**
 - Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
@@ -620,3 +631,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |
 | 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
 | 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |
+| 2026-11-29 | Quran data = split JSON on every platform (no SQLite/drift for the Quran): least memory and load time; footnotes in separate files loaded on demand |

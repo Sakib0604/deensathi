@@ -14,6 +14,10 @@ import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
+import 'package:deensathi/features/quran/data/quran_providers.dart';
+import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
+import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
+import 'package:deensathi/features/quran/domain/repositories/quran_repository.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// The real bundled district file, read from disk.
@@ -121,3 +125,29 @@ class InMemoryKhatmRepository implements KhatmRepository {
     return const Ok(null);
   }
 }
+
+class InMemoryQuranPrefsRepository implements QuranPrefsRepository {
+  InMemoryQuranPrefsRepository([this.saved = const QuranPrefs()]);
+
+  QuranPrefs saved;
+
+  @override
+  Result<QuranPrefs> read() => Ok(saved);
+
+  @override
+  Future<Result<void>> save(QuranPrefs prefs) async {
+    saved = prefs;
+    return const Ok(null);
+  }
+}
+
+/// The real bundled Quran files, read from disk.
+AssetQuranRepository diskQuranRepository() => AssetQuranRepository(
+  loadString: (path) async => File(path).readAsStringSync(),
+);
+
+/// Overrides for Quran screens: real data, in-memory reading prefs.
+List<Override> quranOverrides(InMemoryQuranPrefsRepository prefs) => [
+  quranRepositoryProvider.overrideWithValue(diskQuranRepository()),
+  quranPrefsRepositoryProvider.overrideWithValue(prefs),
+];
