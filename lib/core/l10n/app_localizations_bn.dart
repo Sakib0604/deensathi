@@ -707,4 +707,33 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackerQuran => 'কুরআন পাঠ';
+
+  @override
+  String get duasCategoryRamadan => 'রমজান';
+
+  @override
+  String get duasCategoryMorningEvening => 'সকাল-সন্ধ্যা';
+
+  @override
+  String get duasCategoryPrayer => 'নামাজ';
+
+  @override
+  String get duasCategoryDaily => 'দৈনন্দিন';
+
+  @override
+  String get duasPronunciation => 'উচ্চারণ';
+
+  @override
+  String get duasMeaning => 'অর্থ';
+
+  @override
+  String duasSource(String source) {
+    return 'সূত্র: $source';
+  }
+
+  @override
+  String get duasCopy => 'কপি করুন';
+
+  @override
+  String get duasCopied => 'দোয়াটি কপি হয়েছে';
 }

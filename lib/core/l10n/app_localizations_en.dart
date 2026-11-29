@@ -708,4 +708,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackerQuran => 'Quran reading';
+
+  @override
+  String get duasCategoryRamadan => 'Ramadan';
+
+  @override
+  String get duasCategoryMorningEvening => 'Morning & evening';
+
+  @override
+  String get duasCategoryPrayer => 'Prayer';
+
+  @override
+  String get duasCategoryDaily => 'Daily';
+
+  @override
+  String get duasPronunciation => 'Pronunciation';
+
+  @override
+  String get duasMeaning => 'Meaning';
+
+  @override
+  String duasSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get duasCopy => 'Copy';
+
+  @override
+  String get duasCopied => 'Dua copied';
 }

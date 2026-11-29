@@ -70,6 +70,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/districts.json
+    - assets/data/duas.json
     - assets/quran/
     - assets/quran/ar/
     - assets/quran/tr/bengali_zakaria/

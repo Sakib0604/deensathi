@@ -208,6 +208,14 @@ and a fasting streak. Ticks are stored per calendar date in
 shared_preferences (`tracker.log`), on the device only. Before Ramadan the
 tab says when it starts.
 
+Duas (tab `/duas`, switch `feature_duas`): four sections (Ramadan,
+morning-evening, prayer, daily); the chosen dua in full (title, when to say
+it, Arabic, pronunciation, meaning, source, copy button) and the section's
+other duas below it. Content: `assets/data/duas.json` (16 duas, Bangla and
+English for every field) with `"reviewed": false` — **it must be reviewed by
+a knowledgeable person before release**, then set to true. No audio (after
+Eid); copy instead of share until a share package is approved.
+
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
 for offsets and FCM topics) and `core/settings/` (`AppSettings` in
@@ -654,3 +662,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |
 | 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |
 | 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |
+| 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |

@@ -527,5 +527,21 @@
   },
   "trackerFast": "Fast",
   "trackerTaraweeh": "Taraweeh",
-  "trackerQuran": "Quran reading"
+  "trackerQuran": "Quran reading",
+  "duasCategoryRamadan": "Ramadan",
+  "duasCategoryMorningEvening": "Morning & evening",
+  "duasCategoryPrayer": "Prayer",
+  "duasCategoryDaily": "Daily",
+  "duasPronunciation": "Pronunciation",
+  "duasMeaning": "Meaning",
+  "duasSource": "Source: {source}",
+  "@duasSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "duasCopy": "Copy",
+  "duasCopied": "Dua copied"
 }

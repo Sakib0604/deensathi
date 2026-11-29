@@ -1285,6 +1285,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quran reading'**
   String get trackerQuran;
+
+  /// No description provided for @duasCategoryRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get duasCategoryRamadan;
+
+  /// No description provided for @duasCategoryMorningEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning & evening'**
+  String get duasCategoryMorningEvening;
+
+  /// No description provided for @duasCategoryPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get duasCategoryPrayer;
+
+  /// No description provided for @duasCategoryDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get duasCategoryDaily;
+
+  /// No description provided for @duasPronunciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation'**
+  String get duasPronunciation;
+
+  /// No description provided for @duasMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get duasMeaning;
+
+  /// No description provided for @duasSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String duasSource(String source);
+
+  /// No description provided for @duasCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get duasCopy;
+
+  /// No description provided for @duasCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua copied'**
+  String get duasCopied;
 }
 
 class _AppLocalizationsDelegate

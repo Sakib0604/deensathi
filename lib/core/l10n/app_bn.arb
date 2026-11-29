@@ -197,5 +197,14 @@
   "trackerDayCell": "{weekday}, রোজা {day}",
   "trackerFast": "রোজা",
   "trackerTaraweeh": "তারাবিহ",
-  "trackerQuran": "কুরআন পাঠ"
+  "trackerQuran": "কুরআন পাঠ",
+  "duasCategoryRamadan": "রমজান",
+  "duasCategoryMorningEvening": "সকাল-সন্ধ্যা",
+  "duasCategoryPrayer": "নামাজ",
+  "duasCategoryDaily": "দৈনন্দিন",
+  "duasPronunciation": "উচ্চারণ",
+  "duasMeaning": "অর্থ",
+  "duasSource": "সূত্র: {source}",
+  "duasCopy": "কপি করুন",
+  "duasCopied": "দোয়াটি কপি হয়েছে"
 }
