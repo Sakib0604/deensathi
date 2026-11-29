@@ -862,4 +862,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get directionNorthWest => 'North-west';
+
+  @override
+  String get reminderChannelFasting => 'Sehri & Iftar';
+
+  @override
+  String get reminderChannelPrayer => 'Prayer times';
+
+  @override
+  String reminderSehriTitle(String minutes) {
+    return '$minutes minutes left for Sehri';
+  }
+
+  @override
+  String reminderSehriBody(String time, String place) {
+    return 'Sehri ends at $time · $place';
+  }
+
+  @override
+  String reminderIftarTitle(String minutes) {
+    return '$minutes minutes to Iftar';
+  }
+
+  @override
+  String reminderIftarBody(String time, String place) {
+    return 'Iftar at $time · $place';
+  }
+
+  @override
+  String reminderPrayerTitle(String prayer) {
+    return 'Time for $prayer';
+  }
+
+  @override
+  String reminderPrayerBody(String time, String place) {
+    return '$time · $place';
+  }
+
+  @override
+  String get settingsRemindersSection => 'Reminders';
+
+  @override
+  String get settingsReminderSehri => 'Sehri reminder';
+
+  @override
+  String settingsReminderSehriSub(String minutes) {
+    return '$minutes minutes before it ends';
+  }
+
+  @override
+  String get settingsReminderIftar => 'Iftar reminder';
+
+  @override
+  String settingsReminderIftarSub(String minutes) {
+    return '$minutes minutes before Iftar';
+  }
+
+  @override
+  String get settingsReminderPrayers => 'Prayer times';
+
+  @override
+  String get settingsReminderPrayersSub =>
+      'A notification when each prayer time starts';
+
+  @override
+  String get settingsReminderDenied =>
+      'Notifications aren\'t allowed. Turn them on in your phone\'s settings.';
+
+  @override
+  String get settingsExactAlarmNotice =>
+      'Allow \"Alarms & reminders\" so reminders come on time; otherwise they may be a few minutes late.';
+
+  @override
+  String get settingsExactAlarmAllow => 'Allow';
+
+  @override
+  String get settingsBatteryNotice =>
+      'On some phones, battery saving stops reminders.';
+
+  @override
+  String get settingsBatteryHelpLink => 'See how to fix it';
+
+  @override
+  String get batteryHelpTitle => 'Getting reminders reliably';
+
+  @override
+  String get batteryHelpIntro =>
+      'Many phones block notifications from closed apps to save battery. Do these steps once.';
+
+  @override
+  String get batteryHelpStepBattery =>
+      'Settings › Apps › Deen Sathi › Battery: choose \"Unrestricted\".';
+
+  @override
+  String get batteryHelpStepXiaomi =>
+      'Xiaomi/Redmi/Poco: turn on \"Autostart\" in App info and set Battery saver to \"No restrictions\".';
+
+  @override
+  String get batteryHelpStepSamsung =>
+      'Samsung: Settings › Battery › Background usage limits: add Deen Sathi to \"Never sleeping apps\".';
+
+  @override
+  String get batteryHelpStepOther =>
+      'Oppo/Vivo/Realme: turn on \"Auto launch\" and \"Allow background activity\" in App info.';
+
+  @override
+  String get batteryHelpStepExact =>
+      'Keep Deen Sathi\'s \"Alarms & reminders\" permission on.';
+
+  @override
+  String get batteryHelpOpenApp =>
+      'Reminders are refreshed every time you open the app, so open it now and then.';
 }

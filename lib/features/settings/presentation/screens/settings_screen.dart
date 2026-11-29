@@ -9,6 +9,7 @@ import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/choice_row.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
 import 'package:deensathi/features/settings/presentation/widgets/prayer_labels_ext.dart';
+import 'package:deensathi/features/settings/presentation/widgets/reminders_section.dart';
 import 'package:deensathi/features/settings/presentation/widgets/settings_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,8 +64,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
         ),
-        // TODO(week2): reminder switches once the notification scheduler
-        // exists (Android/iOS only).
+        const RemindersSection(),
         AppSectionLabel(l10n.settingsAppSection),
         AppCard(
           padding: EdgeInsets.zero,

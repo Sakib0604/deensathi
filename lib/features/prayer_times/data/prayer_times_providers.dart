@@ -5,8 +5,10 @@ import 'package:deensathi/features/prayer_times/domain/entities/prayer_calculati
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_location.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_schedule.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_user_settings.dart';
+import 'package:deensathi/features/prayer_times/domain/entities/reminder_plan.dart';
 import 'package:deensathi/features/prayer_times/domain/repositories/prayer_times_repository.dart';
 import 'package:deensathi/features/prayer_times/domain/repositories/prayer_user_settings_repository.dart';
+import 'package:deensathi/features/prayer_times/domain/repositories/reminder_settings_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The location prayer times are calculated for: the chosen district
@@ -88,3 +90,29 @@ final prayerTimesRepositoryProvider = Provider<PrayerTimesRepository>(
     settings: ref.watch(prayerCalculationSettingsProvider),
   ),
 );
+
+/// Set in `bootstrap()` once shared_preferences is ready.
+final reminderSettingsRepositoryProvider = Provider<ReminderSettingsRepository>(
+  (ref) => throw UnimplementedError(
+    'reminderSettingsRepositoryProvider is set in bootstrap()',
+  ),
+);
+
+/// Which reminders the user wants (Sehri, Iftar, prayer times).
+class ReminderSettingsNotifier extends Notifier<ReminderSettings> {
+  @override
+  ReminderSettings build() => ref
+      .watch(reminderSettingsRepositoryProvider)
+      .read()
+      .fold(onOk: (s) => s, onErr: (_) => const ReminderSettings());
+
+  Future<void> set(ReminderSettings next) async {
+    state = next;
+    await ref.read(reminderSettingsRepositoryProvider).save(next);
+  }
+}
+
+final reminderSettingsProvider =
+    NotifierProvider<ReminderSettingsNotifier, ReminderSettings>(
+      ReminderSettingsNotifier.new,
+    );

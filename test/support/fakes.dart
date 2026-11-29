@@ -17,7 +17,9 @@ import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_user_settings.dart';
+import 'package:deensathi/features/prayer_times/domain/entities/reminder_plan.dart';
 import 'package:deensathi/features/prayer_times/domain/repositories/prayer_user_settings_repository.dart';
+import 'package:deensathi/features/prayer_times/domain/repositories/reminder_settings_repository.dart';
 import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
@@ -56,12 +58,29 @@ class InMemorySettingsRepository implements SettingsRepository {
 }
 
 class FakeNotificationService implements NotificationService {
-  FakeNotificationService({this.isSupported = true, this.grants = true});
+  FakeNotificationService({
+    this.isSupported = true,
+    this.grants = true,
+    this.exact = true,
+    this.maxPending = 60,
+    this.needsBatteryHelp = true,
+  });
 
   @override
   final bool isSupported;
   final bool grants;
+  bool exact;
+  @override
+  final int maxPending;
+  @override
+  final bool needsBatteryHelp;
   int permissionRequests = 0;
+  int exactRequests = 0;
+
+  /// What is "on the device" after the last [replaceAll].
+  List<ScheduledReminder> scheduled = const [];
+  int replaceCalls = 0;
+  ReminderChannelNames? channels;
 
   @override
   Future<bool> requestPermission() async {
@@ -70,15 +89,27 @@ class FakeNotificationService implements NotificationService {
   }
 
   @override
-  Future<void> scheduleReminder({
-    required int id,
-    required DateTime at,
-    required String title,
-    required String body,
-  }) async {}
+  Future<bool> canScheduleExact() async => exact;
 
   @override
-  Future<void> cancelAll() async {}
+  Future<bool> requestExactAlarms() async {
+    exactRequests++;
+    exact = true;
+    return true;
+  }
+
+  @override
+  Future<void> replaceAll(
+    List<ScheduledReminder> reminders, {
+    required ReminderChannelNames channels,
+  }) async {
+    replaceCalls++;
+    scheduled = reminders;
+    this.channels = channels;
+  }
+
+  @override
+  Future<void> cancelAll() async => scheduled = const [];
 }
 
 class FakeDeviceLocationService implements DeviceLocationService {
@@ -103,6 +134,9 @@ Future<List<Override>> fixedDayOverrides(
   PrayerUserSettingsRepository? prayer,
   TrackerRepository? tracker,
   TasbihRepository? tasbih,
+  ReminderSettingsRepository? reminders,
+  NotificationService? notifications,
+  bool remindersEnabled = false,
 }) async {
   final districts = await loadBundledDistricts();
   return [
@@ -121,16 +155,40 @@ Future<List<Override>> fixedDayOverrides(
     tasbihRepositoryProvider.overrideWithValue(
       tasbih ?? InMemoryTasbihRepository(),
     ),
+    reminderSettingsRepositoryProvider.overrideWithValue(
+      reminders ?? InMemoryReminderSettingsRepository(),
+    ),
+    notificationServiceProvider.overrideWithValue(
+      notifications ?? FakeNotificationService(isSupported: false),
+    ),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(
           languageCode: language,
           districtId: districtId,
           hasOnboarded: true,
+          remindersEnabled: remindersEnabled,
         ),
       ),
     ),
   ];
+}
+
+class InMemoryReminderSettingsRepository implements ReminderSettingsRepository {
+  InMemoryReminderSettingsRepository([
+    this.settings = const ReminderSettings(),
+  ]);
+
+  ReminderSettings settings;
+
+  @override
+  Result<ReminderSettings> read() => Ok(settings);
+
+  @override
+  Future<Result<void>> save(ReminderSettings next) async {
+    settings = next;
+    return const Ok(null);
+  }
 }
 
 class InMemoryTasbihRepository implements TasbihRepository {

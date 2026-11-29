@@ -16,6 +16,7 @@ abstract final class RoutePaths {
   static const String settings = '/settings';
   static const String settingsLocation = '/settings/location';
   static const String settingsPrayer = '/settings/prayer';
+  static const String settingsBattery = '/settings/battery';
   static const String sources = '/sources';
   static const String tasbih = '/tasbih';
   static const String qibla = '/qibla';

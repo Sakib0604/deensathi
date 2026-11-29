@@ -861,4 +861,114 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get directionNorthWest => 'উত্তর-পশ্চিম';
+
+  @override
+  String get reminderChannelFasting => 'সেহরি ও ইফতার';
+
+  @override
+  String get reminderChannelPrayer => 'নামাজের সময়';
+
+  @override
+  String reminderSehriTitle(String minutes) {
+    return 'সেহরির আর $minutes মিনিট বাকি';
+  }
+
+  @override
+  String reminderSehriBody(String time, String place) {
+    return 'সেহরি শেষ $time · $place';
+  }
+
+  @override
+  String reminderIftarTitle(String minutes) {
+    return 'ইফতারের আর $minutes মিনিট বাকি';
+  }
+
+  @override
+  String reminderIftarBody(String time, String place) {
+    return 'ইফতার $time · $place';
+  }
+
+  @override
+  String reminderPrayerTitle(String prayer) {
+    return 'নামাজের সময়: $prayer';
+  }
+
+  @override
+  String reminderPrayerBody(String time, String place) {
+    return '$time · $place';
+  }
+
+  @override
+  String get settingsRemindersSection => 'রিমাইন্ডার';
+
+  @override
+  String get settingsReminderSehri => 'সেহরির রিমাইন্ডার';
+
+  @override
+  String settingsReminderSehriSub(String minutes) {
+    return 'শেষ সময়ের $minutes মিনিট আগে';
+  }
+
+  @override
+  String get settingsReminderIftar => 'ইফতারের রিমাইন্ডার';
+
+  @override
+  String settingsReminderIftarSub(String minutes) {
+    return 'ইফতারের $minutes মিনিট আগে';
+  }
+
+  @override
+  String get settingsReminderPrayers => 'নামাজের সময়';
+
+  @override
+  String get settingsReminderPrayersSub => 'প্রতি ওয়াক্ত শুরু হলে নোটিফিকেশন';
+
+  @override
+  String get settingsReminderDenied =>
+      'নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ফোনের সেটিংস থেকে চালু করুন।';
+
+  @override
+  String get settingsExactAlarmNotice =>
+      'সময়মতো রিমাইন্ডারের জন্য \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি দিন, না হলে কয়েক মিনিট দেরি হতে পারে।';
+
+  @override
+  String get settingsExactAlarmAllow => 'অনুমতি দিন';
+
+  @override
+  String get settingsBatteryNotice =>
+      'কিছু ফোনে ব্যাটারি সেভার রিমাইন্ডার বন্ধ করে দেয়।';
+
+  @override
+  String get settingsBatteryHelpLink => 'ঠিক করার নিয়ম দেখুন';
+
+  @override
+  String get batteryHelpTitle => 'রিমাইন্ডার ঠিকমতো পেতে';
+
+  @override
+  String get batteryHelpIntro =>
+      'অনেক ফোন ব্যাটারি বাঁচাতে বন্ধ থাকা অ্যাপের নোটিফিকেশন আটকে দেয়। নিচের ধাপগুলো একবার করে নিন।';
+
+  @override
+  String get batteryHelpStepBattery =>
+      'সেটিংস › অ্যাপস › দ্বীন সাথী › ব্যাটারি: \"সীমাবদ্ধ নয়\" (Unrestricted) বেছে নিন।';
+
+  @override
+  String get batteryHelpStepXiaomi =>
+      'শাওমি/রেডমি/পোকো: অ্যাপের তথ্যে \"অটোস্টার্ট\" চালু করুন এবং ব্যাটারি সেভারে \"নো রেস্ট্রিকশন\" দিন।';
+
+  @override
+  String get batteryHelpStepSamsung =>
+      'স্যামসাং: সেটিংস › ব্যাটারি › ব্যাকগ্রাউন্ড ব্যবহারের সীমা থেকে দ্বীন সাথীকে \"কখনো ঘুমাবে না\" তালিকায় রাখুন।';
+
+  @override
+  String get batteryHelpStepOther =>
+      'অপো/ভিভো/রিয়েলমি: অ্যাপের তথ্যে \"অটো লঞ্চ\" ও \"ব্যাকগ্রাউন্ডে চলতে দিন\" চালু করুন।';
+
+  @override
+  String get batteryHelpStepExact =>
+      'দ্বীন সাথীর \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি চালু রাখুন।';
+
+  @override
+  String get batteryHelpOpenApp =>
+      'অ্যাপ খুললেই রিমাইন্ডার নতুন করে সাজানো হয়, তাই মাঝে মাঝে অ্যাপটি খুলুন।';
 }

@@ -1555,6 +1555,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'North-west'**
   String get directionNorthWest;
+
+  /// No description provided for @reminderChannelFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sehri & Iftar'**
+  String get reminderChannelFasting;
+
+  /// No description provided for @reminderChannelPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get reminderChannelPrayer;
+
+  /// No description provided for @reminderSehriTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes left for Sehri'**
+  String reminderSehriTitle(String minutes);
+
+  /// No description provided for @reminderSehriBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sehri ends at {time} · {place}'**
+  String reminderSehriBody(String time, String place);
+
+  /// No description provided for @reminderIftarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes to Iftar'**
+  String reminderIftarTitle(String minutes);
+
+  /// No description provided for @reminderIftarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar at {time} · {place}'**
+  String reminderIftarBody(String time, String place);
+
+  /// No description provided for @reminderPrayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for {prayer}'**
+  String reminderPrayerTitle(String prayer);
+
+  /// No description provided for @reminderPrayerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {place}'**
+  String reminderPrayerBody(String time, String place);
+
+  /// No description provided for @settingsRemindersSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsRemindersSection;
+
+  /// No description provided for @settingsReminderSehri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sehri reminder'**
+  String get settingsReminderSehri;
+
+  /// No description provided for @settingsReminderSehriSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before it ends'**
+  String settingsReminderSehriSub(String minutes);
+
+  /// No description provided for @settingsReminderIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar reminder'**
+  String get settingsReminderIftar;
+
+  /// No description provided for @settingsReminderIftarSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before Iftar'**
+  String settingsReminderIftarSub(String minutes);
+
+  /// No description provided for @settingsReminderPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get settingsReminderPrayers;
+
+  /// No description provided for @settingsReminderPrayersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification when each prayer time starts'**
+  String get settingsReminderPrayersSub;
+
+  /// No description provided for @settingsReminderDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t allowed. Turn them on in your phone\'s settings.'**
+  String get settingsReminderDenied;
+
+  /// No description provided for @settingsExactAlarmNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow \"Alarms & reminders\" so reminders come on time; otherwise they may be a few minutes late.'**
+  String get settingsExactAlarmNotice;
+
+  /// No description provided for @settingsExactAlarmAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get settingsExactAlarmAllow;
+
+  /// No description provided for @settingsBatteryNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'On some phones, battery saving stops reminders.'**
+  String get settingsBatteryNotice;
+
+  /// No description provided for @settingsBatteryHelpLink.
+  ///
+  /// In en, this message translates to:
+  /// **'See how to fix it'**
+  String get settingsBatteryHelpLink;
+
+  /// No description provided for @batteryHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting reminders reliably'**
+  String get batteryHelpTitle;
+
+  /// No description provided for @batteryHelpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Many phones block notifications from closed apps to save battery. Do these steps once.'**
+  String get batteryHelpIntro;
+
+  /// No description provided for @batteryHelpStepBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings › Apps › Deen Sathi › Battery: choose \"Unrestricted\".'**
+  String get batteryHelpStepBattery;
+
+  /// No description provided for @batteryHelpStepXiaomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Xiaomi/Redmi/Poco: turn on \"Autostart\" in App info and set Battery saver to \"No restrictions\".'**
+  String get batteryHelpStepXiaomi;
+
+  /// No description provided for @batteryHelpStepSamsung.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung: Settings › Battery › Background usage limits: add Deen Sathi to \"Never sleeping apps\".'**
+  String get batteryHelpStepSamsung;
+
+  /// No description provided for @batteryHelpStepOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Oppo/Vivo/Realme: turn on \"Auto launch\" and \"Allow background activity\" in App info.'**
+  String get batteryHelpStepOther;
+
+  /// No description provided for @batteryHelpStepExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Deen Sathi\'s \"Alarms & reminders\" permission on.'**
+  String get batteryHelpStepExact;
+
+  /// No description provided for @batteryHelpOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are refreshed every time you open the app, so open it now and then.'**
+  String get batteryHelpOpenApp;
 }
 
 class _AppLocalizationsDelegate

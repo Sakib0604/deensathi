@@ -183,7 +183,7 @@ Remote Config district calibration), language. Sources (`/sources`): Tanzil,
 both Bangla translations and Saheeh with versions read from the bundled
 data, adhan_dart and district-data credits, privacy policy URL, Flutter's
 licence page. Links open in the browser through `LinkOpener`
-(`core/platform/links/`, url_launcher; https only). Reminder switches wait for the notification scheduler.
+(`core/platform/links/`, url_launcher; https only).
 
 Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
 bookmark lists with search, a "continue reading" card, and a reader that
@@ -233,6 +233,22 @@ because the package uses `dart:io`; on the web and devices without a
 magnetometer `NoCompassService`, so north stays at the top and the card
 explains how to turn. With a heading the dial turns, and a pill says
 "facing the Qibla" (±5°) or which way to turn.
+
+Reminders (Android/iOS only): `ReminderPlanner`
+(`features/prayer_times/domain/entities/reminder_plan.dart`) turns the next
+10 days of schedules into notifications — Sehri 30 min before it ends and
+Iftar 10 min before (fasting days only), and optionally each of the five
+prayers at its start. `reminderSyncProvider` (watched by the app root)
+replaces everything on the device whenever the plan, district or language
+changes, worded in the app language; at most 300 on Android and 60 on iOS.
+`MobileNotificationService` uses flutter_local_notifications with UTC
+`TZDateTime`s (absolute moments, no time-zone database), two channels
+(Sehri & Iftar high, prayers default), exact alarms when the user allows
+them (inexact otherwise), and the plugin's boot receiver to survive
+reboots. Settings › রিমাইন্ডার: three switches (turning one on asks for
+permission first), an exact-alarm notice with "Allow", and an Android
+battery-saver help screen (`/settings/battery`). Not yet tried on a real
+phone.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -684,3 +700,4 @@ moderation for Group Khatm.
 | 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |
 | 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |
 | 2026-11-30 | flutter_qiblah 3.2.0 (+ flutter_compass_v2 declared directly) for the live compass; its ACCESS_FINE_LOCATION is removed in the manifest (coarse only) |
+| 2026-11-30 | Reminders: flutter_local_notifications + timezone (UTC only); plan 10 days ahead and re-plan on every launch/change; SCHEDULE_EXACT_ALARM asked in Settings (not USE_EXACT_ALARM, which Play restricts); prayer reminder = plain notification, no adhan sound yet |

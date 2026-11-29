@@ -638,5 +638,98 @@
   "directionSouth": "South",
   "directionSouthWest": "South-west",
   "directionWest": "West",
-  "directionNorthWest": "North-west"
+  "directionNorthWest": "North-west",
+  "reminderChannelFasting": "Sehri & Iftar",
+  "reminderChannelPrayer": "Prayer times",
+  "reminderSehriTitle": "{minutes} minutes left for Sehri",
+  "@reminderSehriTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSehriBody": "Sehri ends at {time} · {place}",
+  "@reminderSehriBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderIftarTitle": "{minutes} minutes to Iftar",
+  "@reminderIftarTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderIftarBody": "Iftar at {time} · {place}",
+  "@reminderIftarBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPrayerTitle": "Time for {prayer}",
+  "@reminderPrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPrayerBody": "{time} · {place}",
+  "@reminderPrayerBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRemindersSection": "Reminders",
+  "settingsReminderSehri": "Sehri reminder",
+  "settingsReminderSehriSub": "{minutes} minutes before it ends",
+  "@settingsReminderSehriSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsReminderIftar": "Iftar reminder",
+  "settingsReminderIftarSub": "{minutes} minutes before Iftar",
+  "@settingsReminderIftarSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsReminderPrayers": "Prayer times",
+  "settingsReminderPrayersSub": "A notification when each prayer time starts",
+  "settingsReminderDenied": "Notifications aren't allowed. Turn them on in your phone's settings.",
+  "settingsExactAlarmNotice": "Allow \"Alarms & reminders\" so reminders come on time; otherwise they may be a few minutes late.",
+  "settingsExactAlarmAllow": "Allow",
+  "settingsBatteryNotice": "On some phones, battery saving stops reminders.",
+  "settingsBatteryHelpLink": "See how to fix it",
+  "batteryHelpTitle": "Getting reminders reliably",
+  "batteryHelpIntro": "Many phones block notifications from closed apps to save battery. Do these steps once.",
+  "batteryHelpStepBattery": "Settings › Apps › Deen Sathi › Battery: choose \"Unrestricted\".",
+  "batteryHelpStepXiaomi": "Xiaomi/Redmi/Poco: turn on \"Autostart\" in App info and set Battery saver to \"No restrictions\".",
+  "batteryHelpStepSamsung": "Samsung: Settings › Battery › Background usage limits: add Deen Sathi to \"Never sleeping apps\".",
+  "batteryHelpStepOther": "Oppo/Vivo/Realme: turn on \"Auto launch\" and \"Allow background activity\" in App info.",
+  "batteryHelpStepExact": "Keep Deen Sathi's \"Alarms & reminders\" permission on.",
+  "batteryHelpOpenApp": "Reminders are refreshed every time you open the app, so open it now and then."
 }

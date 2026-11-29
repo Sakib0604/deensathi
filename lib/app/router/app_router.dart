@@ -11,6 +11,7 @@ import 'package:deensathi/features/prayer_times/presentation/screens/timetable_s
 import 'package:deensathi/features/qibla/presentation/screens/qibla_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/surah_reader_screen.dart';
+import 'package:deensathi/features/settings/presentation/screens/battery_help_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/location_settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/prayer_settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/settings_screen.dart';
@@ -135,6 +136,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.settingsPrayer,
                 builder: (context, state) => const PrayerSettingsScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.settingsBattery,
+                builder: (context, state) => const BatteryHelpScreen(),
               ),
               GoRoute(
                 path: RoutePaths.sources,

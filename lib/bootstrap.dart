@@ -12,6 +12,7 @@ import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
 import 'package:deensathi/features/prayer_times/data/repositories/prefs_prayer_user_settings_repository.dart';
+import 'package:deensathi/features/prayer_times/data/repositories/prefs_reminder_settings_repository.dart';
 import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/prefs_quran_prefs_repository.dart';
 import 'package:deensathi/features/tasbih/data/repositories/prefs_tasbih_repository.dart';
@@ -44,6 +45,7 @@ Future<void> bootstrap({
         ...PrefsKhatmRepository.keys,
         ...PrefsQuranPrefsRepository.keys,
         ...PrefsPrayerUserSettingsRepository.keys,
+        ...PrefsReminderSettingsRepository.keys,
         ...PrefsTrackerRepository.keys,
         ...PrefsTasbihRepository.keys,
       },
@@ -85,6 +87,9 @@ Future<void> bootstrap({
         ),
         prayerUserSettingsRepositoryProvider.overrideWithValue(
           PrefsPrayerUserSettingsRepository(prefs),
+        ),
+        reminderSettingsRepositoryProvider.overrideWithValue(
+          PrefsReminderSettingsRepository(prefs),
         ),
         quranPrefsRepositoryProvider.overrideWithValue(
           PrefsQuranPrefsRepository(prefs),
