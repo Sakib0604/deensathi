@@ -1417,6 +1417,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} times'**
   String tasbihTimes(String count);
+
+  /// No description provided for @qiblaFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla direction from {district}'**
+  String qiblaFrom(String district);
+
+  /// No description provided for @qiblaFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are facing the Qibla'**
+  String get qiblaFacing;
+
+  /// No description provided for @qiblaTurnLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get qiblaTurnLeft;
+
+  /// No description provided for @qiblaTurnRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get qiblaTurnRight;
+
+  /// No description provided for @qiblaAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla angle'**
+  String get qiblaAngle;
+
+  /// No description provided for @qiblaDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get qiblaDirection;
+
+  /// No description provided for @qiblaDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}°'**
+  String qiblaDegrees(String degrees);
+
+  /// No description provided for @qiblaDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Makkah is about {km} km away'**
+  String qiblaDistance(String km);
+
+  /// No description provided for @qiblaCompassLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass: the Qibla is {degrees} degrees from north'**
+  String qiblaCompassLabel(String degrees);
+
+  /// No description provided for @qiblaCalibrateTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone flat. If the direction looks wrong, move the phone in a figure 8 a few times. Keep away from magnets and metal.'**
+  String get qiblaCalibrateTip;
+
+  /// No description provided for @qiblaNoCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no compass here, so north is at the top of the picture. Find north with a compass or the sun, then turn {degrees}° clockwise from north to face the Qibla.'**
+  String qiblaNoCompass(String degrees);
+
+  /// No description provided for @compassN.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get compassN;
+
+  /// No description provided for @compassE.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get compassE;
+
+  /// No description provided for @compassS.
+  ///
+  /// In en, this message translates to:
+  /// **'S'**
+  String get compassS;
+
+  /// No description provided for @compassW.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get compassW;
+
+  /// No description provided for @directionNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'North'**
+  String get directionNorth;
+
+  /// No description provided for @directionNorthEast.
+  ///
+  /// In en, this message translates to:
+  /// **'North-east'**
+  String get directionNorthEast;
+
+  /// No description provided for @directionEast.
+  ///
+  /// In en, this message translates to:
+  /// **'East'**
+  String get directionEast;
+
+  /// No description provided for @directionSouthEast.
+  ///
+  /// In en, this message translates to:
+  /// **'South-east'**
+  String get directionSouthEast;
+
+  /// No description provided for @directionSouth.
+  ///
+  /// In en, this message translates to:
+  /// **'South'**
+  String get directionSouth;
+
+  /// No description provided for @directionSouthWest.
+  ///
+  /// In en, this message translates to:
+  /// **'South-west'**
+  String get directionSouthWest;
+
+  /// No description provided for @directionWest.
+  ///
+  /// In en, this message translates to:
+  /// **'West'**
+  String get directionWest;
+
+  /// No description provided for @directionNorthWest.
+  ///
+  /// In en, this message translates to:
+  /// **'North-west'**
+  String get directionNorthWest;
 }
 
 class _AppLocalizationsDelegate

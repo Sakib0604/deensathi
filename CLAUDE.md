@@ -174,7 +174,7 @@ parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
 tablet/desktop Home variants.
 
-More tab: tiles follow the feature switches (Qibla and Zakat show
+More tab: tiles follow the feature switches (Zakat shows
 "শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
 the shared district picker with GPS; the Home district chip opens it),
 calculation (`/settings/prayer`: Karachi / MWL / Umm al-Qura / ISNA, Asr
@@ -221,6 +221,14 @@ Alhamdulillah / Allahu Akbar, tap anywhere around the ring to count (light
 haptic), 33 per dhikr then "সম্পন্ন" (counting continues), reset per dhikr,
 and today's total (starts again each day). Stored in shared_preferences
 (`tasbih.state`), on the device only.
+
+Qibla (`/qibla`, from More; switch `feature_qibla`): great-circle bearing
+from the chosen district to the Kaaba (`features/qibla/domain/qibla.dart`,
+checked against London/New York/Dhaka reference values), compass dial with
+the Kaaba on the rim, angle, 8-point direction and distance. The heading
+comes from `CompassService` (`core/platform/compass/`); until a compass
+package is approved it is `NoCompassService` everywhere, so north stays at
+the top and the card explains how to turn — the web behaviour by design.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -670,3 +678,4 @@ moderation for Group Khatm.
 | 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |
 | 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |
 | 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |
+| 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |

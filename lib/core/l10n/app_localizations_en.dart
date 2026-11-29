@@ -782,4 +782,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasbihTimes(String count) {
     return '$count times';
   }
+
+  @override
+  String qiblaFrom(String district) {
+    return 'Qibla direction from $district';
+  }
+
+  @override
+  String get qiblaFacing => 'You are facing the Qibla';
+
+  @override
+  String get qiblaTurnLeft => 'Turn left';
+
+  @override
+  String get qiblaTurnRight => 'Turn right';
+
+  @override
+  String get qiblaAngle => 'Qibla angle';
+
+  @override
+  String get qiblaDirection => 'Direction';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return 'Makkah is about $km km away';
+  }
+
+  @override
+  String qiblaCompassLabel(String degrees) {
+    return 'Compass: the Qibla is $degrees degrees from north';
+  }
+
+  @override
+  String get qiblaCalibrateTip =>
+      'Hold the phone flat. If the direction looks wrong, move the phone in a figure 8 a few times. Keep away from magnets and metal.';
+
+  @override
+  String qiblaNoCompass(String degrees) {
+    return 'There is no compass here, so north is at the top of the picture. Find north with a compass or the sun, then turn $degrees° clockwise from north to face the Qibla.';
+  }
+
+  @override
+  String get compassN => 'N';
+
+  @override
+  String get compassE => 'E';
+
+  @override
+  String get compassS => 'S';
+
+  @override
+  String get compassW => 'W';
+
+  @override
+  String get directionNorth => 'North';
+
+  @override
+  String get directionNorthEast => 'North-east';
+
+  @override
+  String get directionEast => 'East';
+
+  @override
+  String get directionSouthEast => 'South-east';
+
+  @override
+  String get directionSouth => 'South';
+
+  @override
+  String get directionSouthWest => 'South-west';
+
+  @override
+  String get directionWest => 'West';
+
+  @override
+  String get directionNorthWest => 'North-west';
 }

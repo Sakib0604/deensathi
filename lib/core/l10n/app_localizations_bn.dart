@@ -781,4 +781,84 @@ class AppLocalizationsBn extends AppLocalizations {
   String tasbihTimes(String count) {
     return '$count বার';
   }
+
+  @override
+  String qiblaFrom(String district) {
+    return '$district থেকে কিবলার দিক';
+  }
+
+  @override
+  String get qiblaFacing => 'আপনি কিবলার দিকে আছেন';
+
+  @override
+  String get qiblaTurnLeft => 'বাঁ দিকে ঘুরুন';
+
+  @override
+  String get qiblaTurnRight => 'ডান দিকে ঘুরুন';
+
+  @override
+  String get qiblaAngle => 'কিবলার কোণ';
+
+  @override
+  String get qiblaDirection => 'দিক';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return 'মক্কা এখান থেকে প্রায় $km কিমি';
+  }
+
+  @override
+  String qiblaCompassLabel(String degrees) {
+    return 'কম্পাস: কিবলা উত্তর থেকে $degrees ডিগ্রি';
+  }
+
+  @override
+  String get qiblaCalibrateTip =>
+      'ফোন সমতল রাখুন। দিক ঠিক না দেখালে ফোনটি বাতাসে ৮-এর মতো কয়েকবার ঘোরান। চুম্বক বা ধাতব জিনিস থেকে দূরে থাকুন।';
+
+  @override
+  String qiblaNoCompass(String degrees) {
+    return 'এখানে কম্পাস নেই, তাই ছবিতে উত্তর ওপরে রাখা আছে। ফোনের কম্পাস বা সূর্য দেখে উত্তর ঠিক করুন, তারপর উত্তর থেকে ঘড়ির কাঁটার দিকে $degrees° ঘুরলেই কিবলা।';
+  }
+
+  @override
+  String get compassN => 'উ';
+
+  @override
+  String get compassE => 'পূ';
+
+  @override
+  String get compassS => 'দ';
+
+  @override
+  String get compassW => 'প';
+
+  @override
+  String get directionNorth => 'উত্তর';
+
+  @override
+  String get directionNorthEast => 'উত্তর-পূর্ব';
+
+  @override
+  String get directionEast => 'পূর্ব';
+
+  @override
+  String get directionSouthEast => 'দক্ষিণ-পূর্ব';
+
+  @override
+  String get directionSouth => 'দক্ষিণ';
+
+  @override
+  String get directionSouthWest => 'দক্ষিণ-পশ্চিম';
+
+  @override
+  String get directionWest => 'পশ্চিম';
+
+  @override
+  String get directionNorthWest => 'উত্তর-পশ্চিম';
 }

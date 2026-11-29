@@ -580,5 +580,63 @@
         "type": "String"
       }
     }
-  }
+  },
+  "qiblaFrom": "Qibla direction from {district}",
+  "@qiblaFrom": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaFacing": "You are facing the Qibla",
+  "qiblaTurnLeft": "Turn left",
+  "qiblaTurnRight": "Turn right",
+  "qiblaAngle": "Qibla angle",
+  "qiblaDirection": "Direction",
+  "qiblaDegrees": "{degrees}°",
+  "@qiblaDegrees": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistance": "Makkah is about {km} km away",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCompassLabel": "Compass: the Qibla is {degrees} degrees from north",
+  "@qiblaCompassLabel": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCalibrateTip": "Hold the phone flat. If the direction looks wrong, move the phone in a figure 8 a few times. Keep away from magnets and metal.",
+  "qiblaNoCompass": "There is no compass here, so north is at the top of the picture. Find north with a compass or the sun, then turn {degrees}° clockwise from north to face the Qibla.",
+  "@qiblaNoCompass": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "compassN": "N",
+  "compassE": "E",
+  "compassS": "S",
+  "compassW": "W",
+  "directionNorth": "North",
+  "directionNorthEast": "North-east",
+  "directionEast": "East",
+  "directionSouthEast": "South-east",
+  "directionSouth": "South",
+  "directionSouthWest": "South-west",
+  "directionWest": "West",
+  "directionNorthWest": "North-west"
 }

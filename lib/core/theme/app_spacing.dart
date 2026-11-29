@@ -79,6 +79,10 @@ abstract final class AppSizes {
   static const double tasbihRing = 260;
   static const double tasbihRingStroke = 10;
 
+  /// Qibla compass dial and the Kaaba marker on its rim.
+  static const double qiblaDial = 300;
+  static const double kaabaMarker = 22;
+
   /// Small coloured bullet in lists.
   static const double bullet = 10;
 }

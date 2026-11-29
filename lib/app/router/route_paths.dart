@@ -18,6 +18,7 @@ abstract final class RoutePaths {
   static const String settingsPrayer = '/settings/prayer';
   static const String sources = '/sources';
   static const String tasbih = '/tasbih';
+  static const String qibla = '/qibla';
 
   /// First-run flow: language → location → reminders.
   static const String welcome = '/welcome';

@@ -21,8 +21,8 @@ class MoreScreen extends ConsumerWidget {
     final flags = ref.watch(featureFlagsProvider);
     final padding = AppSpacing.screen(MediaQuery.sizeOf(context).width);
     final tiles = <_Tile>[
-      // TODO(week3): open Qibla once built.
-      if (flags.qibla) _Tile(Icons.explore_outlined, l10n.moreQibla),
+      if (flags.qibla)
+        _Tile(Icons.explore_outlined, l10n.moreQibla, route: RoutePaths.qibla),
       if (flags.tasbih)
         _Tile(
           Icons.blur_circular_rounded,

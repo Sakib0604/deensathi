@@ -8,6 +8,7 @@ import 'package:deensathi/features/more/presentation/screens/more_screen.dart';
 import 'package:deensathi/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
 import 'package:deensathi/features/prayer_times/presentation/screens/timetable_screen.dart';
+import 'package:deensathi/features/qibla/presentation/screens/qibla_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/surah_reader_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/location_settings_screen.dart';
@@ -142,6 +143,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.tasbih,
                 builder: (context, state) => const TasbihScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.qibla,
+                builder: (context, state) => const QiblaScreen(),
               ),
             ],
           ),
