@@ -15,8 +15,7 @@ final qiblaProvider = Provider<({District district, Qibla qibla})?>((ref) {
   );
 });
 
-/// Live heading, or null data when there is no compass.
-final headingProvider = StreamProvider<double?>((ref) {
-  final headings = ref.watch(compassServiceProvider).headings();
-  return headings ?? Stream.value(null);
-});
+/// Live heading, or null when there is no compass.
+final headingProvider = StreamProvider.autoDispose<double?>(
+  (ref) => ref.watch(compassServiceProvider).headings(),
+);

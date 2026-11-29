@@ -1,4 +1,5 @@
 import 'package:deensathi/core/location/geo_point.dart';
+import 'package:deensathi/core/platform/compass/compass_service.dart';
 import 'package:deensathi/features/qibla/domain/qibla.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,5 +37,9 @@ void main() {
     expect(q.relativeTo(10), -93, reason: 'across north');
     expect(q.isFacing(273), isTrue);
     expect(q.isFacing(270), isFalse);
+  });
+
+  test('no compass reports a single null heading', () async {
+    expect(await const NoCompassService().headings().toList(), [null]);
   });
 }

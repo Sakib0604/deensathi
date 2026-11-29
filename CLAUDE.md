@@ -226,9 +226,13 @@ Qibla (`/qibla`, from More; switch `feature_qibla`): great-circle bearing
 from the chosen district to the Kaaba (`features/qibla/domain/qibla.dart`,
 checked against London/New York/Dhaka reference values), compass dial with
 the Kaaba on the rim, angle, 8-point direction and distance. The heading
-comes from `CompassService` (`core/platform/compass/`); until a compass
-package is approved it is `NoCompassService` everywhere, so north stays at
-the top and the card explains how to turn — the web behaviour by design.
+comes from `CompassService` (`core/platform/compass/`): on Android/iOS
+flutter_qiblah's sensor check + its compass stream (heading only — the
+bearing never needs GPS), behind a `dart.library.io` conditional import
+because the package uses `dart:io`; on the web and devices without a
+magnetometer `NoCompassService`, so north stays at the top and the card
+explains how to turn. With a heading the dial turns, and a pill says
+"facing the Qibla" (±5°) or which way to turn.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -679,3 +683,4 @@ moderation for Group Khatm.
 | 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |
 | 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |
 | 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |
+| 2026-11-30 | flutter_qiblah 3.2.0 (+ flutter_compass_v2 declared directly) for the live compass; its ACCESS_FINE_LOCATION is removed in the manifest (coarse only) |

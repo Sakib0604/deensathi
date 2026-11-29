@@ -16,7 +16,7 @@ class _FixedCompass implements CompassService {
   final double heading;
 
   @override
-  Stream<double>? headings() => Stream.value(heading);
+  Stream<double?> headings() => Stream.value(heading);
 }
 
 Future<void> _pump(
