@@ -227,15 +227,21 @@ to `main` and `dev`.
 
 - **Arabic:** Tanzil Uthmani text, CC BY 3.0. Use **verbatim**; credit and link
   tanzil.net.
-- **Bangla:** Dr. Abu Bakr Muhammad Zakaria, King Fahd Quran Printing Complex,
-  via **QuranEnc.com**. Conditions: no modification, credit publisher and
-  QuranEnc, show the version number, keep it updated, report errors to QuranEnc,
-  no inappropriate ads.
-- **English:** a QuranEnc translation (e.g. Saheeh International), same terms.
+- **Bangla (two, the user chooses):** Dr. Abu Bakr Muhammad Zakaria, King Fahd
+  Quran Printing Complex (`bengali_zakaria`, v1.1.1), and Rowwad Translation
+  Center (`bengali_rwwad`, v1.1.4), both via **QuranEnc.com**. Conditions: no
+  modification, credit publisher and QuranEnc, show the version number, keep it
+  updated, report errors to QuranEnc, no inappropriate ads.
+- **English:** Saheeh International (`english_saheeh`, v1.1.2, publisher Noor
+  International Center) via QuranEnc, same terms.
 - **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
   metadata. Bangla surah names written by us.
-- Build script merges everything into one bundled SQLite file (drift). Also
-  output one JSON file per surah for the web build.
+- Build script `tool/quran/build_quran.py` (Python standard library):
+  `fetch` downloads into `tool/quran/sources/`, `build` writes
+  `assets/quran/quran.sqlite` + `assets/quran/surah/NNN.json` + `index.json`,
+  `verify` (CI) checks counts and that every text is byte-identical to the
+  source. Zakaria's footnotes are long commentary, so the data is large
+  (SQLite 21 MB, JSON 19 MB; ~4.5 MB each compressed).
 - CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
 - **Never edit, trim or "fix" Quran or translation text in code.**
 - Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
@@ -250,8 +256,10 @@ content must be reviewed by a knowledgeable person before release.
 
 - Quran text: Tanzil Project · CC BY 3.0 · unchanged · tanzil.net
 - Bangla translation: Dr. Abu Bakr Muhammad Zakaria · King Fahd Complex ·
-  QuranEnc.com · version [X]
-- English translation: [name] · QuranEnc.com · version [X]
+  QuranEnc.com · version 1.1.1
+- Bangla translation: Rowwad Translation Center · QuranEnc.com · version 1.1.4
+- English translation: Saheeh International · Noor International Center ·
+  QuranEnc.com · version 1.1.2
 
 ---
 
@@ -610,3 +618,5 @@ moderation for Group Khatm.
 | 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |
 | 2026-11-29 | Remote Config parameter names fixed in `FlagKeys` + `firebase/remoteconfig.template.json`; invalid values fall back to defaults; a district offset entry with any invalid value is ignored whole; announced Ramadan start must be within 3 days of the calculated one |
 | 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |
+| 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
+| 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |

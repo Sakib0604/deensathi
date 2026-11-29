@@ -25,3 +25,10 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Tests
         run: flutter test
+      - name: Quran data matches its sources
+        run: |
+          if [ -d tool/quran/sources ]; then
+            python3 tool/quran/build_quran.py verify
+          else
+            echo "No Quran sources committed; skipping."
+          fi

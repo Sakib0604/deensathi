@@ -1,6 +1,5 @@
 /// Page layout of the 604-page Madani mushaf, used by the planner.
-// TODO(week2): read juz boundaries from the Quran metadata the build script
-// produces from Tanzil, and test this table against it.
+// Checked against Tanzil's metadata by test/data/quran_data_test.dart.
 abstract final class QuranPages {
   static const int total = 604;
   static const int juzCount = 30;
