@@ -20,6 +20,10 @@ flutter analyze --fatal-infos
 flutter test
 ```
 
+If a web build shows a blank page after adding a plugin package, the web
+plugin registrant is stale: run `flutter clean` (or delete
+`.dart_tool/flutter_build`) and build again.
+
 ## Branches
 
 `main` (releases) ← `dev` (integration) ← `feat/…`, `fix/…`, `chore/…`.
@@ -49,16 +53,29 @@ Open pull requests into `dev`.
            weight: 700
    ```
 
-2. **Firebase (week 2).** `flutter pub add firebase_core`, then one options
-   file per flavor:
+## Firebase
 
-   ```bash
-   flutterfire configure --project=deen-sathi-staging --out=lib/firebase_options_staging.dart \
-     --platforms=android,web --android-package-name=com.studio71.deensathi.staging
-   flutterfire configure --project=deen-sathi --out=lib/firebase_options_prod.dart \
-     --platforms=android,web --android-package-name=com.studio71.deensathi
-   ```
+Staging uses `deen-sathi-staging`, prod uses `deen-sathi-35833`. Options files
+and `google-services.json` are committed (public IDs). To regenerate:
 
-   Move each `google-services.json` to `android/app/src/staging/` and
-   `android/app/src/prod/`, pass the options into `bootstrap()`, and call
-   `Firebase.initializeApp` there.
+```bash
+flutterfire configure --project=deen-sathi-staging --out=lib/firebase_options_staging.dart \
+  --platforms=android,web --android-package-name=com.studio71.deensathi.staging \
+  --android-out=android/app/src/staging/google-services.json
+flutterfire configure --project=deen-sathi-35833 --out=lib/firebase_options_prod.dart \
+  --platforms=android,web --android-package-name=com.studio71.deensathi \
+  --android-out=android/app/src/prod/google-services.json
+```
+
+## Remote Config
+
+All parameters, with defaults and descriptions, are in
+`firebase/remoteconfig.template.json` (a test keeps it equal to the app's
+built-in defaults). Publish it to a project — staging first — with:
+
+```bash
+firebase deploy --only remoteconfig --project deen-sathi-staging
+```
+
+This replaces that project's whole Remote Config template, so add conditions
+(platform, percentage) in the console afterwards or in the file.

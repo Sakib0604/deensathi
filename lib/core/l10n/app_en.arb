@@ -23,5 +23,260 @@
   "errorNoInternet": "No internet connection. Check your connection and try again.",
   "errorTimeout": "This is taking too long. Try again.",
   "errorServerBusy": "It's very busy right now. Try again in a little while.",
-  "errorGeneric": "Something went wrong. Try again."
+  "errorGeneric": "Something went wrong. Try again.",
+  "back": "Back",
+  "onboardingProgress": "Step {current} of {total}",
+  "@onboardingProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeGreeting": "Assalamu Alaikum",
+  "chooseLanguagePrompt": "ভাষা বেছে নিন · Choose your language",
+  "languageBangla": "বাংলা",
+  "languageBanglaHint": "পুরো অ্যাপ বাংলায়",
+  "languageBanglaInitial": "অ",
+  "languageEnglish": "English",
+  "languageEnglishHint": "Whole app in English",
+  "languageEnglishInitial": "A",
+  "changeLaterInSettings": "You can change this later in Settings",
+  "getStarted": "Get started",
+  "chooseAreaTitle": "Choose your area",
+  "chooseAreaBody": "We need your district to show accurate Sehri, Iftar and prayer times.",
+  "useCurrentLocation": "Use current location",
+  "orSearchDistrict": "or search for your district",
+  "locationFound": "Your district: {district}",
+  "@locationFound": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDenied": "Location permission wasn't given. Choose your district below.",
+  "locationDisabled": "Location is turned off. Turn it on, or choose your district below.",
+  "locationOutsideBangladesh": "You seem to be outside Bangladesh. For now, choose a district below.",
+  "locationFailed": "Couldn't get your location. Try again or choose your district below.",
+  "districtSearchLabel": "District name",
+  "districtSearchHint": "e.g. Dhaka, Sylhet",
+  "noDistrictFound": "No district found",
+  "locationPrivacy": "Your location stays on this phone. We never send it anywhere.",
+  "remindersTitle": "Never miss Sehri or Iftar",
+  "remindersBody": "Reminders work without internet. You can change when they come in Settings.",
+  "reminderBeforeSehri": "30 minutes before Sehri ends",
+  "reminderBeforeIftar": "10 minutes before Iftar",
+  "reminderPrayers": "Five daily prayers (optional)",
+  "enableReminders": "Turn on reminders",
+  "notNow": "Not now",
+  "hijriMonth": "{month, select, 1{Muharram} 2{Safar} 3{Rabi al-Awwal} 4{Rabi al-Thani} 5{Jumada al-Ula} 6{Jumada al-Akhirah} 7{Rajab} 8{Sha'ban} 9{Ramadan} 10{Shawwal} 11{Dhu al-Qadah} 12{Dhu al-Hijjah} other{}}",
+  "@hijriMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriDate": "{day} {month} {year}",
+  "@hijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ramadanDay": "Ramadan {day}",
+  "@ramadanDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPrayerIs": "Next prayer: {prayer}",
+  "@nextPrayerIs": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "changeLocation": "Location: {district}",
+  "@changeLocation": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "fullTimetable": "Full timetable",
+  "ramadanTimetableTitle": "Ramadan timetable {year}",
+  "@ramadanTimetableTitle": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "districtName": "{district} district",
+  "@districtName": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "ashraMercy": "Mercy",
+  "ashraForgiveness": "Forgiveness",
+  "ashraSalvation": "Salvation",
+  "ashraRange": "{from}–{to}",
+  "@ashraRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "columnFast": "Fast",
+  "columnDate": "Date",
+  "columnSehri": "Sehri",
+  "moonSightingNote": "Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.",
+  "timeWithPeriod": "{time} {period}",
+  "@timeWithPeriod": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "periodAm": "AM",
+  "periodPm": "PM",
+  "periodDawn": "dawn",
+  "periodMorning": "morning",
+  "periodNoon": "noon",
+  "periodAfternoon": "afternoon",
+  "periodEvening": "evening",
+  "periodNight": "night",
+  "today": "Today",
+  "khatmTitle": "Khatm planner",
+  "khatmGoalOnce": "Goal: finish the Quran once in Ramadan",
+  "khatmTodayGoal": "Today's goal · Fast {day}",
+  "@khatmTodayGoal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmOfTarget": "/ {target} pages",
+  "@khatmOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRingLabel": "{read} of {target} pages read today",
+  "@khatmRingLabel": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHowManyToday": "How many pages today?",
+  "khatmRemovePage": "One page less",
+  "khatmAddPage": "One page more",
+  "khatmContinueFrom": "Continue from Para {juz}, page {page}",
+  "@khatmContinueFrom": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmWhole": "Whole Quran",
+  "khatmPagesProgress": "{read} / {total} pages",
+  "@khatmPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmDaysLeft": "{days} days left · if you fall behind, the remaining days' goals adjust by themselves",
+  "@khatmDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmGroupLink": "Group Khatm with family or friends",
+  "khatmThirtyDays": "30-day record",
+  "khatmLegendDone": "Done",
+  "khatmLegendShort": "Fell short",
+  "khatmLegendUpcoming": "To come",
+  "khatmFastNumber": "Fast {day}",
+  "@khatmFastNumber": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmComplete": "Alhamdulillah! You've finished the Quran.",
+  "khatmBeforeRamadan": "Daily goals start with Ramadan. Reading {target} pages a day finishes the Quran in 30 days.",
+  "@khatmBeforeRamadan": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeToday": "Today's goal: {target} pages · Para {juz}",
+  "@khatmHomeToday": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "juz": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeBefore": "{target} pages a day in Ramadan",
+  "@khatmHomeBefore": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "featureOff": "This feature is turned off for now"
 }

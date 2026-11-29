@@ -10,6 +10,8 @@ enum FailureType {
   serverBusy,
   server,
   cancelled,
+  locationPermissionDenied,
+  locationServiceDisabled,
   unknown,
 }
 

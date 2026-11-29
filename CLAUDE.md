@@ -27,8 +27,8 @@ this file in the same pull request and add a line to the Decision log at the end
 | Android application ID / iOS bundle ID | `com.studio71.deensathi` |
 | Staging application ID | `com.studio71.deensathi.staging` |
 | Dart package | `deensathi` (imports: `package:deensathi/...`) |
-| Firebase projects | `deen-sathi-staging`, `deen-sathi` (fallback `deen-sathi-app`) |
-| Public web address | `https://deen-sathi.web.app` (follows the prod project ID) |
+| Firebase projects | staging `deen-sathi-staging`, prod `deen-sathi-35833` (display name "Deen Sathi") |
+| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid) |
 | Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
 
 ### Key dates
@@ -149,15 +149,54 @@ lib/
 
 The Day 1 skeleton from the starter: theme, shared widgets, `ApiClient`, l10n,
 responsive 5-tab shell, `NotificationService` interface (stubs), Android
-`staging`/`prod` flavors, and a Home screen showing the countdown from
-`PlaceholderPrayerTimesRepository`
-(**fixed sample times — must be replaced by the `adhan_dart` repository in week 1;
-never ship it**).
+`staging`/`prod` flavors, and a Home screen whose countdown and prayer list come
+from `AdhanPrayerTimesRepository` (Karachi, Hanafi, Sehri = Fajr, Iftar =
+Maghrib, per-prayer minute adjustments). First launch shows onboarding
+(language → district → reminders; no reminders step on web); the chosen
+district (default Dhaka) drives prayer times; "use current location" (GPS,
+coarse only) picks the nearest district, or explains why it couldn't.
+Adjustments are zero until Remote Config offsets arrive (week 2).
 
-Not set up yet: Firebase (`firebase_core` and the `firebase_options_*.dart`
-files are added in week 2 with Crashlytics/Remote Config; `bootstrap()` has the
-TODO) and the bundled fonts (Hind Siliguri, Amiri — files go in `assets/fonts/`,
-then declare them in `pubspec.yaml`; until then the system font is used).
+Home shows the Hijri date, civil date, district, a live countdown (Ramadan:
+Sehri/Iftar, rolling to tomorrow's Sehri after Iftar; otherwise the next
+prayer) and today's prayers; "Full timetable" opens the 30-day Ramadan
+timetable (`/timetable`, three ashra tabs). Dates come from `core/calendar/`:
+tabular Hijri calendar + a day offset (built-in default −1 for Bangladesh),
+and the Ramadan start is derived from it (1448 → 9 Feb 2027).
+
+Remote Config is connected: `core/config/` — `AppFlags` (validated values with
+safe built-in defaults), `FeatureFlags` (the only reader; live updates), and
+the Firebase source started in `bootstrap()` (fetch in the background; 1 min
+interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
+`ramadan_start_bd` (accepted only within 3 days of the calculated start) and
+`district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
+parameter; a test keeps it equal to the app's defaults. Feature switches exist
+but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
+tablet/desktop Home variants, district chip → Settings.
+
+Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
+khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
+extra reading spreads over the remaining days (day 1 = 21 pages). The log is
+pages per calendar date in shared_preferences, on the device only. Juz start
+pages are a constant in `features/khatm/domain/quran_pages.dart` until the
+Quran build script provides Tanzil metadata. Switched-off features open
+`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
+
+Shared app state lives in `core/`: `core/location/` (64 bundled districts from
+`assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
+for offsets and FCM topics) and `core/settings/` (`AppSettings` in
+shared_preferences: language, district, reminders, onboarded). Both are loaded
+in `bootstrap()` before the first frame.
+
+Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
+the flavor's `firebase_options_<flavor>.dart`; Android reads
+`android/app/src/<flavor>/google-services.json`. Remote Config is in use;
+Crashlytics and FCM are not yet. To regenerate, run `flutterfire configure`
+with the project IDs from section 1.
+
+Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
+`assets/fonts/`, then declare them in `pubspec.yaml`; until then the system
+font is used).
 
 ### Branches
 
@@ -188,15 +227,21 @@ to `main` and `dev`.
 
 - **Arabic:** Tanzil Uthmani text, CC BY 3.0. Use **verbatim**; credit and link
   tanzil.net.
-- **Bangla:** Dr. Abu Bakr Muhammad Zakaria, King Fahd Quran Printing Complex,
-  via **QuranEnc.com**. Conditions: no modification, credit publisher and
-  QuranEnc, show the version number, keep it updated, report errors to QuranEnc,
-  no inappropriate ads.
-- **English:** a QuranEnc translation (e.g. Saheeh International), same terms.
+- **Bangla (two, the user chooses):** Dr. Abu Bakr Muhammad Zakaria, King Fahd
+  Quran Printing Complex (`bengali_zakaria`, v1.1.1), and Rowwad Translation
+  Center (`bengali_rwwad`, v1.1.4), both via **QuranEnc.com**. Conditions: no
+  modification, credit publisher and QuranEnc, show the version number, keep it
+  updated, report errors to QuranEnc, no inappropriate ads.
+- **English:** Saheeh International (`english_saheeh`, v1.1.2, publisher Noor
+  International Center) via QuranEnc, same terms.
 - **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
   metadata. Bangla surah names written by us.
-- Build script merges everything into one bundled SQLite file (drift). Also
-  output one JSON file per surah for the web build.
+- Build script `tool/quran/build_quran.py` (Python standard library):
+  `fetch` downloads into `tool/quran/sources/`, `build` writes
+  `assets/quran/quran.sqlite` + `assets/quran/surah/NNN.json` + `index.json`,
+  `verify` (CI) checks counts and that every text is byte-identical to the
+  source. Zakaria's footnotes are long commentary, so the data is large
+  (SQLite 21 MB, JSON 19 MB; ~4.5 MB each compressed).
 - CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
 - **Never edit, trim or "fix" Quran or translation text in code.**
 - Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
@@ -211,14 +256,16 @@ content must be reviewed by a knowledgeable person before release.
 
 - Quran text: Tanzil Project · CC BY 3.0 · unchanged · tanzil.net
 - Bangla translation: Dr. Abu Bakr Muhammad Zakaria · King Fahd Complex ·
-  QuranEnc.com · version [X]
-- English translation: [name] · QuranEnc.com · version [X]
+  QuranEnc.com · version 1.1.1
+- Bangla translation: Rowwad Translation Center · QuranEnc.com · version 1.1.4
+- English translation: Saheeh International · Noor International Center ·
+  QuranEnc.com · version 1.1.2
 
 ---
 
 ## 6. Firebase
 
-Two projects (`deen-sathi-staging`, `deen-sathi`), Spark plan, Google Analytics
+Two projects (`deen-sathi-staging`, `deen-sathi-35833`), Spark plan, Google Analytics
 **off**. Android and web apps registered with the IDs in section 1. Each flavor
 has its own `google-services.json` in `android/app/src/<flavor>/`. Options files
 and JSON files are committed (public IDs); service account keys never are.
@@ -561,3 +608,15 @@ moderation for Group Khatm.
 | 2026-11-28 | Git flow: `main` (releases) ← `dev` (integration) ← feature branches; PRs target `dev` |
 | 2026-11-28 | Firebase deferred to week 2: the Day 1 skeleton runs without `firebase_core` |
 | 2026-11-28 | Flutter 3.38.6 pinned in CI; Riverpod 3, go_router 17, dio 5 |
+| 2026-11-29 | Prayer times are absolute instants shown in the device's local zone; Dhaka is the default location until onboarding |
+| 2026-11-29 | Prod Firebase project is `deen-sathi-35833` (`deen-sathi` was taken); public web address `deen-sathi-35833.web.app` |
+| 2026-11-29 | Firebase core connected ahead of week 2 (both flavors, Android + web) |
+| 2026-11-29 | District coordinates from nuhil/bangladesh-geocode (MIT, credited in the JSON); district slug = Remote Config / FCM key |
+| 2026-11-29 | App-wide settings and district data live in `core/`; onboarding requires an explicit district choice (no preselection) |
+| 2026-11-29 | GPS via `geolocator` behind `core/platform/location/`; coarse permission only; GPS maps to the nearest district (≤100 km from its HQ, else "outside Bangladesh") — only the district id is stored |
+| 2026-11-29 | Hijri date = tabular calendar + `hijri_offset` (default −1 for Bangladesh: matches 1 Ramadan 19 Feb 2026 and Eid 21 Mar 2026); Ramadan start derived from it (default 9 Feb 2027) until Remote Config |
+| 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |
+| 2026-11-29 | Remote Config parameter names fixed in `FlagKeys` + `firebase/remoteconfig.template.json`; invalid values fall back to defaults; a district offset entry with any invalid value is ignored whole; announced Ramadan start must be within 3 days of the calculated one |
+| 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |
+| 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
+| 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |

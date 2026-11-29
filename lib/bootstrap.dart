@@ -1,19 +1,72 @@
 import 'package:deensathi/app/app.dart';
 import 'package:deensathi/app/config/app_config.dart';
+import 'package:deensathi/core/config/app_flags.dart';
+import 'package:deensathi/core/config/feature_flags.dart';
+import 'package:deensathi/core/config/firebase_remote_config_source.dart';
+import 'package:deensathi/core/location/asset_district_repository.dart';
+import 'package:deensathi/core/location/district.dart';
+import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/settings/prefs_settings_repository.dart';
+import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/khatm/data/khatm_providers.dart';
+import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// Shared startup for every flavor.
-// TODO(week2): add firebase_core, generate firebase_options_<flavor>.dart with
-// `flutterfire configure`, and call Firebase.initializeApp here.
-Future<void> bootstrap({required AppConfig config}) async {
+/// Shared startup for every flavor. Each flavor passes its own Firebase
+/// project's options (staging and prod never share a project).
+Future<void> bootstrap({
+  required AppConfig config,
+  required FirebaseOptions firebaseOptions,
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy(); // clean web URLs like /join/ABC123 (no-op on mobile)
+  await Firebase.initializeApp(options: firebaseOptions);
+
+  // Small local data the first frame needs: saved settings (language,
+  // district, onboarding done) and the bundled district list.
+  final prefs = await SharedPreferencesWithCache.create(
+    cacheOptions: const SharedPreferencesWithCacheOptions(
+      allowList: {
+        ...PrefsSettingsRepository.keys,
+        ...PrefsKhatmRepository.keys,
+      },
+    ),
+  );
+  final districts =
+      (await AssetDistrictRepository(
+        loadJson: () =>
+            rootBundle.loadString(AssetDistrictRepository.assetPath),
+      ).allDistricts()).fold(
+        onOk: (list) => list,
+        // Prayer times then fall back to Dhaka; never block startup.
+        onErr: (_) => const <District>[],
+      );
+
+  // Remote values start from the built-in defaults and refresh in the
+  // background, so a slow or missing network never delays the first frame.
+  final remoteConfig = await FirebaseRemoteConfigSource.start(
+    defaults: AppFlags.defaultValues,
+    minimumFetchInterval: config.isProd
+        ? const Duration(hours: 1)
+        : const Duration(minutes: 1),
+  );
 
   runApp(
     ProviderScope(
-      overrides: [appConfigProvider.overrideWithValue(config)],
+      overrides: [
+        appConfigProvider.overrideWithValue(config),
+        settingsRepositoryProvider.overrideWithValue(
+          PrefsSettingsRepository(prefs),
+        ),
+        districtsProvider.overrideWithValue(districts),
+        khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
+        remoteConfigSourceProvider.overrideWithValue(remoteConfig),
+      ],
       child: const DeenSathiApp(),
     ),
   );

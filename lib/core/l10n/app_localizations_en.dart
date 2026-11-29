@@ -81,4 +81,312 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String onboardingProgress(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get welcomeGreeting => 'Assalamu Alaikum';
+
+  @override
+  String get chooseLanguagePrompt => 'ভাষা বেছে নিন · Choose your language';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaHint => 'পুরো অ্যাপ বাংলায়';
+
+  @override
+  String get languageBanglaInitial => 'অ';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishHint => 'Whole app in English';
+
+  @override
+  String get languageEnglishInitial => 'A';
+
+  @override
+  String get changeLaterInSettings => 'You can change this later in Settings';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get chooseAreaTitle => 'Choose your area';
+
+  @override
+  String get chooseAreaBody =>
+      'We need your district to show accurate Sehri, Iftar and prayer times.';
+
+  @override
+  String get useCurrentLocation => 'Use current location';
+
+  @override
+  String get orSearchDistrict => 'or search for your district';
+
+  @override
+  String locationFound(String district) {
+    return 'Your district: $district';
+  }
+
+  @override
+  String get locationDenied =>
+      'Location permission wasn\'t given. Choose your district below.';
+
+  @override
+  String get locationDisabled =>
+      'Location is turned off. Turn it on, or choose your district below.';
+
+  @override
+  String get locationOutsideBangladesh =>
+      'You seem to be outside Bangladesh. For now, choose a district below.';
+
+  @override
+  String get locationFailed =>
+      'Couldn\'t get your location. Try again or choose your district below.';
+
+  @override
+  String get districtSearchLabel => 'District name';
+
+  @override
+  String get districtSearchHint => 'e.g. Dhaka, Sylhet';
+
+  @override
+  String get noDistrictFound => 'No district found';
+
+  @override
+  String get locationPrivacy =>
+      'Your location stays on this phone. We never send it anywhere.';
+
+  @override
+  String get remindersTitle => 'Never miss Sehri or Iftar';
+
+  @override
+  String get remindersBody =>
+      'Reminders work without internet. You can change when they come in Settings.';
+
+  @override
+  String get reminderBeforeSehri => '30 minutes before Sehri ends';
+
+  @override
+  String get reminderBeforeIftar => '10 minutes before Iftar';
+
+  @override
+  String get reminderPrayers => 'Five daily prayers (optional)';
+
+  @override
+  String get enableReminders => 'Turn on reminders';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String hijriMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Muharram',
+      '2': 'Safar',
+      '3': 'Rabi al-Awwal',
+      '4': 'Rabi al-Thani',
+      '5': 'Jumada al-Ula',
+      '6': 'Jumada al-Akhirah',
+      '7': 'Rajab',
+      '8': 'Sha\'ban',
+      '9': 'Ramadan',
+      '10': 'Shawwal',
+      '11': 'Dhu al-Qadah',
+      '12': 'Dhu al-Hijjah',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hijriDate(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String ramadanDay(String day) {
+    return 'Ramadan $day';
+  }
+
+  @override
+  String nextPrayerIs(String prayer) {
+    return 'Next prayer: $prayer';
+  }
+
+  @override
+  String changeLocation(String district) {
+    return 'Location: $district';
+  }
+
+  @override
+  String get fullTimetable => 'Full timetable';
+
+  @override
+  String ramadanTimetableTitle(String year) {
+    return 'Ramadan timetable $year';
+  }
+
+  @override
+  String districtName(String district) {
+    return '$district district';
+  }
+
+  @override
+  String get ashraMercy => 'Mercy';
+
+  @override
+  String get ashraForgiveness => 'Forgiveness';
+
+  @override
+  String get ashraSalvation => 'Salvation';
+
+  @override
+  String ashraRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get columnFast => 'Fast';
+
+  @override
+  String get columnDate => 'Date';
+
+  @override
+  String get columnSehri => 'Sehri';
+
+  @override
+  String get moonSightingNote =>
+      'Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.';
+
+  @override
+  String timeWithPeriod(String time, String period) {
+    return '$time $period';
+  }
+
+  @override
+  String get periodAm => 'AM';
+
+  @override
+  String get periodPm => 'PM';
+
+  @override
+  String get periodDawn => 'dawn';
+
+  @override
+  String get periodMorning => 'morning';
+
+  @override
+  String get periodNoon => 'noon';
+
+  @override
+  String get periodAfternoon => 'afternoon';
+
+  @override
+  String get periodEvening => 'evening';
+
+  @override
+  String get periodNight => 'night';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get khatmTitle => 'Khatm planner';
+
+  @override
+  String get khatmGoalOnce => 'Goal: finish the Quran once in Ramadan';
+
+  @override
+  String khatmTodayGoal(String day) {
+    return 'Today\'s goal · Fast $day';
+  }
+
+  @override
+  String khatmOfTarget(String target) {
+    return '/ $target pages';
+  }
+
+  @override
+  String khatmRingLabel(String read, String target) {
+    return '$read of $target pages read today';
+  }
+
+  @override
+  String get khatmHowManyToday => 'How many pages today?';
+
+  @override
+  String get khatmRemovePage => 'One page less';
+
+  @override
+  String get khatmAddPage => 'One page more';
+
+  @override
+  String khatmContinueFrom(String juz, String page) {
+    return 'Continue from Para $juz, page $page';
+  }
+
+  @override
+  String get khatmWhole => 'Whole Quran';
+
+  @override
+  String khatmPagesProgress(String read, String total) {
+    return '$read / $total pages';
+  }
+
+  @override
+  String khatmDaysLeft(String days) {
+    return '$days days left · if you fall behind, the remaining days\' goals adjust by themselves';
+  }
+
+  @override
+  String get khatmGroupLink => 'Group Khatm with family or friends';
+
+  @override
+  String get khatmThirtyDays => '30-day record';
+
+  @override
+  String get khatmLegendDone => 'Done';
+
+  @override
+  String get khatmLegendShort => 'Fell short';
+
+  @override
+  String get khatmLegendUpcoming => 'To come';
+
+  @override
+  String khatmFastNumber(String day) {
+    return 'Fast $day';
+  }
+
+  @override
+  String get khatmComplete => 'Alhamdulillah! You\'ve finished the Quran.';
+
+  @override
+  String khatmBeforeRamadan(String target) {
+    return 'Daily goals start with Ramadan. Reading $target pages a day finishes the Quran in 30 days.';
+  }
+
+  @override
+  String khatmHomeToday(String target, String juz) {
+    return 'Today\'s goal: $target pages · Para $juz';
+  }
+
+  @override
+  String khatmHomeBefore(String target) {
+    return '$target pages a day in Ramadan';
+  }
+
+  @override
+  String get featureOff => 'This feature is turned off for now';
 }

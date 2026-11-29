@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "794863017725",
+    "project_id": "deen-sathi-staging",
+    "storage_bucket": "deen-sathi-staging.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794863017725:android:d9cb99ce6f80a70286a894",
+        "android_client_info": {
+          "package_name": "com.studio71.deensathi.staging"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5nhFTI8dNsAm8z5Z2eKNboIw3aT9_mFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

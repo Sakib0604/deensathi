@@ -241,6 +241,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorGeneric;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @onboardingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingProgress(String current, String total);
+
+  /// No description provided for @welcomeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalamu Alaikum'**
+  String get welcomeGreeting;
+
+  /// No description provided for @chooseLanguagePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'ভাষা বেছে নিন · Choose your language'**
+  String get chooseLanguagePrompt;
+
+  /// No description provided for @languageBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'বাংলা'**
+  String get languageBangla;
+
+  /// No description provided for @languageBanglaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'পুরো অ্যাপ বাংলায়'**
+  String get languageBanglaHint;
+
+  /// No description provided for @languageBanglaInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'অ'**
+  String get languageBanglaInitial;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageEnglishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole app in English'**
+  String get languageEnglishHint;
+
+  /// No description provided for @languageEnglishInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get languageEnglishInitial;
+
+  /// No description provided for @changeLaterInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings'**
+  String get changeLaterInSettings;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @chooseAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your area'**
+  String get chooseAreaTitle;
+
+  /// No description provided for @chooseAreaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We need your district to show accurate Sehri, Iftar and prayer times.'**
+  String get chooseAreaBody;
+
+  /// No description provided for @useCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location'**
+  String get useCurrentLocation;
+
+  /// No description provided for @orSearchDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'or search for your district'**
+  String get orSearchDistrict;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district: {district}'**
+  String locationFound(String district);
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission wasn\'t given. Choose your district below.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off. Turn it on, or choose your district below.'**
+  String get locationDisabled;
+
+  /// No description provided for @locationOutsideBangladesh.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be outside Bangladesh. For now, choose a district below.'**
+  String get locationOutsideBangladesh;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Try again or choose your district below.'**
+  String get locationFailed;
+
+  /// No description provided for @districtSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'District name'**
+  String get districtSearchLabel;
+
+  /// No description provided for @districtSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dhaka, Sylhet'**
+  String get districtSearchHint;
+
+  /// No description provided for @noDistrictFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No district found'**
+  String get noDistrictFound;
+
+  /// No description provided for @locationPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location stays on this phone. We never send it anywhere.'**
+  String get locationPrivacy;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss Sehri or Iftar'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders work without internet. You can change when they come in Settings.'**
+  String get remindersBody;
+
+  /// No description provided for @reminderBeforeSehri.
+  ///
+  /// In en, this message translates to:
+  /// **'30 minutes before Sehri ends'**
+  String get reminderBeforeSehri;
+
+  /// No description provided for @reminderBeforeIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes before Iftar'**
+  String get reminderBeforeIftar;
+
+  /// No description provided for @reminderPrayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Five daily prayers (optional)'**
+  String get reminderPrayers;
+
+  /// No description provided for @enableReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get enableReminders;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @hijriMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month, select, 1{Muharram} 2{Safar} 3{Rabi al-Awwal} 4{Rabi al-Thani} 5{Jumada al-Ula} 6{Jumada al-Akhirah} 7{Rajab} 8{Sha\'ban} 9{Ramadan} 10{Shawwal} 11{Dhu al-Qadah} 12{Dhu al-Hijjah} other{}}'**
+  String hijriMonth(String month);
+
+  /// No description provided for @hijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {month} {year}'**
+  String hijriDate(String day, String month, String year);
+
+  /// No description provided for @ramadanDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan {day}'**
+  String ramadanDay(String day);
+
+  /// No description provided for @nextPrayerIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Next prayer: {prayer}'**
+  String nextPrayerIs(String prayer);
+
+  /// No description provided for @changeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location: {district}'**
+  String changeLocation(String district);
+
+  /// No description provided for @fullTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Full timetable'**
+  String get fullTimetable;
+
+  /// No description provided for @ramadanTimetableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan timetable {year}'**
+  String ramadanTimetableTitle(String year);
+
+  /// No description provided for @districtName.
+  ///
+  /// In en, this message translates to:
+  /// **'{district} district'**
+  String districtName(String district);
+
+  /// No description provided for @ashraMercy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercy'**
+  String get ashraMercy;
+
+  /// No description provided for @ashraForgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness'**
+  String get ashraForgiveness;
+
+  /// No description provided for @ashraSalvation.
+  ///
+  /// In en, this message translates to:
+  /// **'Salvation'**
+  String get ashraSalvation;
+
+  /// No description provided for @ashraRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to}'**
+  String ashraRange(String from, String to);
+
+  /// No description provided for @columnFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get columnFast;
+
+  /// No description provided for @columnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get columnDate;
+
+  /// No description provided for @columnSehri.
+  ///
+  /// In en, this message translates to:
+  /// **'Sehri'**
+  String get columnSehri;
+
+  /// No description provided for @moonSightingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan may start a day earlier or later depending on the moon sighting. The timetable updates itself once it is announced.'**
+  String get moonSightingNote;
+
+  /// No description provided for @timeWithPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} {period}'**
+  String timeWithPeriod(String time, String period);
+
+  /// No description provided for @periodAm.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get periodAm;
+
+  /// No description provided for @periodPm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get periodPm;
+
+  /// No description provided for @periodDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'dawn'**
+  String get periodDawn;
+
+  /// No description provided for @periodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'morning'**
+  String get periodMorning;
+
+  /// No description provided for @periodNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'noon'**
+  String get periodNoon;
+
+  /// No description provided for @periodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'afternoon'**
+  String get periodAfternoon;
+
+  /// No description provided for @periodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'evening'**
+  String get periodEvening;
+
+  /// No description provided for @periodNight.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get periodNight;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @khatmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm planner'**
+  String get khatmTitle;
+
+  /// No description provided for @khatmGoalOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: finish the Quran once in Ramadan'**
+  String get khatmGoalOnce;
+
+  /// No description provided for @khatmTodayGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal · Fast {day}'**
+  String khatmTodayGoal(String day);
+
+  /// No description provided for @khatmOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {target} pages'**
+  String khatmOfTarget(String target);
+
+  /// No description provided for @khatmRingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{read} of {target} pages read today'**
+  String khatmRingLabel(String read, String target);
+
+  /// No description provided for @khatmHowManyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How many pages today?'**
+  String get khatmHowManyToday;
+
+  /// No description provided for @khatmRemovePage.
+  ///
+  /// In en, this message translates to:
+  /// **'One page less'**
+  String get khatmRemovePage;
+
+  /// No description provided for @khatmAddPage.
+  ///
+  /// In en, this message translates to:
+  /// **'One page more'**
+  String get khatmAddPage;
+
+  /// No description provided for @khatmContinueFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue from Para {juz}, page {page}'**
+  String khatmContinueFrom(String juz, String page);
+
+  /// No description provided for @khatmWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran'**
+  String get khatmWhole;
+
+  /// No description provided for @khatmPagesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{read} / {total} pages'**
+  String khatmPagesProgress(String read, String total);
+
+  /// No description provided for @khatmDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left · if you fall behind, the remaining days\' goals adjust by themselves'**
+  String khatmDaysLeft(String days);
+
+  /// No description provided for @khatmGroupLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Khatm with family or friends'**
+  String get khatmGroupLink;
+
+  /// No description provided for @khatmThirtyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day record'**
+  String get khatmThirtyDays;
+
+  /// No description provided for @khatmLegendDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get khatmLegendDone;
+
+  /// No description provided for @khatmLegendShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fell short'**
+  String get khatmLegendShort;
+
+  /// No description provided for @khatmLegendUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'To come'**
+  String get khatmLegendUpcoming;
+
+  /// No description provided for @khatmFastNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {day}'**
+  String khatmFastNumber(String day);
+
+  /// No description provided for @khatmComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah! You\'ve finished the Quran.'**
+  String get khatmComplete;
+
+  /// No description provided for @khatmBeforeRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals start with Ramadan. Reading {target} pages a day finishes the Quran in 30 days.'**
+  String khatmBeforeRamadan(String target);
+
+  /// No description provided for @khatmHomeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal: {target} pages · Para {juz}'**
+  String khatmHomeToday(String target, String juz);
+
+  /// No description provided for @khatmHomeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} pages a day in Ramadan'**
+  String khatmHomeBefore(String target);
+
+  /// No description provided for @featureOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is turned off for now'**
+  String get featureOff;
 }
 
 class _AppLocalizationsDelegate

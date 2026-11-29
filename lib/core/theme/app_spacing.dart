@@ -33,3 +33,41 @@ abstract final class AppBreakpoints {
   static const double expanded = 840; // 2–3 columns from here
   static const double desktop = 1200; // sidebar on web from here
 }
+
+/// Fixed component sizes from the designs.
+abstract final class AppSizes {
+  /// Single-column flows (onboarding, sheets) stay this wide on tablets/web.
+  static const double formMaxWidth = 480;
+
+  /// Single-column content pages (Home, timetable) on wide screens.
+  static const double columnMaxWidth = 640;
+
+  /// The "next" pill and other small badges.
+  static const double badgeHeight = 20;
+
+  /// Big icon tile at the top of a flow step.
+  static const double heroIcon = 88;
+  static const double heroIconGlyph = 44;
+
+  /// Letter tile and icon circles inside list rows.
+  static const double rowIcon = 44;
+
+  /// Progress dots: the current step is a pill.
+  static const double stepDot = 8;
+  static const double stepDotActive = 24;
+
+  /// List rows: a plain option, and a two-line choice with an icon tile.
+  static const double listRow = 52;
+  static const double choiceRow = 72;
+
+  /// Progress ring (Khatm today) and bars.
+  static const double progressRing = 168;
+  static const double progressRingStroke = 14;
+  static const double progressBar = 8;
+
+  /// One day in a 30-day grid.
+  static const double dayCell = 22;
+
+  /// Small coloured bullet in lists.
+  static const double bullet = 10;
+}

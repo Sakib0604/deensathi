@@ -42,6 +42,11 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  adhan_dart: ^2.0.2
+  firebase_core: ^5.1.0
+  shared_preferences: ^2.5.5
+  geolocator: ^14.1.2
+  firebase_remote_config: ^7.0.1
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +58,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,5 +67,7 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/data/districts.json
   # TODO(week1): add the HindSiliguri and Amiri font families once the .ttf
   # files are in assets/fonts/ (see README step 4).

@@ -81,4 +81,312 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get errorGeneric => 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get back => 'পিছনে';
+
+  @override
+  String onboardingProgress(String current, String total) {
+    return 'ধাপ $current, মোট $total';
+  }
+
+  @override
+  String get welcomeGreeting => 'আসসালামু আলাইকুম';
+
+  @override
+  String get chooseLanguagePrompt => 'ভাষা বেছে নিন · Choose your language';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get languageBanglaHint => 'পুরো অ্যাপ বাংলায়';
+
+  @override
+  String get languageBanglaInitial => 'অ';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageEnglishHint => 'Whole app in English';
+
+  @override
+  String get languageEnglishInitial => 'A';
+
+  @override
+  String get changeLaterInSettings => 'পরে সেটিংস থেকে বদলানো যাবে';
+
+  @override
+  String get getStarted => 'শুরু করুন';
+
+  @override
+  String get chooseAreaTitle => 'আপনার এলাকা বেছে নিন';
+
+  @override
+  String get chooseAreaBody =>
+      'সঠিক সেহরি, ইফতার ও নামাজের সময় দেখাতে আপনার জেলা দরকার।';
+
+  @override
+  String get useCurrentLocation => 'বর্তমান লোকেশন ব্যবহার করুন';
+
+  @override
+  String get orSearchDistrict => 'অথবা জেলা খুঁজুন';
+
+  @override
+  String locationFound(String district) {
+    return 'আপনার জেলা: $district';
+  }
+
+  @override
+  String get locationDenied =>
+      'লোকেশনের অনুমতি পাওয়া যায়নি। নিচে থেকে জেলা বেছে নিন।';
+
+  @override
+  String get locationDisabled =>
+      'ফোনের লোকেশন বন্ধ আছে। চালু করুন অথবা নিচে থেকে জেলা বেছে নিন।';
+
+  @override
+  String get locationOutsideBangladesh =>
+      'আপনি বাংলাদেশের বাইরে আছেন মনে হচ্ছে। আপাতত নিচে থেকে একটি জেলা বেছে নিন।';
+
+  @override
+  String get locationFailed =>
+      'লোকেশন পাওয়া যায়নি। আবার চেষ্টা করুন বা নিচে থেকে জেলা বেছে নিন।';
+
+  @override
+  String get districtSearchLabel => 'জেলার নাম';
+
+  @override
+  String get districtSearchHint => 'যেমন: ঢাকা, সিলেট';
+
+  @override
+  String get noDistrictFound => 'কোনো জেলা পাওয়া যায়নি';
+
+  @override
+  String get locationPrivacy =>
+      'আপনার লোকেশন শুধু এই ফোনেই থাকে। আমরা কোথাও পাঠাই না।';
+
+  @override
+  String get remindersTitle => 'সেহরি-ইফতার মিস হবে না';
+
+  @override
+  String get remindersBody =>
+      'ইন্টারনেট ছাড়াও রিমাইন্ডার আসবে। কখন আসবে, পরে সেটিংসে বদলাতে পারবেন।';
+
+  @override
+  String get reminderBeforeSehri => 'সেহরি শেষের ৩০ মিনিট আগে';
+
+  @override
+  String get reminderBeforeIftar => 'ইফতারের ১০ মিনিট আগে';
+
+  @override
+  String get reminderPrayers => 'পাঁচ ওয়াক্ত নামাজ (ঐচ্ছিক)';
+
+  @override
+  String get enableReminders => 'রিমাইন্ডার চালু করুন';
+
+  @override
+  String get notNow => 'এখন না';
+
+  @override
+  String hijriMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'মুহাররম',
+      '2': 'সফর',
+      '3': 'রবিউল আউয়াল',
+      '4': 'রবিউস সানি',
+      '5': 'জমাদিউল আউয়াল',
+      '6': 'জমাদিউস সানি',
+      '7': 'রজব',
+      '8': 'শাবান',
+      '9': 'রমজান',
+      '10': 'শাওয়াল',
+      '11': 'জিলকদ',
+      '12': 'জিলহজ',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hijriDate(String day, String month, String year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String ramadanDay(String day) {
+    return '$day রমজান';
+  }
+
+  @override
+  String nextPrayerIs(String prayer) {
+    return 'পরবর্তী নামাজ: $prayer';
+  }
+
+  @override
+  String changeLocation(String district) {
+    return 'লোকেশন: $district';
+  }
+
+  @override
+  String get fullTimetable => 'পুরো সময়সূচি';
+
+  @override
+  String ramadanTimetableTitle(String year) {
+    return 'রমজান সময়সূচি $year';
+  }
+
+  @override
+  String districtName(String district) {
+    return '$district জেলা';
+  }
+
+  @override
+  String get ashraMercy => 'রহমত';
+
+  @override
+  String get ashraForgiveness => 'মাগফিরাত';
+
+  @override
+  String get ashraSalvation => 'নাজাত';
+
+  @override
+  String ashraRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get columnFast => 'রোজা';
+
+  @override
+  String get columnDate => 'তারিখ';
+
+  @override
+  String get columnSehri => 'সেহরি';
+
+  @override
+  String get moonSightingNote =>
+      'চাঁদ দেখার উপর নির্ভর করে রমজান এক দিন আগে-পরে শুরু হতে পারে। ঘোষণা এলে সময়সূচি নিজে থেকেই ঠিক হয়ে যাবে।';
+
+  @override
+  String timeWithPeriod(String time, String period) {
+    return '$period $time';
+  }
+
+  @override
+  String get periodAm => 'পূর্বাহ্ণ';
+
+  @override
+  String get periodPm => 'অপরাহ্ণ';
+
+  @override
+  String get periodDawn => 'ভোর';
+
+  @override
+  String get periodMorning => 'সকাল';
+
+  @override
+  String get periodNoon => 'দুপুর';
+
+  @override
+  String get periodAfternoon => 'বিকাল';
+
+  @override
+  String get periodEvening => 'সন্ধ্যা';
+
+  @override
+  String get periodNight => 'রাত';
+
+  @override
+  String get today => 'আজ';
+
+  @override
+  String get khatmTitle => 'খতম পরিকল্পনা';
+
+  @override
+  String get khatmGoalOnce => 'লক্ষ্য: রমজানে ১ বার খতম';
+
+  @override
+  String khatmTodayGoal(String day) {
+    return 'আজকের লক্ষ্য · রোজা $day';
+  }
+
+  @override
+  String khatmOfTarget(String target) {
+    return '/ $target পৃষ্ঠা';
+  }
+
+  @override
+  String khatmRingLabel(String read, String target) {
+    return 'আজ $read / $target পৃষ্ঠা পড়া হয়েছে';
+  }
+
+  @override
+  String get khatmHowManyToday => 'আজ কত পৃষ্ঠা পড়লেন?';
+
+  @override
+  String get khatmRemovePage => 'এক পৃষ্ঠা কমান';
+
+  @override
+  String get khatmAddPage => 'এক পৃষ্ঠা বাড়ান';
+
+  @override
+  String khatmContinueFrom(String juz, String page) {
+    return 'পারা $juz, পৃষ্ঠা $page থেকে পড়ুন';
+  }
+
+  @override
+  String get khatmWhole => 'পুরো খতম';
+
+  @override
+  String khatmPagesProgress(String read, String total) {
+    return '$read / $total পৃষ্ঠা';
+  }
+
+  @override
+  String khatmDaysLeft(String days) {
+    return '$days দিন বাকি · পিছিয়ে পড়লে বাকি দিনগুলোর লক্ষ্য নিজে থেকে ঠিক হয়ে যাবে';
+  }
+
+  @override
+  String get khatmGroupLink => 'পরিবার বা বন্ধুদের সাথে গ্রুপ খতম';
+
+  @override
+  String get khatmThirtyDays => '৩০ দিনের হিসাব';
+
+  @override
+  String get khatmLegendDone => 'পূর্ণ';
+
+  @override
+  String get khatmLegendShort => 'কম পড়া';
+
+  @override
+  String get khatmLegendUpcoming => 'বাকি';
+
+  @override
+  String khatmFastNumber(String day) {
+    return 'রোজা $day';
+  }
+
+  @override
+  String get khatmComplete => 'আলহামদুলিল্লাহ! খতম সম্পূর্ণ হয়েছে।';
+
+  @override
+  String khatmBeforeRamadan(String target) {
+    return 'রমজান শুরু হলে এখানে প্রতিদিনের লক্ষ্য দেখাবে। প্রতিদিন $target পৃষ্ঠা পড়লে ৩০ দিনে খতম হবে।';
+  }
+
+  @override
+  String khatmHomeToday(String target, String juz) {
+    return 'আজকের লক্ষ্য: $target পৃষ্ঠা · পারা $juz';
+  }
+
+  @override
+  String khatmHomeBefore(String target) {
+    return 'রমজানে প্রতিদিন $target পৃষ্ঠা';
+  }
+
+  @override
+  String get featureOff => 'এই ফিচার এখন বন্ধ আছে';
 }

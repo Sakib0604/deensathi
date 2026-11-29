@@ -6,14 +6,24 @@ import 'package:deensathi/core/utils/time_format.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_schedule.dart';
+import 'package:deensathi/features/prayer_times/presentation/prayer_labels.dart';
+import 'package:deensathi/features/prayer_times/presentation/prayer_time_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Cobalt hero card. Only this widget rebuilds every second.
+///
+/// In Ramadan it counts down to Sehri end or Iftar (tomorrow's Sehri after
+/// Iftar); the rest of the year to the next prayer.
 class CountdownCard extends ConsumerWidget {
-  const CountdownCard({super.key, required this.schedule});
+  const CountdownCard({
+    super.key,
+    required this.schedules,
+    required this.isRamadan,
+  });
 
-  final PrayerSchedule schedule;
+  final DaySchedules schedules;
+  final bool isRamadan;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +33,21 @@ class CountdownCard extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => DateTime.now(),
     };
-    final next = schedule.nextFastingEvent(now);
+
+    final String label;
+    final DateTime target;
+    if (isRamadan) {
+      final next = schedules.nextFastingEvent(now);
+      label = next.event == FastingEvent.sehriEnd
+          ? l10n.timeUntilSehri
+          : l10n.timeUntilIftar;
+      target = next.at;
+    } else {
+      final next = schedules.nextPrayer(now);
+      label = l10n.nextPrayerIs(next.prayer.label(l10n));
+      target = next.at;
+    }
+    final day = schedules.fastingDay(now);
 
     return AppCard(
       tone: AppCardTone.primary,
@@ -31,18 +55,20 @@ class CountdownCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppText(
-            next?.event == FastingEvent.sehriEnd
-                ? l10n.timeUntilSehri
-                : l10n.timeUntilIftar,
-            color: AppColors.onPrimaryMuted,
+          Row(
+            children: [
+              const Icon(
+                Icons.nightlight_round,
+                size: AppSpacing.lg,
+                color: AppColors.accent,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(child: AppText(label, color: AppColors.onPrimaryMuted)),
+            ],
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: AppSpacing.sm),
           AppText.countdown(
-            TimeFormat.countdown(
-              next == null ? Duration.zero : next.at.difference(now),
-              bangla: bangla,
-            ),
+            TimeFormat.countdown(target.difference(now), bangla: bangla),
             color: AppColors.onPrimary,
           ),
           const SizedBox(height: AppSpacing.md),
@@ -51,14 +77,24 @@ class CountdownCard extends ConsumerWidget {
               Expanded(
                 child: _TimeTile(
                   label: l10n.sehriEnds,
-                  value: TimeFormat.clock(schedule.sehriEnd, bangla: bangla),
+                  value: prayerClock(
+                    l10n,
+                    prayer: Prayer.fajr,
+                    at: day.sehriEnd,
+                    bangla: bangla,
+                  ),
                 ),
               ),
-              const SizedBox(width: AppSpacing.sm - 2),
+              const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: _TimeTile(
                   label: l10n.iftar,
-                  value: TimeFormat.clock(schedule.iftar, bangla: bangla),
+                  value: prayerClock(
+                    l10n,
+                    prayer: Prayer.maghrib,
+                    at: day.iftar,
+                    bangla: bangla,
+                  ),
                 ),
               ),
             ],
@@ -80,7 +116,7 @@ class _TimeTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,
-        vertical: AppSpacing.sm - 2,
+        vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
         color: AppColors.onPrimary.withValues(alpha: 0.10),
