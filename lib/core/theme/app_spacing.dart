@@ -72,6 +72,9 @@ abstract final class AppSizes {
   /// One day in a 30-day grid.
   static const double dayCell = 22;
 
+  /// One day in the tracker's week strip.
+  static const double dayChip = 56;
+
   /// Small coloured bullet in lists.
   static const double bullet = 10;
 }

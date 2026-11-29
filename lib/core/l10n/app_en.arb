@@ -468,5 +468,64 @@
   "sourcesFooter": "Deen Sathi · ad-free",
   "methodKarachiShort": "Karachi",
   "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)",
-  "linkOpenFailed": "Couldn't open the link. Copy it instead."
+  "linkOpenFailed": "Couldn't open the link. Copy it instead.",
+  "trackerPrivateNote": "Saved only on this phone",
+  "trackerBeforeRamadan": "Ramadan starts on {date}. From then you can keep track of your fasts, prayers, taraweeh and Quran reading here.",
+  "@trackerBeforeRamadan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerTodayProgress": "Fast {day} · today's progress",
+  "@trackerTodayProgress": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDayProgress": "Fast {day} · progress",
+  "@trackerDayProgress": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDoneCount": "{done} / {total} done",
+  "@trackerDoneCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerStreak": "day streak",
+  "trackerStreakLabel": "Fasting streak: {days} days",
+  "@trackerStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDayCell": "{weekday}, fast {day}",
+  "@trackerDayCell": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerFast": "Fast",
+  "trackerTaraweeh": "Taraweeh",
+  "trackerQuran": "Quran reading"
 }

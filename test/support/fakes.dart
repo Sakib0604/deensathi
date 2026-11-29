@@ -22,6 +22,9 @@ import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
 import 'package:deensathi/features/quran/domain/repositories/quran_repository.dart';
+import 'package:deensathi/features/tracker/data/tracker_providers.dart';
+import 'package:deensathi/features/tracker/domain/entities/tracker_log.dart';
+import 'package:deensathi/features/tracker/domain/repositories/tracker_repository.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// The real bundled district file, read from disk.
@@ -95,6 +98,7 @@ Future<List<Override>> fixedDayOverrides(
   String language = 'bn',
   KhatmRepository? khatm,
   PrayerUserSettingsRepository? prayer,
+  TrackerRepository? tracker,
 }) async {
   final districts = await loadBundledDistricts();
   return [
@@ -107,6 +111,9 @@ Future<List<Override>> fixedDayOverrides(
     khatmRepositoryProvider.overrideWithValue(
       khatm ?? InMemoryKhatmRepository(),
     ),
+    trackerRepositoryProvider.overrideWithValue(
+      tracker ?? InMemoryTrackerRepository(),
+    ),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(
@@ -117,6 +124,21 @@ Future<List<Override>> fixedDayOverrides(
       ),
     ),
   ];
+}
+
+class InMemoryTrackerRepository implements TrackerRepository {
+  InMemoryTrackerRepository([this.log = const TrackerLog()]);
+
+  TrackerLog log;
+
+  @override
+  Result<TrackerLog> readLog() => Ok(log);
+
+  @override
+  Future<Result<void>> saveLog(TrackerLog next) async {
+    log = next;
+    return const Ok(null);
+  }
 }
 
 class InMemoryKhatmRepository implements KhatmRepository {

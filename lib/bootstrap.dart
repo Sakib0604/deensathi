@@ -14,6 +14,8 @@ import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart
 import 'package:deensathi/features/prayer_times/data/repositories/prefs_prayer_user_settings_repository.dart';
 import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/prefs_quran_prefs_repository.dart';
+import 'package:deensathi/features/tracker/data/repositories/prefs_tracker_repository.dart';
+import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -40,6 +42,7 @@ Future<void> bootstrap({
         ...PrefsKhatmRepository.keys,
         ...PrefsQuranPrefsRepository.keys,
         ...PrefsPrayerUserSettingsRepository.keys,
+        ...PrefsTrackerRepository.keys,
       },
     ),
   );
@@ -71,6 +74,9 @@ Future<void> bootstrap({
         ),
         districtsProvider.overrideWithValue(districts),
         khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
+        trackerRepositoryProvider.overrideWithValue(
+          PrefsTrackerRepository(prefs),
+        ),
         prayerUserSettingsRepositoryProvider.overrideWithValue(
           PrefsPrayerUserSettingsRepository(prefs),
         ),

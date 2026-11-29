@@ -186,5 +186,16 @@
   "sourcesFooter": "দ্বীন সাথী · বিজ্ঞাপনমুক্ত",
   "methodKarachiShort": "করাচি",
   "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)",
-  "linkOpenFailed": "লিংকটি খোলা যায়নি। কপি করে নিন।"
+  "linkOpenFailed": "লিংকটি খোলা যায়নি। কপি করে নিন।",
+  "trackerPrivateNote": "তথ্য শুধু এই ফোনে থাকে",
+  "trackerBeforeRamadan": "রমজান শুরু হবে {date}। সেদিন থেকে এখানে রোজা, নামাজ, তারাবিহ আর কুরআন পাঠের হিসাব রাখতে পারবেন।",
+  "trackerTodayProgress": "রোজা {day} · আজকের অগ্রগতি",
+  "trackerDayProgress": "রোজা {day} · অগ্রগতি",
+  "trackerDoneCount": "{done} / {total} সম্পন্ন",
+  "trackerStreak": "দিন টানা",
+  "trackerStreakLabel": "টানা {days} দিন রোজা",
+  "trackerDayCell": "{weekday}, রোজা {day}",
+  "trackerFast": "রোজা",
+  "trackerTaraweeh": "তারাবিহ",
+  "trackerQuran": "কুরআন পাঠ"
 }

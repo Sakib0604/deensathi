@@ -663,4 +663,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkOpenFailed => 'Couldn\'t open the link. Copy it instead.';
+
+  @override
+  String get trackerPrivateNote => 'Saved only on this phone';
+
+  @override
+  String trackerBeforeRamadan(String date) {
+    return 'Ramadan starts on $date. From then you can keep track of your fasts, prayers, taraweeh and Quran reading here.';
+  }
+
+  @override
+  String trackerTodayProgress(String day) {
+    return 'Fast $day · today\'s progress';
+  }
+
+  @override
+  String trackerDayProgress(String day) {
+    return 'Fast $day · progress';
+  }
+
+  @override
+  String trackerDoneCount(String done, String total) {
+    return '$done / $total done';
+  }
+
+  @override
+  String get trackerStreak => 'day streak';
+
+  @override
+  String trackerStreakLabel(String days) {
+    return 'Fasting streak: $days days';
+  }
+
+  @override
+  String trackerDayCell(String weekday, String day) {
+    return '$weekday, fast $day';
+  }
+
+  @override
+  String get trackerFast => 'Fast';
+
+  @override
+  String get trackerTaraweeh => 'Taraweeh';
+
+  @override
+  String get trackerQuran => 'Quran reading';
 }

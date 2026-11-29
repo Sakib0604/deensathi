@@ -1219,6 +1219,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open the link. Copy it instead.'**
   String get linkOpenFailed;
+
+  /// No description provided for @trackerPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved only on this phone'**
+  String get trackerPrivateNote;
+
+  /// No description provided for @trackerBeforeRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan starts on {date}. From then you can keep track of your fasts, prayers, taraweeh and Quran reading here.'**
+  String trackerBeforeRamadan(String date);
+
+  /// No description provided for @trackerTodayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {day} · today\'s progress'**
+  String trackerTodayProgress(String day);
+
+  /// No description provided for @trackerDayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {day} · progress'**
+  String trackerDayProgress(String day);
+
+  /// No description provided for @trackerDoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} done'**
+  String trackerDoneCount(String done, String total);
+
+  /// No description provided for @trackerStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get trackerStreak;
+
+  /// No description provided for @trackerStreakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting streak: {days} days'**
+  String trackerStreakLabel(String days);
+
+  /// No description provided for @trackerDayCell.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, fast {day}'**
+  String trackerDayCell(String weekday, String day);
+
+  /// No description provided for @trackerFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get trackerFast;
+
+  /// No description provided for @trackerTaraweeh.
+  ///
+  /// In en, this message translates to:
+  /// **'Taraweeh'**
+  String get trackerTaraweeh;
+
+  /// No description provided for @trackerQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran reading'**
+  String get trackerQuran;
 }
 
 class _AppLocalizationsDelegate

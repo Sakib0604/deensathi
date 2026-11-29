@@ -201,6 +201,13 @@ pages are a constant in `features/khatm/domain/quran_pages.dart` until the
 Quran build script provides Tanzil metadata. Switched-off features open
 `FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
 
+Ramadan tracker (tab `/tracker`, switch `feature_tracker`): fast, five
+prayers, taraweeh and Quran reading as a daily checklist; a strip of the 30
+Ramadan days (days after today can't be chosen), progress for the chosen day
+and a fasting streak. Ticks are stored per calendar date in
+shared_preferences (`tracker.log`), on the device only. Before Ramadan the
+tab says when it starts.
+
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
 for offsets and FCM topics) and `core/settings/` (`AppSettings` in
@@ -646,3 +653,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Prayer-time settings: user method/madhab override and ±10 min hand adjustments (Fajr, Maghrib, Isha) on top of the remote district calibration |
 | 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |
 | 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |
+| 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |

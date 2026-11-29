@@ -662,4 +662,49 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get linkOpenFailed => 'লিংকটি খোলা যায়নি। কপি করে নিন।';
+
+  @override
+  String get trackerPrivateNote => 'তথ্য শুধু এই ফোনে থাকে';
+
+  @override
+  String trackerBeforeRamadan(String date) {
+    return 'রমজান শুরু হবে $date। সেদিন থেকে এখানে রোজা, নামাজ, তারাবিহ আর কুরআন পাঠের হিসাব রাখতে পারবেন।';
+  }
+
+  @override
+  String trackerTodayProgress(String day) {
+    return 'রোজা $day · আজকের অগ্রগতি';
+  }
+
+  @override
+  String trackerDayProgress(String day) {
+    return 'রোজা $day · অগ্রগতি';
+  }
+
+  @override
+  String trackerDoneCount(String done, String total) {
+    return '$done / $total সম্পন্ন';
+  }
+
+  @override
+  String get trackerStreak => 'দিন টানা';
+
+  @override
+  String trackerStreakLabel(String days) {
+    return 'টানা $days দিন রোজা';
+  }
+
+  @override
+  String trackerDayCell(String weekday, String day) {
+    return '$weekday, রোজা $day';
+  }
+
+  @override
+  String get trackerFast => 'রোজা';
+
+  @override
+  String get trackerTaraweeh => 'তারাবিহ';
+
+  @override
+  String get trackerQuran => 'কুরআন পাঠ';
 }
