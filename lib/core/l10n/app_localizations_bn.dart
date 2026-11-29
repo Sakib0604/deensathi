@@ -300,4 +300,93 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get today => 'আজ';
+
+  @override
+  String get khatmTitle => 'খতম পরিকল্পনা';
+
+  @override
+  String get khatmGoalOnce => 'লক্ষ্য: রমজানে ১ বার খতম';
+
+  @override
+  String khatmTodayGoal(String day) {
+    return 'আজকের লক্ষ্য · রোজা $day';
+  }
+
+  @override
+  String khatmOfTarget(String target) {
+    return '/ $target পৃষ্ঠা';
+  }
+
+  @override
+  String khatmRingLabel(String read, String target) {
+    return 'আজ $read / $target পৃষ্ঠা পড়া হয়েছে';
+  }
+
+  @override
+  String get khatmHowManyToday => 'আজ কত পৃষ্ঠা পড়লেন?';
+
+  @override
+  String get khatmRemovePage => 'এক পৃষ্ঠা কমান';
+
+  @override
+  String get khatmAddPage => 'এক পৃষ্ঠা বাড়ান';
+
+  @override
+  String khatmContinueFrom(String juz, String page) {
+    return 'পারা $juz, পৃষ্ঠা $page থেকে পড়ুন';
+  }
+
+  @override
+  String get khatmWhole => 'পুরো খতম';
+
+  @override
+  String khatmPagesProgress(String read, String total) {
+    return '$read / $total পৃষ্ঠা';
+  }
+
+  @override
+  String khatmDaysLeft(String days) {
+    return '$days দিন বাকি · পিছিয়ে পড়লে বাকি দিনগুলোর লক্ষ্য নিজে থেকে ঠিক হয়ে যাবে';
+  }
+
+  @override
+  String get khatmGroupLink => 'পরিবার বা বন্ধুদের সাথে গ্রুপ খতম';
+
+  @override
+  String get khatmThirtyDays => '৩০ দিনের হিসাব';
+
+  @override
+  String get khatmLegendDone => 'পূর্ণ';
+
+  @override
+  String get khatmLegendShort => 'কম পড়া';
+
+  @override
+  String get khatmLegendUpcoming => 'বাকি';
+
+  @override
+  String khatmFastNumber(String day) {
+    return 'রোজা $day';
+  }
+
+  @override
+  String get khatmComplete => 'আলহামদুলিল্লাহ! খতম সম্পূর্ণ হয়েছে।';
+
+  @override
+  String khatmBeforeRamadan(String target) {
+    return 'রমজান শুরু হলে এখানে প্রতিদিনের লক্ষ্য দেখাবে। প্রতিদিন $target পৃষ্ঠা পড়লে ৩০ দিনে খতম হবে।';
+  }
+
+  @override
+  String khatmHomeToday(String target, String juz) {
+    return 'আজকের লক্ষ্য: $target পৃষ্ঠা · পারা $juz';
+  }
+
+  @override
+  String khatmHomeBefore(String target) {
+    return 'রমজানে প্রতিদিন $target পৃষ্ঠা';
+  }
+
+  @override
+  String get featureOff => 'এই ফিচার এখন বন্ধ আছে';
 }

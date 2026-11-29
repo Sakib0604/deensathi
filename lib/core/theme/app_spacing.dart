@@ -60,6 +60,14 @@ abstract final class AppSizes {
   static const double listRow = 52;
   static const double choiceRow = 72;
 
+  /// Progress ring (Khatm today) and bars.
+  static const double progressRing = 168;
+  static const double progressRingStroke = 14;
+  static const double progressBar = 8;
+
+  /// One day in a 30-day grid.
+  static const double dayCell = 22;
+
   /// Small coloured bullet in lists.
   static const double bullet = 10;
 }

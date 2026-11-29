@@ -8,6 +8,8 @@ import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/khatm/data/khatm_providers.dart';
+import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -29,7 +31,10 @@ Future<void> bootstrap({
   // district, onboarding done) and the bundled district list.
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
-      allowList: PrefsSettingsRepository.keys,
+      allowList: {
+        ...PrefsSettingsRepository.keys,
+        ...PrefsKhatmRepository.keys,
+      },
     ),
   );
   final districts =
@@ -59,6 +64,7 @@ Future<void> bootstrap({
           PrefsSettingsRepository(prefs),
         ),
         districtsProvider.overrideWithValue(districts),
+        khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
         remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],
       child: const DeenSathiApp(),

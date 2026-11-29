@@ -589,6 +589,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get today;
+
+  /// No description provided for @khatmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm planner'**
+  String get khatmTitle;
+
+  /// No description provided for @khatmGoalOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: finish the Quran once in Ramadan'**
+  String get khatmGoalOnce;
+
+  /// No description provided for @khatmTodayGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal · Fast {day}'**
+  String khatmTodayGoal(String day);
+
+  /// No description provided for @khatmOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {target} pages'**
+  String khatmOfTarget(String target);
+
+  /// No description provided for @khatmRingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{read} of {target} pages read today'**
+  String khatmRingLabel(String read, String target);
+
+  /// No description provided for @khatmHowManyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'How many pages today?'**
+  String get khatmHowManyToday;
+
+  /// No description provided for @khatmRemovePage.
+  ///
+  /// In en, this message translates to:
+  /// **'One page less'**
+  String get khatmRemovePage;
+
+  /// No description provided for @khatmAddPage.
+  ///
+  /// In en, this message translates to:
+  /// **'One page more'**
+  String get khatmAddPage;
+
+  /// No description provided for @khatmContinueFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue from Para {juz}, page {page}'**
+  String khatmContinueFrom(String juz, String page);
+
+  /// No description provided for @khatmWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Quran'**
+  String get khatmWhole;
+
+  /// No description provided for @khatmPagesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{read} / {total} pages'**
+  String khatmPagesProgress(String read, String total);
+
+  /// No description provided for @khatmDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left · if you fall behind, the remaining days\' goals adjust by themselves'**
+  String khatmDaysLeft(String days);
+
+  /// No description provided for @khatmGroupLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Khatm with family or friends'**
+  String get khatmGroupLink;
+
+  /// No description provided for @khatmThirtyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day record'**
+  String get khatmThirtyDays;
+
+  /// No description provided for @khatmLegendDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get khatmLegendDone;
+
+  /// No description provided for @khatmLegendShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fell short'**
+  String get khatmLegendShort;
+
+  /// No description provided for @khatmLegendUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'To come'**
+  String get khatmLegendUpcoming;
+
+  /// No description provided for @khatmFastNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast {day}'**
+  String khatmFastNumber(String day);
+
+  /// No description provided for @khatmComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah! You\'ve finished the Quran.'**
+  String get khatmComplete;
+
+  /// No description provided for @khatmBeforeRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goals start with Ramadan. Reading {target} pages a day finishes the Quran in 30 days.'**
+  String khatmBeforeRamadan(String target);
+
+  /// No description provided for @khatmHomeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s goal: {target} pages · Para {juz}'**
+  String khatmHomeToday(String target, String juz);
+
+  /// No description provided for @khatmHomeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} pages a day in Ramadan'**
+  String khatmHomeBefore(String target);
+
+  /// No description provided for @featureOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is turned off for now'**
+  String get featureOff;
 }
 
 class _AppLocalizationsDelegate

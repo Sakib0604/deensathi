@@ -12,6 +12,8 @@ import 'package:deensathi/core/settings/app_settings.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
+import 'package:deensathi/features/khatm/data/khatm_providers.dart';
+import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// The real bundled district file, read from disk.
@@ -83,12 +85,16 @@ Future<List<Override>> fixedDayOverrides(
   DateTime now, {
   String districtId = 'dhaka',
   String language = 'bn',
+  KhatmRepository? khatm,
 }) async {
   final districts = await loadBundledDistricts();
   return [
     clockProvider.overrideWith((ref) => Stream.value(now)),
     todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
     districtsProvider.overrideWithValue(districts),
+    khatmRepositoryProvider.overrideWithValue(
+      khatm ?? InMemoryKhatmRepository(),
+    ),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(
@@ -99,4 +105,19 @@ Future<List<Override>> fixedDayOverrides(
       ),
     ),
   ];
+}
+
+class InMemoryKhatmRepository implements KhatmRepository {
+  InMemoryKhatmRepository([Map<DateTime, int>? log]) : log = {...?log};
+
+  Map<DateTime, int> log;
+
+  @override
+  Result<Map<DateTime, int>> readLog() => Ok(log);
+
+  @override
+  Future<Result<void>> saveLog(Map<DateTime, int> next) async {
+    log = {...next};
+    return const Ok(null);
+  }
 }

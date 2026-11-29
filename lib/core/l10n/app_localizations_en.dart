@@ -300,4 +300,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get today => 'Today';
+
+  @override
+  String get khatmTitle => 'Khatm planner';
+
+  @override
+  String get khatmGoalOnce => 'Goal: finish the Quran once in Ramadan';
+
+  @override
+  String khatmTodayGoal(String day) {
+    return 'Today\'s goal · Fast $day';
+  }
+
+  @override
+  String khatmOfTarget(String target) {
+    return '/ $target pages';
+  }
+
+  @override
+  String khatmRingLabel(String read, String target) {
+    return '$read of $target pages read today';
+  }
+
+  @override
+  String get khatmHowManyToday => 'How many pages today?';
+
+  @override
+  String get khatmRemovePage => 'One page less';
+
+  @override
+  String get khatmAddPage => 'One page more';
+
+  @override
+  String khatmContinueFrom(String juz, String page) {
+    return 'Continue from Para $juz, page $page';
+  }
+
+  @override
+  String get khatmWhole => 'Whole Quran';
+
+  @override
+  String khatmPagesProgress(String read, String total) {
+    return '$read / $total pages';
+  }
+
+  @override
+  String khatmDaysLeft(String days) {
+    return '$days days left · if you fall behind, the remaining days\' goals adjust by themselves';
+  }
+
+  @override
+  String get khatmGroupLink => 'Group Khatm with family or friends';
+
+  @override
+  String get khatmThirtyDays => '30-day record';
+
+  @override
+  String get khatmLegendDone => 'Done';
+
+  @override
+  String get khatmLegendShort => 'Fell short';
+
+  @override
+  String get khatmLegendUpcoming => 'To come';
+
+  @override
+  String khatmFastNumber(String day) {
+    return 'Fast $day';
+  }
+
+  @override
+  String get khatmComplete => 'Alhamdulillah! You\'ve finished the Quran.';
+
+  @override
+  String khatmBeforeRamadan(String target) {
+    return 'Daily goals start with Ramadan. Reading $target pages a day finishes the Quran in 30 days.';
+  }
+
+  @override
+  String khatmHomeToday(String target, String juz) {
+    return 'Today\'s goal: $target pages · Para $juz';
+  }
+
+  @override
+  String khatmHomeBefore(String target) {
+    return '$target pages a day in Ramadan';
+  }
+
+  @override
+  String get featureOff => 'This feature is turned off for now';
 }

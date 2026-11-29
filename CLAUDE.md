@@ -174,6 +174,14 @@ parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
 tablet/desktop Home variants, district chip → Settings.
 
+Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
+khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
+extra reading spreads over the remaining days (day 1 = 21 pages). The log is
+pages per calendar date in shared_preferences, on the device only. Juz start
+pages are a constant in `features/khatm/domain/quran_pages.dart` until the
+Quran build script provides Tanzil metadata. Switched-off features open
+`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
+
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
 for offsets and FCM topics) and `core/settings/` (`AppSettings` in
@@ -601,3 +609,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Hijri date = tabular calendar + `hijri_offset` (default −1 for Bangladesh: matches 1 Ramadan 19 Feb 2026 and Eid 21 Mar 2026); Ramadan start derived from it (default 9 Feb 2027) until Remote Config |
 | 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |
 | 2026-11-29 | Remote Config parameter names fixed in `FlagKeys` + `firebase/remoteconfig.template.json`; invalid values fall back to defaults; a district offset entry with any invalid value is ignored whole; announced Ramadan start must be within 3 days of the calculated one |
+| 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |

@@ -173,5 +173,110 @@
   "periodAfternoon": "afternoon",
   "periodEvening": "evening",
   "periodNight": "night",
-  "today": "Today"
+  "today": "Today",
+  "khatmTitle": "Khatm planner",
+  "khatmGoalOnce": "Goal: finish the Quran once in Ramadan",
+  "khatmTodayGoal": "Today's goal · Fast {day}",
+  "@khatmTodayGoal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmOfTarget": "/ {target} pages",
+  "@khatmOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRingLabel": "{read} of {target} pages read today",
+  "@khatmRingLabel": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHowManyToday": "How many pages today?",
+  "khatmRemovePage": "One page less",
+  "khatmAddPage": "One page more",
+  "khatmContinueFrom": "Continue from Para {juz}, page {page}",
+  "@khatmContinueFrom": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmWhole": "Whole Quran",
+  "khatmPagesProgress": "{read} / {total} pages",
+  "@khatmPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmDaysLeft": "{days} days left · if you fall behind, the remaining days' goals adjust by themselves",
+  "@khatmDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmGroupLink": "Group Khatm with family or friends",
+  "khatmThirtyDays": "30-day record",
+  "khatmLegendDone": "Done",
+  "khatmLegendShort": "Fell short",
+  "khatmLegendUpcoming": "To come",
+  "khatmFastNumber": "Fast {day}",
+  "@khatmFastNumber": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmComplete": "Alhamdulillah! You've finished the Quran.",
+  "khatmBeforeRamadan": "Daily goals start with Ramadan. Reading {target} pages a day finishes the Quran in 30 days.",
+  "@khatmBeforeRamadan": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeToday": "Today's goal: {target} pages · Para {juz}",
+  "@khatmHomeToday": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "juz": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeBefore": "{target} pages a day in Ramadan",
+  "@khatmHomeBefore": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "featureOff": "This feature is turned off for now"
 }

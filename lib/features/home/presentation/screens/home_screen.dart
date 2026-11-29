@@ -8,6 +8,7 @@ import 'package:deensathi/features/home/presentation/controllers/home_controller
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
 import 'package:deensathi/features/home/presentation/widgets/prayer_list_card.dart';
+import 'package:deensathi/features/khatm/presentation/widgets/khatm_home_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,6 +56,8 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.xxs),
                   PrayerListCard(schedule: data.schedules.today),
+                  const SizedBox(height: AppSpacing.md),
+                  const KhatmHomeCard(),
                 ],
               ),
             ),
