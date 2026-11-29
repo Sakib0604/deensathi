@@ -467,5 +467,6 @@
   "sourcesLicenses": "Open-source licences",
   "sourcesFooter": "Deen Sathi · ad-free",
   "methodKarachiShort": "Karachi",
-  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)"
+  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)",
+  "linkOpenFailed": "Couldn't open the link. Copy it instead."
 }

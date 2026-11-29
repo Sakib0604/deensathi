@@ -182,8 +182,8 @@ madhab, hand adjustments ±10 min for Fajr/Maghrib/Isha that add to the
 Remote Config district calibration), language. Sources (`/sources`): Tanzil,
 both Bangla translations and Saheeh with versions read from the bundled
 data, adhan_dart and district-data credits, privacy policy URL, Flutter's
-licence page. Links are shown as selectable text until a link-opening
-package is approved. Reminder switches wait for the notification scheduler.
+licence page. Links open in the browser through `LinkOpener`
+(`core/platform/links/`, url_launcher; https only). Reminder switches wait for the notification scheduler.
 
 Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
 bookmark lists with search, a "continue reading" card, and a reader that
@@ -645,3 +645,4 @@ moderation for Group Khatm.
 | 2026-11-29 | Quran data = split JSON on every platform (no SQLite/drift for the Quran): least memory and load time; footnotes in separate files loaded on demand |
 | 2026-11-29 | Prayer-time settings: user method/madhab override and ±10 min hand adjustments (Fajr, Maghrib, Isha) on top of the remote district calibration |
 | 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |
+| 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |

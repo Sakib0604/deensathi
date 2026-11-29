@@ -6,6 +6,7 @@ import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/geo_point.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
 import 'package:deensathi/core/settings/app_settings.dart';
@@ -174,5 +175,18 @@ class InMemoryPrayerUserSettingsRepository
   Future<Result<void>> save(PrayerUserSettings settings) async {
     saved = settings;
     return const Ok(null);
+  }
+}
+
+class FakeLinkOpener implements LinkOpener {
+  FakeLinkOpener({this.succeeds = true});
+
+  final bool succeeds;
+  final List<String> opened = [];
+
+  @override
+  Future<bool> open(String url) async {
+    opened.add(url);
+    return succeeds;
   }
 }

@@ -1,8 +1,8 @@
 import 'package:deensathi/core/constants/app_urls.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
+import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
-import 'package:deensathi/core/theme/app_text_styles.dart';
 import 'package:deensathi/core/utils/bangla_digits.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_nav_row.dart';
@@ -78,11 +78,11 @@ class SourcesScreen extends ConsumerWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              // TODO(week3): open in the browser once the privacy page is on
-              // Hosting (and a link-opening package is approved).
+              // TODO(week3): the page itself goes on Firebase Hosting.
               _Entry(
-                heading: l10n.sourcesPrivacy,
-                title: AppUrls.privacyPolicy,
+                heading: '',
+                title: l10n.sourcesPrivacy,
+                link: AppUrls.privacyPolicy,
                 isFirst: true,
               ),
               AppNavRow(
@@ -122,9 +122,9 @@ class SourcesScreen extends ConsumerWidget {
   }
 }
 
-/// One attribution: small heading, name, detail line, link shown as text
-/// (selectable) so it can be copied.
-class _Entry extends StatelessWidget {
+/// One attribution: small heading, name, detail line, and an optional link
+/// that opens in the browser (or tells the user to copy it).
+class _Entry extends ConsumerWidget {
   const _Entry({
     required this.heading,
     required this.title,
@@ -140,8 +140,18 @@ class _Entry extends StatelessWidget {
   final bool isFirst;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final url = link;
+    Future<void> openLink() async {
+      if (url == null) return;
+      final messenger = ScaffoldMessenger.of(context);
+      final failed = context.l10n.linkOpenFailed;
+      final opened = await ref.read(linkOpenerProvider).open(url);
+      if (!opened) messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
+
+    final content = Container(
+      constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
@@ -163,12 +173,27 @@ class _Entry extends StatelessWidget {
           AppText(title),
           if (detail != null)
             AppText.caption(detail!, color: AppColors.inkMuted),
-          if (link != null)
-            SelectableText(
-              link!,
-              style: AppTextStyles.label.copyWith(color: AppColors.primary),
+          if (url != null)
+            Row(
+              children: [
+                Flexible(child: AppText.label(url, color: AppColors.primary)),
+                const SizedBox(width: AppSpacing.xxs),
+                const Icon(
+                  Icons.open_in_new_rounded,
+                  size: AppSpacing.md,
+                  color: AppColors.primary,
+                ),
+              ],
             ),
         ],
+      ),
+    );
+    if (url == null) return content;
+    return Semantics(
+      link: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(onTap: openLink, child: content),
       ),
     );
   }

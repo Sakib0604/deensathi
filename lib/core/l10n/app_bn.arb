@@ -185,5 +185,6 @@
   "sourcesLicenses": "ওপেন সোর্স লাইসেন্স",
   "sourcesFooter": "দ্বীন সাথী · বিজ্ঞাপনমুক্ত",
   "methodKarachiShort": "করাচি",
-  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)"
+  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)",
+  "linkOpenFailed": "লিংকটি খোলা যায়নি। কপি করে নিন।"
 }

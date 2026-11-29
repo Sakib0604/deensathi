@@ -1213,6 +1213,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tanzil Quran Text (Uthmani)'**
   String get sourcesTanzilTitle;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link. Copy it instead.'**
+  String get linkOpenFailed;
 }
 
 class _AppLocalizationsDelegate

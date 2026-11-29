@@ -4,6 +4,7 @@ import 'package:deensathi/core/config/app_flags.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/config/remote_config_source.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
+import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_calculation_settings.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_schedule.dart';
@@ -43,6 +44,7 @@ Future<_Harness> _open(
   WidgetTester tester,
   String location, {
   Map<String, String> remote = const {},
+  FakeLinkOpener? links,
 }) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
@@ -56,6 +58,7 @@ Future<_Harness> _open(
       overrides: [
         ...overrides!,
         ...quranOverrides(InMemoryQuranPrefsRepository()),
+        linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
         remoteConfigSourceProvider.overrideWithValue(
           StaticRemoteConfigSource({...AppFlags.defaultValues, ...remote}),
         ),
@@ -138,5 +141,24 @@ void main() {
     await tester.tap(find.text('ওপেন সোর্স লাইসেন্স'));
     await _settle(tester);
     expect(find.byType(LicensePage), findsOneWidget);
+  });
+
+  testWidgets('Sources: links open in the browser', (tester) async {
+    final links = FakeLinkOpener();
+    await _open(tester, RoutePaths.sources, links: links);
+    await tester.tap(find.text('https://tanzil.net'));
+    await _settle(tester);
+    expect(links.opened, ['https://tanzil.net']);
+  });
+
+  testWidgets('Sources: a failed link says to copy it', (tester) async {
+    await _open(
+      tester,
+      RoutePaths.sources,
+      links: FakeLinkOpener(succeeds: false),
+    );
+    await tester.tap(find.text('https://quranenc.com'));
+    await _settle(tester);
+    expect(find.text('লিংকটি খোলা যায়নি। কপি করে নিন।'), findsOneWidget);
   });
 }

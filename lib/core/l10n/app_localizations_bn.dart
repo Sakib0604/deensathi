@@ -659,4 +659,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sourcesTanzilTitle => 'Tanzil Quran Text (Uthmani)';
+
+  @override
+  String get linkOpenFailed => 'লিংকটি খোলা যায়নি। কপি করে নিন।';
 }
