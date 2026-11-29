@@ -737,4 +737,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get duasCopied => 'Dua copied';
+
+  @override
+  String get tasbihReset => 'Start again from zero';
+
+  @override
+  String get tasbihSubhanallah => 'Subhanallah';
+
+  @override
+  String get tasbihAlhamdulillah => 'Alhamdulillah';
+
+  @override
+  String get tasbihAllahuAkbar => 'Allahu Akbar';
+
+  @override
+  String get tasbihSubhanallahMeaning => 'Glory be to Allah';
+
+  @override
+  String get tasbihAlhamdulillahMeaning => 'All praise is for Allah';
+
+  @override
+  String get tasbihAllahuAkbarMeaning => 'Allah is the Greatest';
+
+  @override
+  String tasbihOfTarget(String target) {
+    return '/ $target';
+  }
+
+  @override
+  String get tasbihDone => 'Done';
+
+  @override
+  String tasbihTapLabel(String dhikr, String count) {
+    return 'Count $dhikr, now $count';
+  }
+
+  @override
+  String get tasbihHint => 'Tap anywhere · a light vibration on each tap';
+
+  @override
+  String get tasbihTodayTotal => 'Today in total';
+
+  @override
+  String tasbihTimes(String count) {
+    return '$count times';
+  }
 }

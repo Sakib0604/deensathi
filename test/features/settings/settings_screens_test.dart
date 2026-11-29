@@ -82,9 +82,13 @@ void main() {
     expect(find.text('খতম পরিকল্পনা'), findsOneWidget);
     expect(find.text('কিবলা'), findsNothing, reason: 'switched off');
     expect(find.text('তাসবিহ'), findsOneWidget);
-    expect(find.text('শীঘ্রই'), findsNWidgets(2)); // tasbih, zakat
+    expect(find.text('শীঘ্রই'), findsOneWidget); // zakat
     expect(find.text('গ্রুপ খতম'), findsNothing);
     expect(find.text('তথ্যসূত্র ও গোপনীয়তা'), findsOneWidget);
+
+    await tester.tap(find.text('তাসবিহ'));
+    await _settle(tester);
+    expect(find.text('সুবহানাল্লাহ'), findsOneWidget, reason: 'tasbih opened');
   });
 
   testWidgets('Home chip → location → save changes the district', (

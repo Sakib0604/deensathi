@@ -206,5 +206,18 @@
   "duasMeaning": "অর্থ",
   "duasSource": "সূত্র: {source}",
   "duasCopy": "কপি করুন",
-  "duasCopied": "দোয়াটি কপি হয়েছে"
+  "duasCopied": "দোয়াটি কপি হয়েছে",
+  "tasbihReset": "শূন্য থেকে শুরু",
+  "tasbihSubhanallah": "সুবহানাল্লাহ",
+  "tasbihAlhamdulillah": "আলহামদুলিল্লাহ",
+  "tasbihAllahuAkbar": "আল্লাহু আকবার",
+  "tasbihSubhanallahMeaning": "আল্লাহ পবিত্র",
+  "tasbihAlhamdulillahMeaning": "সমস্ত প্রশংসা আল্লাহর",
+  "tasbihAllahuAkbarMeaning": "আল্লাহ সবচেয়ে মহান",
+  "tasbihOfTarget": "/ {target}",
+  "tasbihDone": "সম্পন্ন",
+  "tasbihTapLabel": "{dhikr} গণনা, এখন {count}",
+  "tasbihHint": "যেকোনো জায়গায় চাপ দিন · প্রতি চাপে হালকা কম্পন",
+  "tasbihTodayTotal": "আজ মোট",
+  "tasbihTimes": "{count} বার"
 }

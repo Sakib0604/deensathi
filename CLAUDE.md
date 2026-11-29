@@ -174,7 +174,7 @@ parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
 tablet/desktop Home variants.
 
-More tab: tiles follow the feature switches (Qibla, Tasbih, Zakat show
+More tab: tiles follow the feature switches (Qibla and Zakat show
 "শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
 the shared district picker with GPS; the Home district chip opens it),
 calculation (`/settings/prayer`: Karachi / MWL / Umm al-Qura / ISNA, Asr
@@ -215,6 +215,12 @@ other duas below it. Content: `assets/data/duas.json` (16 duas, Bangla and
 English for every field) with `"reviewed": false` — **it must be reviewed by
 a knowledgeable person before release**, then set to true. No audio (after
 Eid); copy instead of share until a share package is approved.
+
+Tasbih (`/tasbih`, from More; switch `feature_tasbih`): Subhanallah /
+Alhamdulillah / Allahu Akbar, tap anywhere around the ring to count (light
+haptic), 33 per dhikr then "সম্পন্ন" (counting continues), reset per dhikr,
+and today's total (starts again each day). Stored in shared_preferences
+(`tasbih.state`), on the device only.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -663,3 +669,4 @@ moderation for Group Khatm.
 | 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |
 | 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |
 | 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |
+| 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |

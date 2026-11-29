@@ -75,6 +75,10 @@ abstract final class AppSizes {
   /// One day in the tracker's week strip.
   static const double dayChip = 56;
 
+  /// Tasbih counter: outer ring and its stroke.
+  static const double tasbihRing = 260;
+  static const double tasbihRingStroke = 10;
+
   /// Small coloured bullet in lists.
   static const double bullet = 10;
 }

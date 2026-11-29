@@ -22,6 +22,9 @@ import 'package:deensathi/features/quran/data/quran_providers.dart';
 import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
 import 'package:deensathi/features/quran/domain/repositories/quran_repository.dart';
+import 'package:deensathi/features/tasbih/data/tasbih_providers.dart';
+import 'package:deensathi/features/tasbih/domain/entities/tasbih_state.dart';
+import 'package:deensathi/features/tasbih/domain/repositories/tasbih_repository.dart';
 import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:deensathi/features/tracker/domain/entities/tracker_log.dart';
 import 'package:deensathi/features/tracker/domain/repositories/tracker_repository.dart';
@@ -99,6 +102,7 @@ Future<List<Override>> fixedDayOverrides(
   KhatmRepository? khatm,
   PrayerUserSettingsRepository? prayer,
   TrackerRepository? tracker,
+  TasbihRepository? tasbih,
 }) async {
   final districts = await loadBundledDistricts();
   return [
@@ -114,6 +118,9 @@ Future<List<Override>> fixedDayOverrides(
     trackerRepositoryProvider.overrideWithValue(
       tracker ?? InMemoryTrackerRepository(),
     ),
+    tasbihRepositoryProvider.overrideWithValue(
+      tasbih ?? InMemoryTasbihRepository(),
+    ),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(
@@ -124,6 +131,21 @@ Future<List<Override>> fixedDayOverrides(
       ),
     ),
   ];
+}
+
+class InMemoryTasbihRepository implements TasbihRepository {
+  InMemoryTasbihRepository([this.state]);
+
+  TasbihState? state;
+
+  @override
+  Result<TasbihState?> read() => Ok(state);
+
+  @override
+  Future<Result<void>> save(TasbihState next) async {
+    state = next;
+    return const Ok(null);
+  }
 }
 
 class InMemoryTrackerRepository implements TrackerRepository {

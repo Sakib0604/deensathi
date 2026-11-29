@@ -736,4 +736,49 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get duasCopied => 'দোয়াটি কপি হয়েছে';
+
+  @override
+  String get tasbihReset => 'শূন্য থেকে শুরু';
+
+  @override
+  String get tasbihSubhanallah => 'সুবহানাল্লাহ';
+
+  @override
+  String get tasbihAlhamdulillah => 'আলহামদুলিল্লাহ';
+
+  @override
+  String get tasbihAllahuAkbar => 'আল্লাহু আকবার';
+
+  @override
+  String get tasbihSubhanallahMeaning => 'আল্লাহ পবিত্র';
+
+  @override
+  String get tasbihAlhamdulillahMeaning => 'সমস্ত প্রশংসা আল্লাহর';
+
+  @override
+  String get tasbihAllahuAkbarMeaning => 'আল্লাহ সবচেয়ে মহান';
+
+  @override
+  String tasbihOfTarget(String target) {
+    return '/ $target';
+  }
+
+  @override
+  String get tasbihDone => 'সম্পন্ন';
+
+  @override
+  String tasbihTapLabel(String dhikr, String count) {
+    return '$dhikr গণনা, এখন $count';
+  }
+
+  @override
+  String get tasbihHint => 'যেকোনো জায়গায় চাপ দিন · প্রতি চাপে হালকা কম্পন';
+
+  @override
+  String get tasbihTodayTotal => 'আজ মোট';
+
+  @override
+  String tasbihTimes(String count) {
+    return '$count বার';
+  }
 }

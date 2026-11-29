@@ -1339,6 +1339,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dua copied'**
   String get duasCopied;
+
+  /// No description provided for @tasbihReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from zero'**
+  String get tasbihReset;
+
+  /// No description provided for @tasbihSubhanallah.
+  ///
+  /// In en, this message translates to:
+  /// **'Subhanallah'**
+  String get tasbihSubhanallah;
+
+  /// No description provided for @tasbihAlhamdulillah.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah'**
+  String get tasbihAlhamdulillah;
+
+  /// No description provided for @tasbihAllahuAkbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Allahu Akbar'**
+  String get tasbihAllahuAkbar;
+
+  /// No description provided for @tasbihSubhanallahMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Glory be to Allah'**
+  String get tasbihSubhanallahMeaning;
+
+  /// No description provided for @tasbihAlhamdulillahMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'All praise is for Allah'**
+  String get tasbihAlhamdulillahMeaning;
+
+  /// No description provided for @tasbihAllahuAkbarMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Allah is the Greatest'**
+  String get tasbihAllahuAkbarMeaning;
+
+  /// No description provided for @tasbihOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {target}'**
+  String tasbihOfTarget(String target);
+
+  /// No description provided for @tasbihDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasbihDone;
+
+  /// No description provided for @tasbihTapLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Count {dhikr}, now {count}'**
+  String tasbihTapLabel(String dhikr, String count);
+
+  /// No description provided for @tasbihHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere · a light vibration on each tap'**
+  String get tasbihHint;
+
+  /// No description provided for @tasbihTodayTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today in total'**
+  String get tasbihTodayTotal;
+
+  /// No description provided for @tasbihTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} times'**
+  String tasbihTimes(String count);
 }
 
 class _AppLocalizationsDelegate

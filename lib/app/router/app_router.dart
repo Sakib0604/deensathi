@@ -14,6 +14,7 @@ import 'package:deensathi/features/settings/presentation/screens/location_settin
 import 'package:deensathi/features/settings/presentation/screens/prayer_settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/sources_screen.dart';
+import 'package:deensathi/features/tasbih/presentation/screens/tasbih_screen.dart';
 import 'package:deensathi/features/tracker/presentation/screens/tracker_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -137,6 +138,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.sources,
                 builder: (context, state) => const SourcesScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.tasbih,
+                builder: (context, state) => const TasbihScreen(),
               ),
             ],
           ),

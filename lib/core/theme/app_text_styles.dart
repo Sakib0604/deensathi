@@ -85,4 +85,5 @@ abstract final class AppTextStyles {
   /// Arabic surah name in lists.
   static const double arabicSize = 26;
   static const double arabicNameSize = 20;
+  static const double arabicDhikrSize = 34;
 }

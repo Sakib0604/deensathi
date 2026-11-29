@@ -543,5 +543,42 @@
     }
   },
   "duasCopy": "Copy",
-  "duasCopied": "Dua copied"
+  "duasCopied": "Dua copied",
+  "tasbihReset": "Start again from zero",
+  "tasbihSubhanallah": "Subhanallah",
+  "tasbihAlhamdulillah": "Alhamdulillah",
+  "tasbihAllahuAkbar": "Allahu Akbar",
+  "tasbihSubhanallahMeaning": "Glory be to Allah",
+  "tasbihAlhamdulillahMeaning": "All praise is for Allah",
+  "tasbihAllahuAkbarMeaning": "Allah is the Greatest",
+  "tasbihOfTarget": "/ {target}",
+  "@tasbihOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDone": "Done",
+  "tasbihTapLabel": "Count {dhikr}, now {count}",
+  "@tasbihTapLabel": {
+    "placeholders": {
+      "dhikr": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihHint": "Tap anywhere · a light vibration on each tap",
+  "tasbihTodayTotal": "Today in total",
+  "tasbihTimes": "{count} times",
+  "@tasbihTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
 }
