@@ -47,6 +47,11 @@ dependencies:
   shared_preferences: ^2.5.5
   geolocator: ^14.1.2
   firebase_remote_config: ^7.0.1
+  url_launcher: ^6.3.2
+  flutter_qiblah: ^3.2.0
+  flutter_compass_v2: ^1.0.3
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
@@ -69,5 +74,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/districts.json
+    - assets/data/duas.json
+    - assets/quran/
+    - assets/quran/ar/
+    - assets/quran/tr/bengali_zakaria/
+    - assets/quran/tr/bengali_rwwad/
+    - assets/quran/tr/english_saheeh/
+    - assets/quran/fn/bengali_zakaria/
+    - assets/quran/fn/bengali_rwwad/
+    - assets/quran/fn/english_saheeh/
   # TODO(week1): add the HindSiliguri and Amiri font families once the .ttf
   # files are in assets/fonts/ (see README step 4).

@@ -58,7 +58,30 @@ abstract final class AppSizes {
 
   /// List rows: a plain option, and a two-line choice with an icon tile.
   static const double listRow = 52;
+  static const double listRowTall = 60;
+
+  /// Number tile in Quran lists.
+  static const double numberTile = 36;
   static const double choiceRow = 72;
+
+  /// Progress ring (Khatm today) and bars.
+  static const double progressRing = 168;
+  static const double progressRingStroke = 14;
+  static const double progressBar = 8;
+
+  /// One day in a 30-day grid.
+  static const double dayCell = 22;
+
+  /// One day in the tracker's week strip.
+  static const double dayChip = 56;
+
+  /// Tasbih counter: outer ring and its stroke.
+  static const double tasbihRing = 260;
+  static const double tasbihRingStroke = 10;
+
+  /// Qibla compass dial and the Kaaba marker on its rim.
+  static const double qiblaDial = 300;
+  static const double kaabaMarker = 22;
 
   /// Small coloured bullet in lists.
   static const double bullet = 10;

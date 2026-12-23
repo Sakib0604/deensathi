@@ -39,11 +39,12 @@ abstract final class AppTheme {
         labelLarge: AppTextStyles.button,
       ),
       // Platform-native page transitions: slide on iOS, Material on Android.
-      pageTransitionsTheme: const PageTransitionsTheme(
+      // iOS and macOS come from Flutter's defaults: the Cupertino builder moved
+      // between libraries after 3.38, so naming it breaks one version or other.
+      pageTransitionsTheme: PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: ZoomPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          ...const PageTransitionsTheme().builders,
+          TargetPlatform.android: const ZoomPageTransitionsBuilder(),
         },
       ),
       navigationBarTheme: NavigationBarThemeData(

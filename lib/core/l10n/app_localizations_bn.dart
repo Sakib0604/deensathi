@@ -300,4 +300,675 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get today => 'আজ';
+
+  @override
+  String get khatmTitle => 'খতম পরিকল্পনা';
+
+  @override
+  String get khatmGoalOnce => 'লক্ষ্য: রমজানে ১ বার খতম';
+
+  @override
+  String khatmTodayGoal(String day) {
+    return 'আজকের লক্ষ্য · রোজা $day';
+  }
+
+  @override
+  String khatmOfTarget(String target) {
+    return '/ $target পৃষ্ঠা';
+  }
+
+  @override
+  String khatmRingLabel(String read, String target) {
+    return 'আজ $read / $target পৃষ্ঠা পড়া হয়েছে';
+  }
+
+  @override
+  String get khatmHowManyToday => 'আজ কত পৃষ্ঠা পড়লেন?';
+
+  @override
+  String get khatmRemovePage => 'এক পৃষ্ঠা কমান';
+
+  @override
+  String get khatmAddPage => 'এক পৃষ্ঠা বাড়ান';
+
+  @override
+  String khatmContinueFrom(String juz, String page) {
+    return 'পারা $juz, পৃষ্ঠা $page থেকে পড়ুন';
+  }
+
+  @override
+  String get khatmWhole => 'পুরো খতম';
+
+  @override
+  String khatmPagesProgress(String read, String total) {
+    return '$read / $total পৃষ্ঠা';
+  }
+
+  @override
+  String khatmDaysLeft(String days) {
+    return '$days দিন বাকি · পিছিয়ে পড়লে বাকি দিনগুলোর লক্ষ্য নিজে থেকে ঠিক হয়ে যাবে';
+  }
+
+  @override
+  String get khatmGroupLink => 'পরিবার বা বন্ধুদের সাথে গ্রুপ খতম';
+
+  @override
+  String get khatmThirtyDays => '৩০ দিনের হিসাব';
+
+  @override
+  String get khatmLegendDone => 'পূর্ণ';
+
+  @override
+  String get khatmLegendShort => 'কম পড়া';
+
+  @override
+  String get khatmLegendUpcoming => 'বাকি';
+
+  @override
+  String khatmFastNumber(String day) {
+    return 'রোজা $day';
+  }
+
+  @override
+  String get khatmComplete => 'আলহামদুলিল্লাহ! খতম সম্পূর্ণ হয়েছে।';
+
+  @override
+  String khatmBeforeRamadan(String target) {
+    return 'রমজান শুরু হলে এখানে প্রতিদিনের লক্ষ্য দেখাবে। প্রতিদিন $target পৃষ্ঠা পড়লে ৩০ দিনে খতম হবে।';
+  }
+
+  @override
+  String khatmHomeToday(String target, String juz) {
+    return 'আজকের লক্ষ্য: $target পৃষ্ঠা · পারা $juz';
+  }
+
+  @override
+  String khatmHomeBefore(String target) {
+    return 'রমজানে প্রতিদিন $target পৃষ্ঠা';
+  }
+
+  @override
+  String get featureOff => 'এই ফিচার এখন বন্ধ আছে';
+
+  @override
+  String get quranSearchHint => 'সূরার নাম বা নম্বর';
+
+  @override
+  String get quranLastRead => 'শেষ যেখানে পড়েছেন';
+
+  @override
+  String get quranContinue => 'চালিয়ে যান';
+
+  @override
+  String quranSurahAyah(String surah, String ayah) {
+    return '$surah · আয়াত $ayah';
+  }
+
+  @override
+  String get quranTabSurah => 'সূরা';
+
+  @override
+  String get quranTabPara => 'পারা';
+
+  @override
+  String get quranTabBookmarks => 'বুকমার্ক';
+
+  @override
+  String get quranMeccan => 'মক্কী';
+
+  @override
+  String get quranMedinan => 'মাদানী';
+
+  @override
+  String quranSurahMeta(String type, String count) {
+    return '$type · $count আয়াত';
+  }
+
+  @override
+  String quranParaName(String number) {
+    return 'পারা $number';
+  }
+
+  @override
+  String quranParaStart(String surah, String ayah, String page) {
+    return 'শুরু: $surah $ayah · পৃষ্ঠা $page';
+  }
+
+  @override
+  String get quranNoBookmarks =>
+      'কোনো বুকমার্ক নেই। আয়াতের বুকমার্ক চিহ্নে চাপ দিয়ে সংরক্ষণ করুন।';
+
+  @override
+  String get quranNoSurahFound => 'কোনো সূরা পাওয়া যায়নি';
+
+  @override
+  String quranReaderSubtitle(String number, String type, String count) {
+    return 'সূরা $number · $type · $count আয়াত';
+  }
+
+  @override
+  String get quranTranslation => 'অনুবাদ';
+
+  @override
+  String get quranTextSettings => 'লেখার আকার ও অনুবাদ';
+
+  @override
+  String get quranTextSize => 'লেখার আকার';
+
+  @override
+  String get quranSmaller => 'ছোট করুন';
+
+  @override
+  String get quranLarger => 'বড় করুন';
+
+  @override
+  String get quranChooseTranslation => 'অনুবাদ বেছে নিন';
+
+  @override
+  String quranTranslationVersion(String publisher, String version) {
+    return '$publisher · সংস্করণ $version';
+  }
+
+  @override
+  String get quranLastReadMarker => 'শেষ পড়া';
+
+  @override
+  String get quranBookmarkAdd => 'আয়াতটি বুকমার্ক করুন';
+
+  @override
+  String get quranBookmarkRemove => 'বুকমার্ক সরান';
+
+  @override
+  String get quranFootnotes => 'টীকা';
+
+  @override
+  String quranAyahNumber(String number) {
+    return 'আয়াত $number';
+  }
+
+  @override
+  String get quranSajda => 'সিজদা';
+
+  @override
+  String get moreQibla => 'কিবলা';
+
+  @override
+  String get moreTasbih => 'তাসবিহ';
+
+  @override
+  String get moreTimetable => 'রমজান সময়সূচি';
+
+  @override
+  String get moreZakat => 'যাকাত হিসাব';
+
+  @override
+  String get moreSettings => 'সেটিংস';
+
+  @override
+  String get moreGroupKhatm => 'গ্রুপ খতম';
+
+  @override
+  String get moreAccount => 'অ্যাকাউন্ট ও সিঙ্ক';
+
+  @override
+  String get moreSources => 'তথ্যসূত্র ও গোপনীয়তা';
+
+  @override
+  String get moreSoon => 'শীঘ্রই';
+
+  @override
+  String get moreFooter => 'বিজ্ঞাপনমুক্ত · আপনার তথ্য এই ফোনেই থাকে';
+
+  @override
+  String get settingsPrayerSection => 'নামাজের সময়';
+
+  @override
+  String get settingsLocation => 'লোকেশন';
+
+  @override
+  String get settingsMethod => 'হিসাবের পদ্ধতি';
+
+  @override
+  String get settingsMadhab => 'আসরের মাযহাব';
+
+  @override
+  String get settingsAdjust => 'সময় সমন্বয় (মিনিট)';
+
+  @override
+  String get settingsAdjustAuto => 'স্বয়ংক্রিয়';
+
+  @override
+  String get settingsAdjustCustom => 'নিজে বদলানো';
+
+  @override
+  String get settingsAppSection => 'অ্যাপ';
+
+  @override
+  String get settingsLanguage => 'ভাষা';
+
+  @override
+  String get methodKarachi => 'করাচি (ইউনিভার্সিটি অব ইসলামিক সায়েন্সেস)';
+
+  @override
+  String get methodKarachiHint => 'বাংলাদেশ, ভারত, পাকিস্তান · প্রস্তাবিত';
+
+  @override
+  String get methodMwl => 'মুসলিম ওয়ার্ল্ড লীগ';
+
+  @override
+  String get methodMwlHint => 'ইউরোপ ও অন্যান্য অঞ্চল';
+
+  @override
+  String get methodUmmAlQura => 'উম্মুল কুরা';
+
+  @override
+  String get methodUmmAlQuraHint => 'সৌদি আরব';
+
+  @override
+  String get methodIsna => 'ISNA';
+
+  @override
+  String get methodIsnaHint => 'উত্তর আমেরিকা';
+
+  @override
+  String get madhabHanafi => 'হানাফি';
+
+  @override
+  String get madhabShafi => 'শাফেয়ি ও অন্যান্য';
+
+  @override
+  String get prayerSettingsTitle => 'নামাজের সময়ের হিসাব';
+
+  @override
+  String prayerCalibrated(String district) {
+    return '$district জেলার জন্য ইসলামিক ফাউন্ডেশনের সময়সূচির সাথে মিলিয়ে নেওয়া হয়েছে';
+  }
+
+  @override
+  String get prayerAdjustTitle => 'নিজে সময় সমন্বয় (মিনিট)';
+
+  @override
+  String get prayerAdjustHint =>
+      'শুধু আপনার এলাকার মসজিদের সময়ের সাথে না মিললে বদলান।';
+
+  @override
+  String prayerAdjustLess(String prayer) {
+    return '$prayer এক মিনিট কমান';
+  }
+
+  @override
+  String prayerAdjustMore(String prayer) {
+    return '$prayer এক মিনিট বাড়ান';
+  }
+
+  @override
+  String locationSaved(String district) {
+    return 'এখন থেকে $district জেলার সময় দেখাবে।';
+  }
+
+  @override
+  String get save => 'সংরক্ষণ করুন';
+
+  @override
+  String get sourcesTitle => 'তথ্যসূত্র ও অ্যাপ সম্পর্কে';
+
+  @override
+  String get sourcesQuranArabic => 'কুরআনের আরবি পাঠ';
+
+  @override
+  String get sourcesTanzil => 'Tanzil Project · CC BY 3.0 · অপরিবর্তিত';
+
+  @override
+  String get sourcesBanglaTranslations => 'বাংলা অনুবাদ';
+
+  @override
+  String get sourcesEnglishTranslation => 'English translation';
+
+  @override
+  String sourcesTranslationLine(String publisher, String version) {
+    return '$publisher · QuranEnc.com · সংস্করণ $version';
+  }
+
+  @override
+  String get sourcesReportErrors => 'অনুবাদে ভুল পেলে QuranEnc-কে জানান';
+
+  @override
+  String get sourcesPrayerTimes => 'নামাজের সময়';
+
+  @override
+  String get sourcesPrayerTimesBody =>
+      'জ্যোতির্বিজ্ঞানভিত্তিক হিসাব (adhan_dart, MIT), বাংলাদেশে ইসলামিক ফাউন্ডেশনের জেলাভিত্তিক সময়সূচির সাথে মিলিয়ে নেওয়া।';
+
+  @override
+  String get sourcesDistricts => 'জেলার অবস্থান';
+
+  @override
+  String get sourcesDistrictsBody => 'bangladesh-geocode, Nuhil Mehdy (MIT)।';
+
+  @override
+  String get sourcesPrivacy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get sourcesLicenses => 'ওপেন সোর্স লাইসেন্স';
+
+  @override
+  String get sourcesFooter => 'দ্বীন সাথী · বিজ্ঞাপনমুক্ত';
+
+  @override
+  String get methodKarachiShort => 'করাচি';
+
+  @override
+  String get sourcesTanzilTitle => 'Tanzil Quran Text (Uthmani)';
+
+  @override
+  String get linkOpenFailed => 'লিংকটি খোলা যায়নি। কপি করে নিন।';
+
+  @override
+  String get trackerPrivateNote => 'তথ্য শুধু এই ফোনে থাকে';
+
+  @override
+  String trackerBeforeRamadan(String date) {
+    return 'রমজান শুরু হবে $date। সেদিন থেকে এখানে রোজা, নামাজ, তারাবিহ আর কুরআন পাঠের হিসাব রাখতে পারবেন।';
+  }
+
+  @override
+  String trackerTodayProgress(String day) {
+    return 'রোজা $day · আজকের অগ্রগতি';
+  }
+
+  @override
+  String trackerDayProgress(String day) {
+    return 'রোজা $day · অগ্রগতি';
+  }
+
+  @override
+  String trackerDoneCount(String done, String total) {
+    return '$done / $total সম্পন্ন';
+  }
+
+  @override
+  String get trackerStreak => 'দিন টানা';
+
+  @override
+  String trackerStreakLabel(String days) {
+    return 'টানা $days দিন রোজা';
+  }
+
+  @override
+  String trackerDayCell(String weekday, String day) {
+    return '$weekday, রোজা $day';
+  }
+
+  @override
+  String get trackerFast => 'রোজা';
+
+  @override
+  String get trackerTaraweeh => 'তারাবিহ';
+
+  @override
+  String get trackerQuran => 'কুরআন পাঠ';
+
+  @override
+  String get duasCategoryRamadan => 'রমজান';
+
+  @override
+  String get duasCategoryMorningEvening => 'সকাল-সন্ধ্যা';
+
+  @override
+  String get duasCategoryPrayer => 'নামাজ';
+
+  @override
+  String get duasCategoryDaily => 'দৈনন্দিন';
+
+  @override
+  String get duasPronunciation => 'উচ্চারণ';
+
+  @override
+  String get duasMeaning => 'অর্থ';
+
+  @override
+  String duasSource(String source) {
+    return 'সূত্র: $source';
+  }
+
+  @override
+  String get duasCopy => 'কপি করুন';
+
+  @override
+  String get duasCopied => 'দোয়াটি কপি হয়েছে';
+
+  @override
+  String get tasbihReset => 'শূন্য থেকে শুরু';
+
+  @override
+  String get tasbihSubhanallah => 'সুবহানাল্লাহ';
+
+  @override
+  String get tasbihAlhamdulillah => 'আলহামদুলিল্লাহ';
+
+  @override
+  String get tasbihAllahuAkbar => 'আল্লাহু আকবার';
+
+  @override
+  String get tasbihSubhanallahMeaning => 'আল্লাহ পবিত্র';
+
+  @override
+  String get tasbihAlhamdulillahMeaning => 'সমস্ত প্রশংসা আল্লাহর';
+
+  @override
+  String get tasbihAllahuAkbarMeaning => 'আল্লাহ সবচেয়ে মহান';
+
+  @override
+  String tasbihOfTarget(String target) {
+    return '/ $target';
+  }
+
+  @override
+  String get tasbihDone => 'সম্পন্ন';
+
+  @override
+  String tasbihTapLabel(String dhikr, String count) {
+    return '$dhikr গণনা, এখন $count';
+  }
+
+  @override
+  String get tasbihHint => 'যেকোনো জায়গায় চাপ দিন · প্রতি চাপে হালকা কম্পন';
+
+  @override
+  String get tasbihTodayTotal => 'আজ মোট';
+
+  @override
+  String tasbihTimes(String count) {
+    return '$count বার';
+  }
+
+  @override
+  String qiblaFrom(String district) {
+    return '$district থেকে কিবলার দিক';
+  }
+
+  @override
+  String get qiblaFacing => 'আপনি কিবলার দিকে আছেন';
+
+  @override
+  String get qiblaTurnLeft => 'বাঁ দিকে ঘুরুন';
+
+  @override
+  String get qiblaTurnRight => 'ডান দিকে ঘুরুন';
+
+  @override
+  String get qiblaAngle => 'কিবলার কোণ';
+
+  @override
+  String get qiblaDirection => 'দিক';
+
+  @override
+  String qiblaDegrees(String degrees) {
+    return '$degrees°';
+  }
+
+  @override
+  String qiblaDistance(String km) {
+    return 'মক্কা এখান থেকে প্রায় $km কিমি';
+  }
+
+  @override
+  String qiblaCompassLabel(String degrees) {
+    return 'কম্পাস: কিবলা উত্তর থেকে $degrees ডিগ্রি';
+  }
+
+  @override
+  String get qiblaCalibrateTip =>
+      'ফোন সমতল রাখুন। দিক ঠিক না দেখালে ফোনটি বাতাসে ৮-এর মতো কয়েকবার ঘোরান। চুম্বক বা ধাতব জিনিস থেকে দূরে থাকুন।';
+
+  @override
+  String qiblaNoCompass(String degrees) {
+    return 'এখানে কম্পাস নেই, তাই ছবিতে উত্তর ওপরে রাখা আছে। ফোনের কম্পাস বা সূর্য দেখে উত্তর ঠিক করুন, তারপর উত্তর থেকে ঘড়ির কাঁটার দিকে $degrees° ঘুরলেই কিবলা।';
+  }
+
+  @override
+  String get compassN => 'উ';
+
+  @override
+  String get compassE => 'পূ';
+
+  @override
+  String get compassS => 'দ';
+
+  @override
+  String get compassW => 'প';
+
+  @override
+  String get directionNorth => 'উত্তর';
+
+  @override
+  String get directionNorthEast => 'উত্তর-পূর্ব';
+
+  @override
+  String get directionEast => 'পূর্ব';
+
+  @override
+  String get directionSouthEast => 'দক্ষিণ-পূর্ব';
+
+  @override
+  String get directionSouth => 'দক্ষিণ';
+
+  @override
+  String get directionSouthWest => 'দক্ষিণ-পশ্চিম';
+
+  @override
+  String get directionWest => 'পশ্চিম';
+
+  @override
+  String get directionNorthWest => 'উত্তর-পশ্চিম';
+
+  @override
+  String get reminderChannelFasting => 'সেহরি ও ইফতার';
+
+  @override
+  String get reminderChannelPrayer => 'নামাজের সময়';
+
+  @override
+  String reminderSehriTitle(String minutes) {
+    return 'সেহরির আর $minutes মিনিট বাকি';
+  }
+
+  @override
+  String reminderSehriBody(String time, String place) {
+    return 'সেহরি শেষ $time · $place';
+  }
+
+  @override
+  String reminderIftarTitle(String minutes) {
+    return 'ইফতারের আর $minutes মিনিট বাকি';
+  }
+
+  @override
+  String reminderIftarBody(String time, String place) {
+    return 'ইফতার $time · $place';
+  }
+
+  @override
+  String reminderPrayerTitle(String prayer) {
+    return 'নামাজের সময়: $prayer';
+  }
+
+  @override
+  String reminderPrayerBody(String time, String place) {
+    return '$time · $place';
+  }
+
+  @override
+  String get settingsRemindersSection => 'রিমাইন্ডার';
+
+  @override
+  String get settingsReminderSehri => 'সেহরির রিমাইন্ডার';
+
+  @override
+  String settingsReminderSehriSub(String minutes) {
+    return 'শেষ সময়ের $minutes মিনিট আগে';
+  }
+
+  @override
+  String get settingsReminderIftar => 'ইফতারের রিমাইন্ডার';
+
+  @override
+  String settingsReminderIftarSub(String minutes) {
+    return 'ইফতারের $minutes মিনিট আগে';
+  }
+
+  @override
+  String get settingsReminderPrayers => 'নামাজের সময়';
+
+  @override
+  String get settingsReminderPrayersSub => 'প্রতি ওয়াক্ত শুরু হলে নোটিফিকেশন';
+
+  @override
+  String get settingsReminderDenied =>
+      'নোটিফিকেশনের অনুমতি দেওয়া হয়নি। ফোনের সেটিংস থেকে চালু করুন।';
+
+  @override
+  String get settingsExactAlarmNotice =>
+      'সময়মতো রিমাইন্ডারের জন্য \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি দিন, না হলে কয়েক মিনিট দেরি হতে পারে।';
+
+  @override
+  String get settingsExactAlarmAllow => 'অনুমতি দিন';
+
+  @override
+  String get settingsBatteryNotice =>
+      'কিছু ফোনে ব্যাটারি সেভার রিমাইন্ডার বন্ধ করে দেয়।';
+
+  @override
+  String get settingsBatteryHelpLink => 'ঠিক করার নিয়ম দেখুন';
+
+  @override
+  String get batteryHelpTitle => 'রিমাইন্ডার ঠিকমতো পেতে';
+
+  @override
+  String get batteryHelpIntro =>
+      'অনেক ফোন ব্যাটারি বাঁচাতে বন্ধ থাকা অ্যাপের নোটিফিকেশন আটকে দেয়। নিচের ধাপগুলো একবার করে নিন।';
+
+  @override
+  String get batteryHelpStepBattery =>
+      'সেটিংস › অ্যাপস › দ্বীন সাথী › ব্যাটারি: \"সীমাবদ্ধ নয়\" (Unrestricted) বেছে নিন।';
+
+  @override
+  String get batteryHelpStepXiaomi =>
+      'শাওমি/রেডমি/পোকো: অ্যাপের তথ্যে \"অটোস্টার্ট\" চালু করুন এবং ব্যাটারি সেভারে \"নো রেস্ট্রিকশন\" দিন।';
+
+  @override
+  String get batteryHelpStepSamsung =>
+      'স্যামসাং: সেটিংস › ব্যাটারি › ব্যাকগ্রাউন্ড ব্যবহারের সীমা থেকে দ্বীন সাথীকে \"কখনো ঘুমাবে না\" তালিকায় রাখুন।';
+
+  @override
+  String get batteryHelpStepOther =>
+      'অপো/ভিভো/রিয়েলমি: অ্যাপের তথ্যে \"অটো লঞ্চ\" ও \"ব্যাকগ্রাউন্ডে চলতে দিন\" চালু করুন।';
+
+  @override
+  String get batteryHelpStepExact =>
+      'দ্বীন সাথীর \"অ্যালার্ম ও রিমাইন্ডার\" অনুমতি চালু রাখুন।';
+
+  @override
+  String get batteryHelpOpenApp =>
+      'অ্যাপ খুললেই রিমাইন্ডার নতুন করে সাজানো হয়, তাই মাঝে মাঝে অ্যাপটি খুলুন।';
 }

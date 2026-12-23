@@ -1,0 +1,26 @@
+{
+  "fetched_at": "2026-11-29",
+  "translations": [
+    {
+      "key": "bengali_zakaria",
+      "title": "Dr. Abu Bakr Muhammad Zakaria",
+      "version": "1.1.1",
+      "version_source": "quranenc.com page",
+      "last_update": null
+    },
+    {
+      "key": "bengali_rwwad",
+      "title": "Bengali Translation - Rowwad Translation Center",
+      "version": "1.1.4",
+      "version_source": "quranenc api list",
+      "last_update": 1795425265
+    },
+    {
+      "key": "english_saheeh",
+      "title": "English Translation - Noor International Center",
+      "version": "1.1.2",
+      "version_source": "quranenc api list",
+      "last_update": 1750772247
+    }
+  ]
+}

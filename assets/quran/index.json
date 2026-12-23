@@ -1,0 +1,1333 @@
+{
+ "surahs": [
+  {
+   "id": 1,
+   "ayahs": 7,
+   "name_ar": "الفاتحة",
+   "name_bn": "আল-ফাতিহা",
+   "name_translit": "Al-Faatiha",
+   "name_en": "The Opening",
+   "revelation": "Meccan",
+   "page": 1
+  },
+  {
+   "id": 2,
+   "ayahs": 286,
+   "name_ar": "البقرة",
+   "name_bn": "আল-বাকারা",
+   "name_translit": "Al-Baqara",
+   "name_en": "The Cow",
+   "revelation": "Medinan",
+   "page": 2
+  },
+  {
+   "id": 3,
+   "ayahs": 200,
+   "name_ar": "آل عمران",
+   "name_bn": "আলে ইমরান",
+   "name_translit": "Aal-i-Imraan",
+   "name_en": "The Family of Imraan",
+   "revelation": "Medinan",
+   "page": 50
+  },
+  {
+   "id": 4,
+   "ayahs": 176,
+   "name_ar": "النساء",
+   "name_bn": "আন-নিসা",
+   "name_translit": "An-Nisaa",
+   "name_en": "The Women",
+   "revelation": "Medinan",
+   "page": 77
+  },
+  {
+   "id": 5,
+   "ayahs": 120,
+   "name_ar": "المائدة",
+   "name_bn": "আল-মায়িদা",
+   "name_translit": "Al-Maaida",
+   "name_en": "The Table",
+   "revelation": "Medinan",
+   "page": 106
+  },
+  {
+   "id": 6,
+   "ayahs": 165,
+   "name_ar": "الأنعام",
+   "name_bn": "আল-আনআম",
+   "name_translit": "Al-An'aam",
+   "name_en": "The Cattle",
+   "revelation": "Meccan",
+   "page": 128
+  },
+  {
+   "id": 7,
+   "ayahs": 206,
+   "name_ar": "الأعراف",
+   "name_bn": "আল-আরাফ",
+   "name_translit": "Al-A'raaf",
+   "name_en": "The Heights",
+   "revelation": "Meccan",
+   "page": 151
+  },
+  {
+   "id": 8,
+   "ayahs": 75,
+   "name_ar": "الأنفال",
+   "name_bn": "আল-আনফাল",
+   "name_translit": "Al-Anfaal",
+   "name_en": "The Spoils of War",
+   "revelation": "Medinan",
+   "page": 177
+  },
+  {
+   "id": 9,
+   "ayahs": 129,
+   "name_ar": "التوبة",
+   "name_bn": "আত-তাওবা",
+   "name_translit": "At-Tawba",
+   "name_en": "The Repentance",
+   "revelation": "Medinan",
+   "page": 187
+  },
+  {
+   "id": 10,
+   "ayahs": 109,
+   "name_ar": "يونس",
+   "name_bn": "ইউনুস",
+   "name_translit": "Yunus",
+   "name_en": "Jonas",
+   "revelation": "Meccan",
+   "page": 208
+  },
+  {
+   "id": 11,
+   "ayahs": 123,
+   "name_ar": "هود",
+   "name_bn": "হুদ",
+   "name_translit": "Hud",
+   "name_en": "Hud",
+   "revelation": "Meccan",
+   "page": 221
+  },
+  {
+   "id": 12,
+   "ayahs": 111,
+   "name_ar": "يوسف",
+   "name_bn": "ইউসুফ",
+   "name_translit": "Yusuf",
+   "name_en": "Joseph",
+   "revelation": "Meccan",
+   "page": 235
+  },
+  {
+   "id": 13,
+   "ayahs": 43,
+   "name_ar": "الرعد",
+   "name_bn": "আর-রাদ",
+   "name_translit": "Ar-Ra'd",
+   "name_en": "The Thunder",
+   "revelation": "Medinan",
+   "page": 249
+  },
+  {
+   "id": 14,
+   "ayahs": 52,
+   "name_ar": "ابراهيم",
+   "name_bn": "ইবরাহীম",
+   "name_translit": "Ibrahim",
+   "name_en": "Abraham",
+   "revelation": "Meccan",
+   "page": 255
+  },
+  {
+   "id": 15,
+   "ayahs": 99,
+   "name_ar": "الحجر",
+   "name_bn": "আল-হিজর",
+   "name_translit": "Al-Hijr",
+   "name_en": "The Rock",
+   "revelation": "Meccan",
+   "page": 262
+  },
+  {
+   "id": 16,
+   "ayahs": 128,
+   "name_ar": "النحل",
+   "name_bn": "আন-নাহল",
+   "name_translit": "An-Nahl",
+   "name_en": "The Bee",
+   "revelation": "Meccan",
+   "page": 267
+  },
+  {
+   "id": 17,
+   "ayahs": 111,
+   "name_ar": "الإسراء",
+   "name_bn": "আল-ইসরা",
+   "name_translit": "Al-Israa",
+   "name_en": "The Night Journey",
+   "revelation": "Meccan",
+   "page": 282
+  },
+  {
+   "id": 18,
+   "ayahs": 110,
+   "name_ar": "الكهف",
+   "name_bn": "আল-কাহফ",
+   "name_translit": "Al-Kahf",
+   "name_en": "The Cave",
+   "revelation": "Meccan",
+   "page": 293
+  },
+  {
+   "id": 19,
+   "ayahs": 98,
+   "name_ar": "مريم",
+   "name_bn": "মারইয়াম",
+   "name_translit": "Maryam",
+   "name_en": "Mary",
+   "revelation": "Meccan",
+   "page": 305
+  },
+  {
+   "id": 20,
+   "ayahs": 135,
+   "name_ar": "طه",
+   "name_bn": "ত্বা-হা",
+   "name_translit": "Taa-Haa",
+   "name_en": "Taa-Haa",
+   "revelation": "Meccan",
+   "page": 312
+  },
+  {
+   "id": 21,
+   "ayahs": 112,
+   "name_ar": "الأنبياء",
+   "name_bn": "আল-আম্বিয়া",
+   "name_translit": "Al-Anbiyaa",
+   "name_en": "The Prophets",
+   "revelation": "Meccan",
+   "page": 322
+  },
+  {
+   "id": 22,
+   "ayahs": 78,
+   "name_ar": "الحج",
+   "name_bn": "আল-হাজ্জ",
+   "name_translit": "Al-Hajj",
+   "name_en": "The Pilgrimage",
+   "revelation": "Medinan",
+   "page": 332
+  },
+  {
+   "id": 23,
+   "ayahs": 118,
+   "name_ar": "المؤمنون",
+   "name_bn": "আল-মুমিনূন",
+   "name_translit": "Al-Muminoon",
+   "name_en": "The Believers",
+   "revelation": "Meccan",
+   "page": 342
+  },
+  {
+   "id": 24,
+   "ayahs": 64,
+   "name_ar": "النور",
+   "name_bn": "আন-নূর",
+   "name_translit": "An-Noor",
+   "name_en": "The Light",
+   "revelation": "Medinan",
+   "page": 350
+  },
+  {
+   "id": 25,
+   "ayahs": 77,
+   "name_ar": "الفرقان",
+   "name_bn": "আল-ফুরকান",
+   "name_translit": "Al-Furqaan",
+   "name_en": "The Criterion",
+   "revelation": "Meccan",
+   "page": 359
+  },
+  {
+   "id": 26,
+   "ayahs": 227,
+   "name_ar": "الشعراء",
+   "name_bn": "আশ-শুআরা",
+   "name_translit": "Ash-Shu'araa",
+   "name_en": "The Poets",
+   "revelation": "Meccan",
+   "page": 367
+  },
+  {
+   "id": 27,
+   "ayahs": 93,
+   "name_ar": "النمل",
+   "name_bn": "আন-নামল",
+   "name_translit": "An-Naml",
+   "name_en": "The Ant",
+   "revelation": "Meccan",
+   "page": 377
+  },
+  {
+   "id": 28,
+   "ayahs": 88,
+   "name_ar": "القصص",
+   "name_bn": "আল-কাসাস",
+   "name_translit": "Al-Qasas",
+   "name_en": "The Stories",
+   "revelation": "Meccan",
+   "page": 385
+  },
+  {
+   "id": 29,
+   "ayahs": 69,
+   "name_ar": "العنكبوت",
+   "name_bn": "আল-আনকাবূত",
+   "name_translit": "Al-Ankaboot",
+   "name_en": "The Spider",
+   "revelation": "Meccan",
+   "page": 396
+  },
+  {
+   "id": 30,
+   "ayahs": 60,
+   "name_ar": "الروم",
+   "name_bn": "আর-রূম",
+   "name_translit": "Ar-Room",
+   "name_en": "The Romans",
+   "revelation": "Meccan",
+   "page": 404
+  },
+  {
+   "id": 31,
+   "ayahs": 34,
+   "name_ar": "لقمان",
+   "name_bn": "লুকমান",
+   "name_translit": "Luqman",
+   "name_en": "Luqman",
+   "revelation": "Meccan",
+   "page": 411
+  },
+  {
+   "id": 32,
+   "ayahs": 30,
+   "name_ar": "السجدة",
+   "name_bn": "আস-সাজদা",
+   "name_translit": "As-Sajda",
+   "name_en": "The Prostration",
+   "revelation": "Meccan",
+   "page": 415
+  },
+  {
+   "id": 33,
+   "ayahs": 73,
+   "name_ar": "الأحزاب",
+   "name_bn": "আল-আহযাব",
+   "name_translit": "Al-Ahzaab",
+   "name_en": "The Clans",
+   "revelation": "Medinan",
+   "page": 418
+  },
+  {
+   "id": 34,
+   "ayahs": 54,
+   "name_ar": "سبإ",
+   "name_bn": "সাবা",
+   "name_translit": "Saba",
+   "name_en": "Sheba",
+   "revelation": "Meccan",
+   "page": 428
+  },
+  {
+   "id": 35,
+   "ayahs": 45,
+   "name_ar": "فاطر",
+   "name_bn": "ফাতির",
+   "name_translit": "Faatir",
+   "name_en": "The Originator",
+   "revelation": "Meccan",
+   "page": 434
+  },
+  {
+   "id": 36,
+   "ayahs": 83,
+   "name_ar": "يس",
+   "name_bn": "ইয়াসীন",
+   "name_translit": "Yaseen",
+   "name_en": "Yaseen",
+   "revelation": "Meccan",
+   "page": 440
+  },
+  {
+   "id": 37,
+   "ayahs": 182,
+   "name_ar": "الصافات",
+   "name_bn": "আস-সাফফাত",
+   "name_translit": "As-Saaffaat",
+   "name_en": "Those drawn up in Ranks",
+   "revelation": "Meccan",
+   "page": 446
+  },
+  {
+   "id": 38,
+   "ayahs": 88,
+   "name_ar": "ص",
+   "name_bn": "সোয়াদ",
+   "name_translit": "Saad",
+   "name_en": "The letter Saad",
+   "revelation": "Meccan",
+   "page": 453
+  },
+  {
+   "id": 39,
+   "ayahs": 75,
+   "name_ar": "الزمر",
+   "name_bn": "আয-যুমার",
+   "name_translit": "Az-Zumar",
+   "name_en": "The Groups",
+   "revelation": "Meccan",
+   "page": 458
+  },
+  {
+   "id": 40,
+   "ayahs": 85,
+   "name_ar": "غافر",
+   "name_bn": "গাফির",
+   "name_translit": "Al-Ghaafir",
+   "name_en": "The Forgiver",
+   "revelation": "Meccan",
+   "page": 467
+  },
+  {
+   "id": 41,
+   "ayahs": 54,
+   "name_ar": "فصلت",
+   "name_bn": "ফুসসিলাত",
+   "name_translit": "Fussilat",
+   "name_en": "Explained in detail",
+   "revelation": "Meccan",
+   "page": 477
+  },
+  {
+   "id": 42,
+   "ayahs": 53,
+   "name_ar": "الشورى",
+   "name_bn": "আশ-শূরা",
+   "name_translit": "Ash-Shura",
+   "name_en": "Consultation",
+   "revelation": "Meccan",
+   "page": 483
+  },
+  {
+   "id": 43,
+   "ayahs": 89,
+   "name_ar": "الزخرف",
+   "name_bn": "আয-যুখরুফ",
+   "name_translit": "Az-Zukhruf",
+   "name_en": "Ornaments of gold",
+   "revelation": "Meccan",
+   "page": 489
+  },
+  {
+   "id": 44,
+   "ayahs": 59,
+   "name_ar": "الدخان",
+   "name_bn": "আদ-দুখান",
+   "name_translit": "Ad-Dukhaan",
+   "name_en": "The Smoke",
+   "revelation": "Meccan",
+   "page": 496
+  },
+  {
+   "id": 45,
+   "ayahs": 37,
+   "name_ar": "الجاثية",
+   "name_bn": "আল-জাসিয়া",
+   "name_translit": "Al-Jaathiya",
+   "name_en": "Crouching",
+   "revelation": "Meccan",
+   "page": 499
+  },
+  {
+   "id": 46,
+   "ayahs": 35,
+   "name_ar": "الأحقاف",
+   "name_bn": "আল-আহকাফ",
+   "name_translit": "Al-Ahqaf",
+   "name_en": "The Dunes",
+   "revelation": "Meccan",
+   "page": 502
+  },
+  {
+   "id": 47,
+   "ayahs": 38,
+   "name_ar": "محمد",
+   "name_bn": "মুহাম্মাদ",
+   "name_translit": "Muhammad",
+   "name_en": "Muhammad",
+   "revelation": "Medinan",
+   "page": 507
+  },
+  {
+   "id": 48,
+   "ayahs": 29,
+   "name_ar": "الفتح",
+   "name_bn": "আল-ফাতহ",
+   "name_translit": "Al-Fath",
+   "name_en": "The Victory",
+   "revelation": "Medinan",
+   "page": 511
+  },
+  {
+   "id": 49,
+   "ayahs": 18,
+   "name_ar": "الحجرات",
+   "name_bn": "আল-হুজুরাত",
+   "name_translit": "Al-Hujuraat",
+   "name_en": "The Inner Apartments",
+   "revelation": "Medinan",
+   "page": 515
+  },
+  {
+   "id": 50,
+   "ayahs": 45,
+   "name_ar": "ق",
+   "name_bn": "ক্বাফ",
+   "name_translit": "Qaaf",
+   "name_en": "The letter Qaaf",
+   "revelation": "Meccan",
+   "page": 518
+  },
+  {
+   "id": 51,
+   "ayahs": 60,
+   "name_ar": "الذاريات",
+   "name_bn": "আয-যারিয়াত",
+   "name_translit": "Adh-Dhaariyat",
+   "name_en": "The Winnowing Winds",
+   "revelation": "Meccan",
+   "page": 520
+  },
+  {
+   "id": 52,
+   "ayahs": 49,
+   "name_ar": "الطور",
+   "name_bn": "আত-তূর",
+   "name_translit": "At-Tur",
+   "name_en": "The Mount",
+   "revelation": "Meccan",
+   "page": 523
+  },
+  {
+   "id": 53,
+   "ayahs": 62,
+   "name_ar": "النجم",
+   "name_bn": "আন-নাজম",
+   "name_translit": "An-Najm",
+   "name_en": "The Star",
+   "revelation": "Meccan",
+   "page": 526
+  },
+  {
+   "id": 54,
+   "ayahs": 55,
+   "name_ar": "القمر",
+   "name_bn": "আল-কামার",
+   "name_translit": "Al-Qamar",
+   "name_en": "The Moon",
+   "revelation": "Meccan",
+   "page": 528
+  },
+  {
+   "id": 55,
+   "ayahs": 78,
+   "name_ar": "الرحمن",
+   "name_bn": "আর-রাহমান",
+   "name_translit": "Ar-Rahmaan",
+   "name_en": "The Beneficent",
+   "revelation": "Medinan",
+   "page": 531
+  },
+  {
+   "id": 56,
+   "ayahs": 96,
+   "name_ar": "الواقعة",
+   "name_bn": "আল-ওয়াকিয়া",
+   "name_translit": "Al-Waaqia",
+   "name_en": "The Inevitable",
+   "revelation": "Meccan",
+   "page": 534
+  },
+  {
+   "id": 57,
+   "ayahs": 29,
+   "name_ar": "الحديد",
+   "name_bn": "আল-হাদীদ",
+   "name_translit": "Al-Hadid",
+   "name_en": "The Iron",
+   "revelation": "Medinan",
+   "page": 537
+  },
+  {
+   "id": 58,
+   "ayahs": 22,
+   "name_ar": "المجادلة",
+   "name_bn": "আল-মুজাদালা",
+   "name_translit": "Al-Mujaadila",
+   "name_en": "The Pleading Woman",
+   "revelation": "Medinan",
+   "page": 542
+  },
+  {
+   "id": 59,
+   "ayahs": 24,
+   "name_ar": "الحشر",
+   "name_bn": "আল-হাশর",
+   "name_translit": "Al-Hashr",
+   "name_en": "The Exile",
+   "revelation": "Medinan",
+   "page": 545
+  },
+  {
+   "id": 60,
+   "ayahs": 13,
+   "name_ar": "الممتحنة",
+   "name_bn": "আল-মুমতাহিনা",
+   "name_translit": "Al-Mumtahana",
+   "name_en": "She that is to be examined",
+   "revelation": "Medinan",
+   "page": 549
+  },
+  {
+   "id": 61,
+   "ayahs": 14,
+   "name_ar": "الصف",
+   "name_bn": "আস-সাফ",
+   "name_translit": "As-Saff",
+   "name_en": "The Ranks",
+   "revelation": "Medinan",
+   "page": 551
+  },
+  {
+   "id": 62,
+   "ayahs": 11,
+   "name_ar": "الجمعة",
+   "name_bn": "আল-জুমুআ",
+   "name_translit": "Al-Jumu'a",
+   "name_en": "Friday",
+   "revelation": "Medinan",
+   "page": 553
+  },
+  {
+   "id": 63,
+   "ayahs": 11,
+   "name_ar": "المنافقون",
+   "name_bn": "আল-মুনাফিকূন",
+   "name_translit": "Al-Munaafiqoon",
+   "name_en": "The Hypocrites",
+   "revelation": "Medinan",
+   "page": 554
+  },
+  {
+   "id": 64,
+   "ayahs": 18,
+   "name_ar": "التغابن",
+   "name_bn": "আত-তাগাবুন",
+   "name_translit": "At-Taghaabun",
+   "name_en": "Mutual Disillusion",
+   "revelation": "Medinan",
+   "page": 556
+  },
+  {
+   "id": 65,
+   "ayahs": 12,
+   "name_ar": "الطلاق",
+   "name_bn": "আত-তালাক",
+   "name_translit": "At-Talaaq",
+   "name_en": "Divorce",
+   "revelation": "Medinan",
+   "page": 558
+  },
+  {
+   "id": 66,
+   "ayahs": 12,
+   "name_ar": "التحريم",
+   "name_bn": "আত-তাহরীম",
+   "name_translit": "At-Tahrim",
+   "name_en": "The Prohibition",
+   "revelation": "Medinan",
+   "page": 560
+  },
+  {
+   "id": 67,
+   "ayahs": 30,
+   "name_ar": "الملك",
+   "name_bn": "আল-মুলক",
+   "name_translit": "Al-Mulk",
+   "name_en": "The Sovereignty",
+   "revelation": "Meccan",
+   "page": 562
+  },
+  {
+   "id": 68,
+   "ayahs": 52,
+   "name_ar": "القلم",
+   "name_bn": "আল-কলম",
+   "name_translit": "Al-Qalam",
+   "name_en": "The Pen",
+   "revelation": "Meccan",
+   "page": 564
+  },
+  {
+   "id": 69,
+   "ayahs": 52,
+   "name_ar": "الحاقة",
+   "name_bn": "আল-হাক্কাহ",
+   "name_translit": "Al-Haaqqa",
+   "name_en": "The Reality",
+   "revelation": "Meccan",
+   "page": 566
+  },
+  {
+   "id": 70,
+   "ayahs": 44,
+   "name_ar": "المعارج",
+   "name_bn": "আল-মাআরিজ",
+   "name_translit": "Al-Ma'aarij",
+   "name_en": "The Ascending Stairways",
+   "revelation": "Meccan",
+   "page": 568
+  },
+  {
+   "id": 71,
+   "ayahs": 28,
+   "name_ar": "نوح",
+   "name_bn": "নূহ",
+   "name_translit": "Nooh",
+   "name_en": "Noah",
+   "revelation": "Meccan",
+   "page": 570
+  },
+  {
+   "id": 72,
+   "ayahs": 28,
+   "name_ar": "الجن",
+   "name_bn": "আল-জিন",
+   "name_translit": "Al-Jinn",
+   "name_en": "The Jinn",
+   "revelation": "Meccan",
+   "page": 572
+  },
+  {
+   "id": 73,
+   "ayahs": 20,
+   "name_ar": "المزمل",
+   "name_bn": "আল-মুযযাম্মিল",
+   "name_translit": "Al-Muzzammil",
+   "name_en": "The Enshrouded One",
+   "revelation": "Meccan",
+   "page": 574
+  },
+  {
+   "id": 74,
+   "ayahs": 56,
+   "name_ar": "المدثر",
+   "name_bn": "আল-মুদ্দাসসির",
+   "name_translit": "Al-Muddaththir",
+   "name_en": "The Cloaked One",
+   "revelation": "Meccan",
+   "page": 575
+  },
+  {
+   "id": 75,
+   "ayahs": 40,
+   "name_ar": "القيامة",
+   "name_bn": "আল-কিয়ামাহ",
+   "name_translit": "Al-Qiyaama",
+   "name_en": "The Resurrection",
+   "revelation": "Meccan",
+   "page": 577
+  },
+  {
+   "id": 76,
+   "ayahs": 31,
+   "name_ar": "الانسان",
+   "name_bn": "আল-ইনসান",
+   "name_translit": "Al-Insaan",
+   "name_en": "Man",
+   "revelation": "Medinan",
+   "page": 578
+  },
+  {
+   "id": 77,
+   "ayahs": 50,
+   "name_ar": "المرسلات",
+   "name_bn": "আল-মুরসালাত",
+   "name_translit": "Al-Mursalaat",
+   "name_en": "The Emissaries",
+   "revelation": "Meccan",
+   "page": 580
+  },
+  {
+   "id": 78,
+   "ayahs": 40,
+   "name_ar": "النبإ",
+   "name_bn": "আন-নাবা",
+   "name_translit": "An-Naba",
+   "name_en": "The Announcement",
+   "revelation": "Meccan",
+   "page": 582
+  },
+  {
+   "id": 79,
+   "ayahs": 46,
+   "name_ar": "النازعات",
+   "name_bn": "আন-নাযিআত",
+   "name_translit": "An-Naazi'aat",
+   "name_en": "Those who drag forth",
+   "revelation": "Meccan",
+   "page": 583
+  },
+  {
+   "id": 80,
+   "ayahs": 42,
+   "name_ar": "عبس",
+   "name_bn": "আবাসা",
+   "name_translit": "Abasa",
+   "name_en": "He frowned",
+   "revelation": "Meccan",
+   "page": 585
+  },
+  {
+   "id": 81,
+   "ayahs": 29,
+   "name_ar": "التكوير",
+   "name_bn": "আত-তাকভীর",
+   "name_translit": "At-Takwir",
+   "name_en": "The Overthrowing",
+   "revelation": "Meccan",
+   "page": 586
+  },
+  {
+   "id": 82,
+   "ayahs": 19,
+   "name_ar": "الإنفطار",
+   "name_bn": "আল-ইনফিতার",
+   "name_translit": "Al-Infitaar",
+   "name_en": "The Cleaving",
+   "revelation": "Meccan",
+   "page": 587
+  },
+  {
+   "id": 83,
+   "ayahs": 36,
+   "name_ar": "المطففين",
+   "name_bn": "আল-মুতাফফিফীন",
+   "name_translit": "Al-Mutaffifin",
+   "name_en": "Defrauding",
+   "revelation": "Meccan",
+   "page": 587
+  },
+  {
+   "id": 84,
+   "ayahs": 25,
+   "name_ar": "الإنشقاق",
+   "name_bn": "আল-ইনশিকাক",
+   "name_translit": "Al-Inshiqaaq",
+   "name_en": "The Splitting Open",
+   "revelation": "Meccan",
+   "page": 589
+  },
+  {
+   "id": 85,
+   "ayahs": 22,
+   "name_ar": "البروج",
+   "name_bn": "আল-বুরূজ",
+   "name_translit": "Al-Burooj",
+   "name_en": "The Constellations",
+   "revelation": "Meccan",
+   "page": 590
+  },
+  {
+   "id": 86,
+   "ayahs": 17,
+   "name_ar": "الطارق",
+   "name_bn": "আত-তারিক",
+   "name_translit": "At-Taariq",
+   "name_en": "The Morning Star",
+   "revelation": "Meccan",
+   "page": 591
+  },
+  {
+   "id": 87,
+   "ayahs": 19,
+   "name_ar": "الأعلى",
+   "name_bn": "আল-আলা",
+   "name_translit": "Al-A'laa",
+   "name_en": "The Most High",
+   "revelation": "Meccan",
+   "page": 591
+  },
+  {
+   "id": 88,
+   "ayahs": 26,
+   "name_ar": "الغاشية",
+   "name_bn": "আল-গাশিয়া",
+   "name_translit": "Al-Ghaashiya",
+   "name_en": "The Overwhelming",
+   "revelation": "Meccan",
+   "page": 592
+  },
+  {
+   "id": 89,
+   "ayahs": 30,
+   "name_ar": "الفجر",
+   "name_bn": "আল-ফাজর",
+   "name_translit": "Al-Fajr",
+   "name_en": "The Dawn",
+   "revelation": "Meccan",
+   "page": 593
+  },
+  {
+   "id": 90,
+   "ayahs": 20,
+   "name_ar": "البلد",
+   "name_bn": "আল-বালাদ",
+   "name_translit": "Al-Balad",
+   "name_en": "The City",
+   "revelation": "Meccan",
+   "page": 594
+  },
+  {
+   "id": 91,
+   "ayahs": 15,
+   "name_ar": "الشمس",
+   "name_bn": "আশ-শামস",
+   "name_translit": "Ash-Shams",
+   "name_en": "The Sun",
+   "revelation": "Meccan",
+   "page": 595
+  },
+  {
+   "id": 92,
+   "ayahs": 21,
+   "name_ar": "الليل",
+   "name_bn": "আল-লাইল",
+   "name_translit": "Al-Lail",
+   "name_en": "The Night",
+   "revelation": "Meccan",
+   "page": 595
+  },
+  {
+   "id": 93,
+   "ayahs": 11,
+   "name_ar": "الضحى",
+   "name_bn": "আদ-দুহা",
+   "name_translit": "Ad-Dhuhaa",
+   "name_en": "The Morning Hours",
+   "revelation": "Meccan",
+   "page": 596
+  },
+  {
+   "id": 94,
+   "ayahs": 8,
+   "name_ar": "الشرح",
+   "name_bn": "আশ-শারহ",
+   "name_translit": "Ash-Sharh",
+   "name_en": "The Consolation",
+   "revelation": "Meccan",
+   "page": 596
+  },
+  {
+   "id": 95,
+   "ayahs": 8,
+   "name_ar": "التين",
+   "name_bn": "আত-তীন",
+   "name_translit": "At-Tin",
+   "name_en": "The Fig",
+   "revelation": "Meccan",
+   "page": 597
+  },
+  {
+   "id": 96,
+   "ayahs": 19,
+   "name_ar": "العلق",
+   "name_bn": "আল-আলাক",
+   "name_translit": "Al-Alaq",
+   "name_en": "The Clot",
+   "revelation": "Meccan",
+   "page": 597
+  },
+  {
+   "id": 97,
+   "ayahs": 5,
+   "name_ar": "القدر",
+   "name_bn": "আল-কদর",
+   "name_translit": "Al-Qadr",
+   "name_en": "The Power, Fate",
+   "revelation": "Meccan",
+   "page": 598
+  },
+  {
+   "id": 98,
+   "ayahs": 8,
+   "name_ar": "البينة",
+   "name_bn": "আল-বাইয়্যিনাহ",
+   "name_translit": "Al-Bayyina",
+   "name_en": "The Evidence",
+   "revelation": "Medinan",
+   "page": 598
+  },
+  {
+   "id": 99,
+   "ayahs": 8,
+   "name_ar": "الزلزلة",
+   "name_bn": "আয-যিলযাল",
+   "name_translit": "Az-Zalzala",
+   "name_en": "The Earthquake",
+   "revelation": "Medinan",
+   "page": 599
+  },
+  {
+   "id": 100,
+   "ayahs": 11,
+   "name_ar": "العاديات",
+   "name_bn": "আল-আদিয়াত",
+   "name_translit": "Al-Aadiyaat",
+   "name_en": "The Chargers",
+   "revelation": "Meccan",
+   "page": 599
+  },
+  {
+   "id": 101,
+   "ayahs": 11,
+   "name_ar": "القارعة",
+   "name_bn": "আল-কারিআ",
+   "name_translit": "Al-Qaari'a",
+   "name_en": "The Calamity",
+   "revelation": "Meccan",
+   "page": 600
+  },
+  {
+   "id": 102,
+   "ayahs": 8,
+   "name_ar": "التكاثر",
+   "name_bn": "আত-তাকাসুর",
+   "name_translit": "At-Takaathur",
+   "name_en": "Competition",
+   "revelation": "Meccan",
+   "page": 600
+  },
+  {
+   "id": 103,
+   "ayahs": 3,
+   "name_ar": "العصر",
+   "name_bn": "আল-আসর",
+   "name_translit": "Al-Asr",
+   "name_en": "The Declining Day, Epoch",
+   "revelation": "Meccan",
+   "page": 601
+  },
+  {
+   "id": 104,
+   "ayahs": 9,
+   "name_ar": "الهمزة",
+   "name_bn": "আল-হুমাযা",
+   "name_translit": "Al-Humaza",
+   "name_en": "The Traducer",
+   "revelation": "Meccan",
+   "page": 601
+  },
+  {
+   "id": 105,
+   "ayahs": 5,
+   "name_ar": "الفيل",
+   "name_bn": "আল-ফীল",
+   "name_translit": "Al-Fil",
+   "name_en": "The Elephant",
+   "revelation": "Meccan",
+   "page": 601
+  },
+  {
+   "id": 106,
+   "ayahs": 4,
+   "name_ar": "قريش",
+   "name_bn": "কুরাইশ",
+   "name_translit": "Quraish",
+   "name_en": "Quraysh",
+   "revelation": "Meccan",
+   "page": 602
+  },
+  {
+   "id": 107,
+   "ayahs": 7,
+   "name_ar": "الماعون",
+   "name_bn": "আল-মাউন",
+   "name_translit": "Al-Maa'un",
+   "name_en": "Almsgiving",
+   "revelation": "Meccan",
+   "page": 602
+  },
+  {
+   "id": 108,
+   "ayahs": 3,
+   "name_ar": "الكوثر",
+   "name_bn": "আল-কাওসার",
+   "name_translit": "Al-Kawthar",
+   "name_en": "Abundance",
+   "revelation": "Meccan",
+   "page": 602
+  },
+  {
+   "id": 109,
+   "ayahs": 6,
+   "name_ar": "الكافرون",
+   "name_bn": "আল-কাফিরূন",
+   "name_translit": "Al-Kaafiroon",
+   "name_en": "The Disbelievers",
+   "revelation": "Meccan",
+   "page": 603
+  },
+  {
+   "id": 110,
+   "ayahs": 3,
+   "name_ar": "النصر",
+   "name_bn": "আন-নাসর",
+   "name_translit": "An-Nasr",
+   "name_en": "Divine Support",
+   "revelation": "Medinan",
+   "page": 603
+  },
+  {
+   "id": 111,
+   "ayahs": 5,
+   "name_ar": "المسد",
+   "name_bn": "আল-লাহাব",
+   "name_translit": "Al-Masad",
+   "name_en": "The Palm Fibre",
+   "revelation": "Meccan",
+   "page": 603
+  },
+  {
+   "id": 112,
+   "ayahs": 4,
+   "name_ar": "الإخلاص",
+   "name_bn": "আল-ইখলাস",
+   "name_translit": "Al-Ikhlaas",
+   "name_en": "Sincerity",
+   "revelation": "Meccan",
+   "page": 604
+  },
+  {
+   "id": 113,
+   "ayahs": 5,
+   "name_ar": "الفلق",
+   "name_bn": "আল-ফালাক",
+   "name_translit": "Al-Falaq",
+   "name_en": "The Dawn",
+   "revelation": "Meccan",
+   "page": 604
+  },
+  {
+   "id": 114,
+   "ayahs": 6,
+   "name_ar": "الناس",
+   "name_bn": "আন-নাস",
+   "name_translit": "An-Naas",
+   "name_en": "Mankind",
+   "revelation": "Meccan",
+   "page": 604
+  }
+ ],
+ "juz_starts": [
+  {
+   "surah": 1,
+   "ayah": 1,
+   "page": 1
+  },
+  {
+   "surah": 2,
+   "ayah": 142,
+   "page": 22
+  },
+  {
+   "surah": 2,
+   "ayah": 253,
+   "page": 42
+  },
+  {
+   "surah": 3,
+   "ayah": 93,
+   "page": 62
+  },
+  {
+   "surah": 4,
+   "ayah": 24,
+   "page": 82
+  },
+  {
+   "surah": 4,
+   "ayah": 148,
+   "page": 102
+  },
+  {
+   "surah": 5,
+   "ayah": 82,
+   "page": 121
+  },
+  {
+   "surah": 6,
+   "ayah": 111,
+   "page": 142
+  },
+  {
+   "surah": 7,
+   "ayah": 88,
+   "page": 162
+  },
+  {
+   "surah": 8,
+   "ayah": 41,
+   "page": 182
+  },
+  {
+   "surah": 9,
+   "ayah": 93,
+   "page": 201
+  },
+  {
+   "surah": 11,
+   "ayah": 6,
+   "page": 222
+  },
+  {
+   "surah": 12,
+   "ayah": 53,
+   "page": 242
+  },
+  {
+   "surah": 15,
+   "ayah": 1,
+   "page": 262
+  },
+  {
+   "surah": 17,
+   "ayah": 1,
+   "page": 282
+  },
+  {
+   "surah": 18,
+   "ayah": 75,
+   "page": 302
+  },
+  {
+   "surah": 21,
+   "ayah": 1,
+   "page": 322
+  },
+  {
+   "surah": 23,
+   "ayah": 1,
+   "page": 342
+  },
+  {
+   "surah": 25,
+   "ayah": 21,
+   "page": 362
+  },
+  {
+   "surah": 27,
+   "ayah": 56,
+   "page": 382
+  },
+  {
+   "surah": 29,
+   "ayah": 46,
+   "page": 402
+  },
+  {
+   "surah": 33,
+   "ayah": 31,
+   "page": 422
+  },
+  {
+   "surah": 36,
+   "ayah": 28,
+   "page": 442
+  },
+  {
+   "surah": 39,
+   "ayah": 32,
+   "page": 462
+  },
+  {
+   "surah": 41,
+   "ayah": 47,
+   "page": 482
+  },
+  {
+   "surah": 46,
+   "ayah": 1,
+   "page": 502
+  },
+  {
+   "surah": 51,
+   "ayah": 31,
+   "page": 522
+  },
+  {
+   "surah": 58,
+   "ayah": 1,
+   "page": 542
+  },
+  {
+   "surah": 67,
+   "ayah": 1,
+   "page": 562
+  },
+  {
+   "surah": 78,
+   "ayah": 1,
+   "page": 582
+  }
+ ],
+ "translations": [
+  {
+   "key": "bengali_zakaria",
+   "language": "bn",
+   "name": "Dr. Abu Bakr Muhammad Zakaria",
+   "publisher": "King Fahd Complex for the Printing of the Holy Quran",
+   "title": "Dr. Abu Bakr Muhammad Zakaria",
+   "version": "1.1.1"
+  },
+  {
+   "key": "bengali_rwwad",
+   "language": "bn",
+   "name": "Rowwad Translation Center",
+   "publisher": "Rowwad Translation Center",
+   "title": "Bengali Translation - Rowwad Translation Center",
+   "version": "1.1.4"
+  },
+  {
+   "key": "english_saheeh",
+   "language": "en",
+   "name": "Saheeh International",
+   "publisher": "Noor International Center",
+   "title": "English Translation - Noor International Center",
+   "version": "1.1.2"
+  }
+ ],
+ "checksums": {
+  "arabic": "885d95a8c7776a80f7b1561cdaa1f68bc22f4406eeb9714bf235ff34c5e30f33",
+  "bengali_zakaria": "5ce7648f801a27052d4684cabcc4dd9bf1dd48e0d0c05fec09846501a7996a29",
+  "bengali_rwwad": "9dd6f7ed4c88ea1f30987edb85cff98540632013195e3f98595c22b9572ef797",
+  "english_saheeh": "4ffa1d23f86c36839f7aa6de35322d45b07cd73ff62e55aab9ed2fb421c979a9"
+ },
+ "sources": {
+  "arabic": "Tanzil Project, Uthmani text, CC BY 3.0, unchanged - tanzil.net",
+  "metadata": "Tanzil Project quran-data.xml - tanzil.net",
+  "translations": "QuranEnc.com"
+ }
+}

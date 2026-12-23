@@ -173,5 +173,563 @@
   "periodAfternoon": "afternoon",
   "periodEvening": "evening",
   "periodNight": "night",
-  "today": "Today"
+  "today": "Today",
+  "khatmTitle": "Khatm planner",
+  "khatmGoalOnce": "Goal: finish the Quran once in Ramadan",
+  "khatmTodayGoal": "Today's goal · Fast {day}",
+  "@khatmTodayGoal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmOfTarget": "/ {target} pages",
+  "@khatmOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmRingLabel": "{read} of {target} pages read today",
+  "@khatmRingLabel": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHowManyToday": "How many pages today?",
+  "khatmRemovePage": "One page less",
+  "khatmAddPage": "One page more",
+  "khatmContinueFrom": "Continue from Para {juz}, page {page}",
+  "@khatmContinueFrom": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmWhole": "Whole Quran",
+  "khatmPagesProgress": "{read} / {total} pages",
+  "@khatmPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmDaysLeft": "{days} days left · if you fall behind, the remaining days' goals adjust by themselves",
+  "@khatmDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmGroupLink": "Group Khatm with family or friends",
+  "khatmThirtyDays": "30-day record",
+  "khatmLegendDone": "Done",
+  "khatmLegendShort": "Fell short",
+  "khatmLegendUpcoming": "To come",
+  "khatmFastNumber": "Fast {day}",
+  "@khatmFastNumber": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmComplete": "Alhamdulillah! You've finished the Quran.",
+  "khatmBeforeRamadan": "Daily goals start with Ramadan. Reading {target} pages a day finishes the Quran in 30 days.",
+  "@khatmBeforeRamadan": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeToday": "Today's goal: {target} pages · Para {juz}",
+  "@khatmHomeToday": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "juz": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmHomeBefore": "{target} pages a day in Ramadan",
+  "@khatmHomeBefore": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "featureOff": "This feature is turned off for now",
+  "quranSearchHint": "Surah name or number",
+  "quranLastRead": "Where you left off",
+  "quranContinue": "Continue",
+  "quranSurahAyah": "{surah} · Ayah {ayah}",
+  "@quranSurahAyah": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTabSurah": "Surah",
+  "quranTabPara": "Para",
+  "quranTabBookmarks": "Bookmarks",
+  "quranMeccan": "Meccan",
+  "quranMedinan": "Medinan",
+  "quranSurahMeta": "{type} · {count} ayahs",
+  "@quranSurahMeta": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranParaName": "Para {number}",
+  "@quranParaName": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranParaStart": "Starts: {surah} {ayah} · page {page}",
+  "@quranParaStart": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "ayah": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "quranNoBookmarks": "No bookmarks yet. Tap the bookmark icon on an ayah to save it.",
+  "quranNoSurahFound": "No surah found",
+  "quranReaderSubtitle": "Surah {number} · {type} · {count} ayahs",
+  "@quranReaderSubtitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "quranTranslation": "Translation",
+  "quranTextSettings": "Text size and translation",
+  "quranTextSize": "Text size",
+  "quranSmaller": "Smaller",
+  "quranLarger": "Larger",
+  "quranChooseTranslation": "Choose translation",
+  "quranTranslationVersion": "{publisher} · version {version}",
+  "@quranTranslationVersion": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "quranLastReadMarker": "Last read",
+  "quranBookmarkAdd": "Bookmark this ayah",
+  "quranBookmarkRemove": "Remove bookmark",
+  "quranFootnotes": "Footnotes",
+  "quranAyahNumber": "Ayah {number}",
+  "@quranAyahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "quranSajda": "Sajda",
+  "moreQibla": "Qibla",
+  "moreTasbih": "Tasbih",
+  "moreTimetable": "Ramadan timetable",
+  "moreZakat": "Zakat calculator",
+  "moreSettings": "Settings",
+  "moreGroupKhatm": "Group Khatm",
+  "moreAccount": "Account & sync",
+  "moreSources": "Sources & privacy",
+  "moreSoon": "Soon",
+  "moreFooter": "Ad-free · your data stays on this phone",
+  "settingsPrayerSection": "Prayer times",
+  "settingsLocation": "Location",
+  "settingsMethod": "Calculation method",
+  "settingsMadhab": "Asr madhab",
+  "settingsAdjust": "Adjust times (minutes)",
+  "settingsAdjustAuto": "Automatic",
+  "settingsAdjustCustom": "Adjusted",
+  "settingsAppSection": "App",
+  "settingsLanguage": "Language",
+  "methodKarachi": "Karachi (University of Islamic Sciences)",
+  "methodKarachiHint": "Bangladesh, India, Pakistan · recommended",
+  "methodMwl": "Muslim World League",
+  "methodMwlHint": "Europe and other regions",
+  "methodUmmAlQura": "Umm al-Qura",
+  "methodUmmAlQuraHint": "Saudi Arabia",
+  "methodIsna": "ISNA",
+  "methodIsnaHint": "North America",
+  "madhabHanafi": "Hanafi",
+  "madhabShafi": "Shafi'i and others",
+  "prayerSettingsTitle": "Prayer time calculation",
+  "prayerCalibrated": "Matched to the Islamic Foundation timetable for {district}",
+  "@prayerCalibrated": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustTitle": "Adjust by hand (minutes)",
+  "prayerAdjustHint": "Only change these if your local mosque's times differ.",
+  "prayerAdjustLess": "{prayer} one minute earlier",
+  "@prayerAdjustLess": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerAdjustMore": "{prayer} one minute later",
+  "@prayerAdjustMore": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "locationSaved": "Prayer times now follow {district}.",
+  "@locationSaved": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "sourcesTitle": "Sources & about",
+  "sourcesQuranArabic": "Quran Arabic text",
+  "sourcesTanzil": "Tanzil Project · CC BY 3.0 · unchanged",
+  "sourcesBanglaTranslations": "Bangla translations",
+  "sourcesEnglishTranslation": "English translation",
+  "sourcesTranslationLine": "{publisher} · QuranEnc.com · version {version}",
+  "@sourcesTranslationLine": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "sourcesReportErrors": "Found a mistake in a translation? Tell QuranEnc",
+  "sourcesPrayerTimes": "Prayer times",
+  "sourcesPrayerTimesBody": "Astronomical calculation (adhan_dart, MIT), matched in Bangladesh to the Islamic Foundation's district timetables.",
+  "sourcesDistricts": "District locations",
+  "sourcesDistrictsBody": "bangladesh-geocode by Nuhil Mehdy (MIT).",
+  "sourcesPrivacy": "Privacy policy",
+  "sourcesLicenses": "Open-source licences",
+  "sourcesFooter": "Deen Sathi · ad-free",
+  "methodKarachiShort": "Karachi",
+  "sourcesTanzilTitle": "Tanzil Quran Text (Uthmani)",
+  "linkOpenFailed": "Couldn't open the link. Copy it instead.",
+  "trackerPrivateNote": "Saved only on this phone",
+  "trackerBeforeRamadan": "Ramadan starts on {date}. From then you can keep track of your fasts, prayers, taraweeh and Quran reading here.",
+  "@trackerBeforeRamadan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerTodayProgress": "Fast {day} · today's progress",
+  "@trackerTodayProgress": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDayProgress": "Fast {day} · progress",
+  "@trackerDayProgress": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDoneCount": "{done} / {total} done",
+  "@trackerDoneCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerStreak": "day streak",
+  "trackerStreakLabel": "Fasting streak: {days} days",
+  "@trackerStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerDayCell": "{weekday}, fast {day}",
+  "@trackerDayCell": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackerFast": "Fast",
+  "trackerTaraweeh": "Taraweeh",
+  "trackerQuran": "Quran reading",
+  "duasCategoryRamadan": "Ramadan",
+  "duasCategoryMorningEvening": "Morning & evening",
+  "duasCategoryPrayer": "Prayer",
+  "duasCategoryDaily": "Daily",
+  "duasPronunciation": "Pronunciation",
+  "duasMeaning": "Meaning",
+  "duasSource": "Source: {source}",
+  "@duasSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "duasCopy": "Copy",
+  "duasCopied": "Dua copied",
+  "tasbihReset": "Start again from zero",
+  "tasbihSubhanallah": "Subhanallah",
+  "tasbihAlhamdulillah": "Alhamdulillah",
+  "tasbihAllahuAkbar": "Allahu Akbar",
+  "tasbihSubhanallahMeaning": "Glory be to Allah",
+  "tasbihAlhamdulillahMeaning": "All praise is for Allah",
+  "tasbihAllahuAkbarMeaning": "Allah is the Greatest",
+  "tasbihOfTarget": "/ {target}",
+  "@tasbihOfTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDone": "Done",
+  "tasbihTapLabel": "Count {dhikr}, now {count}",
+  "@tasbihTapLabel": {
+    "placeholders": {
+      "dhikr": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihHint": "Tap anywhere · a light vibration on each tap",
+  "tasbihTodayTotal": "Today in total",
+  "tasbihTimes": "{count} times",
+  "@tasbihTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaFrom": "Qibla direction from {district}",
+  "@qiblaFrom": {
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaFacing": "You are facing the Qibla",
+  "qiblaTurnLeft": "Turn left",
+  "qiblaTurnRight": "Turn right",
+  "qiblaAngle": "Qibla angle",
+  "qiblaDirection": "Direction",
+  "qiblaDegrees": "{degrees}°",
+  "@qiblaDegrees": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDistance": "Makkah is about {km} km away",
+  "@qiblaDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCompassLabel": "Compass: the Qibla is {degrees} degrees from north",
+  "@qiblaCompassLabel": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCalibrateTip": "Hold the phone flat. If the direction looks wrong, move the phone in a figure 8 a few times. Keep away from magnets and metal.",
+  "qiblaNoCompass": "There is no compass here, so north is at the top of the picture. Find north with a compass or the sun, then turn {degrees}° clockwise from north to face the Qibla.",
+  "@qiblaNoCompass": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "compassN": "N",
+  "compassE": "E",
+  "compassS": "S",
+  "compassW": "W",
+  "directionNorth": "North",
+  "directionNorthEast": "North-east",
+  "directionEast": "East",
+  "directionSouthEast": "South-east",
+  "directionSouth": "South",
+  "directionSouthWest": "South-west",
+  "directionWest": "West",
+  "directionNorthWest": "North-west",
+  "reminderChannelFasting": "Sehri & Iftar",
+  "reminderChannelPrayer": "Prayer times",
+  "reminderSehriTitle": "{minutes} minutes left for Sehri",
+  "@reminderSehriTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSehriBody": "Sehri ends at {time} · {place}",
+  "@reminderSehriBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderIftarTitle": "{minutes} minutes to Iftar",
+  "@reminderIftarTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderIftarBody": "Iftar at {time} · {place}",
+  "@reminderIftarBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPrayerTitle": "Time for {prayer}",
+  "@reminderPrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPrayerBody": "{time} · {place}",
+  "@reminderPrayerBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRemindersSection": "Reminders",
+  "settingsReminderSehri": "Sehri reminder",
+  "settingsReminderSehriSub": "{minutes} minutes before it ends",
+  "@settingsReminderSehriSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsReminderIftar": "Iftar reminder",
+  "settingsReminderIftarSub": "{minutes} minutes before Iftar",
+  "@settingsReminderIftarSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsReminderPrayers": "Prayer times",
+  "settingsReminderPrayersSub": "A notification when each prayer time starts",
+  "settingsReminderDenied": "Notifications aren't allowed. Turn them on in your phone's settings.",
+  "settingsExactAlarmNotice": "Allow \"Alarms & reminders\" so reminders come on time; otherwise they may be a few minutes late.",
+  "settingsExactAlarmAllow": "Allow",
+  "settingsBatteryNotice": "On some phones, battery saving stops reminders.",
+  "settingsBatteryHelpLink": "See how to fix it",
+  "batteryHelpTitle": "Getting reminders reliably",
+  "batteryHelpIntro": "Many phones block notifications from closed apps to save battery. Do these steps once.",
+  "batteryHelpStepBattery": "Settings › Apps › Deen Sathi › Battery: choose \"Unrestricted\".",
+  "batteryHelpStepXiaomi": "Xiaomi/Redmi/Poco: turn on \"Autostart\" in App info and set Battery saver to \"No restrictions\".",
+  "batteryHelpStepSamsung": "Samsung: Settings › Battery › Background usage limits: add Deen Sathi to \"Never sleeping apps\".",
+  "batteryHelpStepOther": "Oppo/Vivo/Realme: turn on \"Auto launch\" and \"Allow background activity\" in App info.",
+  "batteryHelpStepExact": "Keep Deen Sathi's \"Alarms & reminders\" permission on.",
+  "batteryHelpOpenApp": "Reminders are refreshed every time you open the app, so open it now and then."
 }

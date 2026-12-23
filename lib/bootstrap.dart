@@ -8,6 +8,17 @@ import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/khatm/data/khatm_providers.dart';
+import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
+import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
+import 'package:deensathi/features/prayer_times/data/repositories/prefs_prayer_user_settings_repository.dart';
+import 'package:deensathi/features/prayer_times/data/repositories/prefs_reminder_settings_repository.dart';
+import 'package:deensathi/features/quran/data/quran_providers.dart';
+import 'package:deensathi/features/quran/data/repositories/prefs_quran_prefs_repository.dart';
+import 'package:deensathi/features/tasbih/data/repositories/prefs_tasbih_repository.dart';
+import 'package:deensathi/features/tasbih/data/tasbih_providers.dart';
+import 'package:deensathi/features/tracker/data/repositories/prefs_tracker_repository.dart';
+import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -28,8 +39,16 @@ Future<void> bootstrap({
   // Small local data the first frame needs: saved settings (language,
   // district, onboarding done) and the bundled district list.
   final prefs = await SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(
-      allowList: PrefsSettingsRepository.keys,
+    cacheOptions: SharedPreferencesWithCacheOptions(
+      allowList: {
+        ...PrefsSettingsRepository.keys,
+        ...PrefsKhatmRepository.keys,
+        ...PrefsQuranPrefsRepository.keys,
+        ...PrefsPrayerUserSettingsRepository.keys,
+        ...PrefsReminderSettingsRepository.keys,
+        ...PrefsTrackerRepository.keys,
+        ...PrefsTasbihRepository.keys,
+      },
     ),
   );
   final districts =
@@ -59,6 +78,22 @@ Future<void> bootstrap({
           PrefsSettingsRepository(prefs),
         ),
         districtsProvider.overrideWithValue(districts),
+        khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
+        tasbihRepositoryProvider.overrideWithValue(
+          PrefsTasbihRepository(prefs),
+        ),
+        trackerRepositoryProvider.overrideWithValue(
+          PrefsTrackerRepository(prefs),
+        ),
+        prayerUserSettingsRepositoryProvider.overrideWithValue(
+          PrefsPrayerUserSettingsRepository(prefs),
+        ),
+        reminderSettingsRepositoryProvider.overrideWithValue(
+          PrefsReminderSettingsRepository(prefs),
+        ),
+        quranPrefsRepositoryProvider.overrideWithValue(
+          PrefsQuranPrefsRepository(prefs),
+        ),
         remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],
       child: const DeenSathiApp(),

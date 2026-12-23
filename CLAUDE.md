@@ -28,7 +28,7 @@ this file in the same pull request and add a line to the Decision log at the end
 | Staging application ID | `com.studio71.deensathi.staging` |
 | Dart package | `deensathi` (imports: `package:deensathi/...`) |
 | Firebase projects | staging `deen-sathi-staging`, prod `deen-sathi-35833` (display name "Deen Sathi") |
-| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid) |
+| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid; `AppUrls`) |
 | Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
 
 ### Key dates
@@ -97,7 +97,7 @@ mosque/community groups, recurring monthly khatm.
 | State | Riverpod (`Notifier`/`AsyncNotifier`, no code generation) |
 | Routing | go_router with `StatefulShellRoute` (5 tabs), path URLs on web |
 | HTTP | dio, wrapped by `ApiClient` (only used once a server exists) |
-| Local DB | drift (SQLite); `shared_preferences` for settings |
+| Local DB | Quran: bundled split JSON (no DB); drift (SQLite) when app data needs it; `shared_preferences` for settings |
 | Prayer times | `adhan_dart` (offline calculation) |
 | Notifications | `flutter_local_notifications` + `timezone` |
 | Qibla / widget | `flutter_qiblah`, `home_widget` |
@@ -172,7 +172,83 @@ interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
 `district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
 parameter; a test keeps it equal to the app's defaults. Feature switches exist
 but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
-tablet/desktop Home variants, district chip → Settings.
+tablet/desktop Home variants.
+
+More tab: tiles follow the feature switches (Zakat shows
+"শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
+the shared district picker with GPS; the Home district chip opens it),
+calculation (`/settings/prayer`: Karachi / MWL / Umm al-Qura / ISNA, Asr
+madhab, hand adjustments ±10 min for Fajr/Maghrib/Isha that add to the
+Remote Config district calibration), language. Sources (`/sources`): Tanzil,
+both Bangla translations and Saheeh with versions read from the bundled
+data, adhan_dart and district-data credits, privacy policy URL, Flutter's
+licence page. Links open in the browser through `LinkOpener`
+(`core/platform/links/`, url_launcher; https only).
+
+Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
+bookmark lists with search, a "continue reading" card, and a reader that
+builds only visible ayahs outward from the opening ayah, saves the top ayah
+as last read when scrolling stops, toggles translation, changes text size,
+switches between the three translations, and opens footnotes on demand
+(`<b>` rendered as bold, text otherwise untouched). Reading prefs live in
+shared_preferences. The Arabic uses the system font until Amiri is bundled.
+
+Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
+khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
+extra reading spreads over the remaining days (day 1 = 21 pages). The log is
+pages per calendar date in shared_preferences, on the device only. Juz start
+pages are a constant in `features/khatm/domain/quran_pages.dart` until the
+Quran build script provides Tanzil metadata. Switched-off features open
+`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
+
+Ramadan tracker (tab `/tracker`, switch `feature_tracker`): fast, five
+prayers, taraweeh and Quran reading as a daily checklist; a strip of the 30
+Ramadan days (days after today can't be chosen), progress for the chosen day
+and a fasting streak. Ticks are stored per calendar date in
+shared_preferences (`tracker.log`), on the device only. Before Ramadan the
+tab says when it starts.
+
+Duas (tab `/duas`, switch `feature_duas`): four sections (Ramadan,
+morning-evening, prayer, daily); the chosen dua in full (title, when to say
+it, Arabic, pronunciation, meaning, source, copy button) and the section's
+other duas below it. Content: `assets/data/duas.json` (16 duas, Bangla and
+English for every field) with `"reviewed": false` — **it must be reviewed by
+a knowledgeable person before release**, then set to true. No audio (after
+Eid); copy instead of share until a share package is approved.
+
+Tasbih (`/tasbih`, from More; switch `feature_tasbih`): Subhanallah /
+Alhamdulillah / Allahu Akbar, tap anywhere around the ring to count (light
+haptic), 33 per dhikr then "সম্পন্ন" (counting continues), reset per dhikr,
+and today's total (starts again each day). Stored in shared_preferences
+(`tasbih.state`), on the device only.
+
+Qibla (`/qibla`, from More; switch `feature_qibla`): great-circle bearing
+from the chosen district to the Kaaba (`features/qibla/domain/qibla.dart`,
+checked against London/New York/Dhaka reference values), compass dial with
+the Kaaba on the rim, angle, 8-point direction and distance. The heading
+comes from `CompassService` (`core/platform/compass/`): on Android/iOS
+flutter_qiblah's sensor check + its compass stream (heading only — the
+bearing never needs GPS), behind a `dart.library.io` conditional import
+because the package uses `dart:io`; on the web and devices without a
+magnetometer `NoCompassService`, so north stays at the top and the card
+explains how to turn. With a heading the dial turns, and a pill says
+"facing the Qibla" (±5°) or which way to turn.
+
+Reminders (Android/iOS only): `ReminderPlanner`
+(`features/prayer_times/domain/entities/reminder_plan.dart`) turns the next
+10 days of schedules into notifications — Sehri 30 min before it ends and
+Iftar 10 min before (fasting days only), and optionally each of the five
+prayers at its start. `reminderSyncProvider` (watched by the app root)
+replaces everything on the device whenever the plan, district or language
+changes, worded in the app language; at most 300 on Android and 60 on iOS.
+`MobileNotificationService` uses flutter_local_notifications with UTC
+`TZDateTime`s (absolute moments, no time-zone database), two channels
+(Sehri & Iftar high, prayers default), exact alarms when the user allows
+them (inexact otherwise), and the plugin's boot receiver to survive
+reboots. Settings › রিমাইন্ডার: three switches (turning one on asks for
+permission first), an exact-alarm notice with "Allow", and an Android
+battery-saver help screen (`/settings/battery`). Not yet tried on a real
+phone.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -219,15 +295,24 @@ to `main` and `dev`.
 
 - **Arabic:** Tanzil Uthmani text, CC BY 3.0. Use **verbatim**; credit and link
   tanzil.net.
-- **Bangla:** Dr. Abu Bakr Muhammad Zakaria, King Fahd Quran Printing Complex,
-  via **QuranEnc.com**. Conditions: no modification, credit publisher and
-  QuranEnc, show the version number, keep it updated, report errors to QuranEnc,
-  no inappropriate ads.
-- **English:** a QuranEnc translation (e.g. Saheeh International), same terms.
+- **Bangla (two, the user chooses):** Dr. Abu Bakr Muhammad Zakaria, King Fahd
+  Quran Printing Complex (`bengali_zakaria`, v1.1.1), and Rowwad Translation
+  Center (`bengali_rwwad`, v1.1.4), both via **QuranEnc.com**. Conditions: no
+  modification, credit publisher and QuranEnc, show the version number, keep it
+  updated, report errors to QuranEnc, no inappropriate ads.
+- **English:** Saheeh International (`english_saheeh`, v1.1.2, publisher Noor
+  International Center) via QuranEnc, same terms.
 - **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
   metadata. Bangla surah names written by us.
-- Build script merges everything into one bundled SQLite file (drift). Also
-  output one JSON file per surah for the web build.
+- Build script `tool/quran/build_quran.py` (Python standard library):
+  `fetch` downloads into `tool/quran/sources/`, `build` writes split JSON to
+  `assets/quran/` — `index.json`, `ar/NNN.json` (Arabic + juz/page/sajda),
+  `tr/<key>/NNN.json` (translation text), `fn/<key>/NNN.json` (footnotes,
+  loaded only when opened) — and `verify` (CI) checks counts and that every
+  text is byte-identical to the source. Same files on every platform; opening
+  Al-Baqarah loads ~280 KB (Zakaria's footnotes alone are 1 MB, so they stay
+  separate). Bangla surah names: `tool/quran/surah_names_bn.json` (ours;
+  review before release).
 - CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
 - **Never edit, trim or "fix" Quran or translation text in code.**
 - Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
@@ -242,8 +327,10 @@ content must be reviewed by a knowledgeable person before release.
 
 - Quran text: Tanzil Project · CC BY 3.0 · unchanged · tanzil.net
 - Bangla translation: Dr. Abu Bakr Muhammad Zakaria · King Fahd Complex ·
-  QuranEnc.com · version [X]
-- English translation: [name] · QuranEnc.com · version [X]
+  QuranEnc.com · version 1.1.1
+- Bangla translation: Rowwad Translation Center · QuranEnc.com · version 1.1.4
+- English translation: Saheeh International · Noor International Center ·
+  QuranEnc.com · version 1.1.2
 
 ---
 
@@ -601,3 +688,16 @@ moderation for Group Khatm.
 | 2026-11-29 | Hijri date = tabular calendar + `hijri_offset` (default −1 for Bangladesh: matches 1 Ramadan 19 Feb 2026 and Eid 21 Mar 2026); Ramadan start derived from it (default 9 Feb 2027) until Remote Config |
 | 2026-11-29 | Outside Ramadan the Home countdown shows the next prayer; in Ramadan, Sehri/Iftar |
 | 2026-11-29 | Remote Config parameter names fixed in `FlagKeys` + `firebase/remoteconfig.template.json`; invalid values fall back to defaults; a district offset entry with any invalid value is ignored whole; announced Ramadan start must be within 3 days of the calculated one |
+| 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |
+| 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
+| 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |
+| 2026-11-29 | Quran data = split JSON on every platform (no SQLite/drift for the Quran): least memory and load time; footnotes in separate files loaded on demand |
+| 2026-11-29 | Prayer-time settings: user method/madhab override and ±10 min hand adjustments (Fajr, Maghrib, Isha) on top of the remote district calibration |
+| 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |
+| 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |
+| 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |
+| 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |
+| 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |
+| 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |
+| 2026-11-30 | flutter_qiblah 3.2.0 (+ flutter_compass_v2 declared directly) for the live compass; its ACCESS_FINE_LOCATION is removed in the manifest (coarse only) |
+| 2026-11-30 | Reminders: flutter_local_notifications + timezone (UTC only); plan 10 days ahead and re-plan on every launch/change; SCHEDULE_EXACT_ALARM asked in Settings (not USE_EXACT_ALARM, which Play restricts); prayer reminder = plain notification, no adhan sound yet |
