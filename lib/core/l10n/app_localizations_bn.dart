@@ -971,4 +971,45 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get batteryHelpOpenApp =>
       'অ্যাপ খুললেই রিমাইন্ডার নতুন করে সাজানো হয়, তাই মাঝে মাঝে অ্যাপটি খুলুন।';
+
+  @override
+  String get lastNightsTitle => 'শেষ দশ রাত';
+
+  @override
+  String lastNightsTonight(String night) {
+    return 'আজ রমজানের $nightতম রাত';
+  }
+
+  @override
+  String get lastNightsOdd => 'বিজোড় রাত';
+
+  @override
+  String get lastNightsHint =>
+      'রমজানের শেষ দশকের বিজোড় রাতগুলোতে লাইলাতুল কদর তালাশ করুন। (সহিহ বুখারি ২০১৭)';
+
+  @override
+  String lastNightsNight(String night) {
+    return '$nightতম রাত';
+  }
+
+  @override
+  String get lastNightsDua => 'লাইলাতুল কদরের দোয়া';
+
+  @override
+  String widgetNext(String prayer) {
+    return 'পরবর্তী: $prayer';
+  }
+
+  @override
+  String widgetEvent(String name, String time) {
+    return '$name $time';
+  }
+
+  @override
+  String widgetPlaceDate(String place, String day, String month) {
+    return '$place · $day $month';
+  }
+
+  @override
+  String get widgetOpenApp => 'সময় হালনাগাদ করতে অ্যাপ খুলুন';
 }

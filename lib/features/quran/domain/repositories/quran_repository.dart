@@ -9,6 +9,9 @@ abstract interface class QuranRepository {
 
   Future<Result<SurahText>> surah(int id, {String? translationKey});
 
+  /// The first ayah on a mushaf page (1–604; clamped to that range).
+  Future<Result<AyahRef>> pageStart(int page);
+
   /// Footnotes per ayah (empty string = none) for one surah and translation.
   Future<Result<List<String>>> footnotes(int id, String translationKey);
 }

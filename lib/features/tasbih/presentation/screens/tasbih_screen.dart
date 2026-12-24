@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
@@ -15,7 +16,6 @@ import 'package:deensathi/features/tasbih/presentation/widgets/tasbih_counter.da
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// Digital tasbih: tap anywhere in the middle to count, with a light
 /// vibration; 33 per dhikr, and today's total.
@@ -58,7 +58,7 @@ class TasbihScreen extends ConsumerWidget {
                           children: [
                             AppIconButton.back(
                               semanticLabel: l10n.back,
-                              onPressed: context.pop,
+                              onPressed: context.goBack,
                             ),
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(child: AppText.title(l10n.moreTasbih)),

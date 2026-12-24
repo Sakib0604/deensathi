@@ -1,12 +1,16 @@
 import 'package:deensathi/app/router/route_paths.dart';
+import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
+import 'package:deensathi/core/utils/clock_provider.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/async_value_view.dart';
 import 'package:deensathi/features/home/presentation/controllers/home_controller.dart';
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
+import 'package:deensathi/features/home/presentation/widgets/home_layout.dart';
+import 'package:deensathi/features/home/presentation/widgets/last_nights_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/prayer_list_card.dart';
 import 'package:deensathi/features/khatm/presentation/widgets/khatm_home_card.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +24,12 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeControllerProvider);
-    final padding = AppSpacing.screen(MediaQuery.sizeOf(context).width);
+    final window = MediaQuery.sizeOf(context);
+    final layout = HomeLayout.of(
+      window,
+      textScale: MediaQuery.textScalerOf(context).scale(1),
+    );
+    final padding = AppSpacing.screen(window.width);
 
     return Scaffold(
       body: SafeArea(
@@ -30,40 +39,122 @@ class HomeScreen extends ConsumerWidget {
           data: (data) => Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppSizes.columnMaxWidth,
+              constraints: BoxConstraints(
+                maxWidth: layout == HomeLayout.wide
+                    ? AppSizes.contentMaxWidth
+                    : AppSizes.columnMaxWidth,
               ),
               child: ListView(
                 padding: EdgeInsets.all(padding),
-                children: [
-                  HomeHeader(data: data),
-                  const SizedBox(height: AppSpacing.md),
-                  CountdownCard(
-                    schedules: data.schedules,
-                    isRamadan: data.isRamadan,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppText.section(context.l10n.todaysPrayers),
-                      ),
-                      AppButton.text(
-                        label: context.l10n.fullTimetable,
-                        onPressed: () => context.push(RoutePaths.timetable),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.xxs),
-                  PrayerListCard(schedule: data.schedules.today),
-                  const SizedBox(height: AppSpacing.md),
-                  const KhatmHomeCard(),
-                ],
+                children: layout == HomeLayout.wide
+                    ? _wide(data)
+                    : _column(data, compact: layout == HomeLayout.compact),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+
+  List<Widget> _column(HomeData data, {required bool compact}) {
+    final gap = SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md);
+    return [
+      HomeHeader(data: data, compact: compact),
+      gap,
+      _Countdown(data: data, compact: compact),
+      _LastNights(data: data),
+      gap,
+      _TodaysPrayers(data: data),
+      gap,
+      const KhatmHomeCard(),
+    ];
+  }
+
+  List<Widget> _wide(HomeData data) => [
+    HomeHeader(data: data),
+    const SizedBox(height: AppSpacing.md),
+    Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Countdown(data: data),
+              _LastNights(data: data),
+              const SizedBox(height: AppSpacing.md),
+              const KhatmHomeCard(),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(child: _TodaysPrayers(data: data)),
+      ],
+    ),
+  ];
+}
+
+class _Countdown extends StatelessWidget {
+  const _Countdown({required this.data, this.compact = false});
+
+  final HomeData data;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => CountdownCard(
+    schedules: data.schedules,
+    isRamadan: data.isRamadan,
+    compact: compact,
+  );
+}
+
+/// Last 10 nights mode; takes no space on other days.
+class _LastNights extends ConsumerWidget {
+  const _LastNights({required this.data});
+
+  final HomeData data;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final enabled = ref.watch(
+      featureFlagsProvider.select((f) => f.last10Nights),
+    );
+    final night = ref.watch(
+      clockProvider.select(
+        (clock) => data.lastNightAt(clock.value ?? DateTime.now()),
+      ),
+    );
+    if (!enabled || night == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.md),
+      child: LastNightsCard(night: night),
+    );
+  }
+}
+
+class _TodaysPrayers extends StatelessWidget {
+  const _TodaysPrayers({required this.data});
+
+  final HomeData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: AppText.section(context.l10n.todaysPrayers)),
+            AppButton.text(
+              label: context.l10n.fullTimetable,
+              onPressed: () => context.push(RoutePaths.timetable),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        PrayerListCard(schedule: data.schedules.today),
+      ],
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:deensathi/core/calendar/calendar_providers.dart';
@@ -6,6 +7,7 @@ import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/geo_point.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/home_widget/home_widget_service.dart';
 import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
@@ -112,6 +114,21 @@ class FakeNotificationService implements NotificationService {
   Future<void> cancelAll() async => scheduled = const [];
 }
 
+class FakeHomeWidgetService implements HomeWidgetService {
+  FakeHomeWidgetService({this.isSupported = true});
+
+  @override
+  final bool isSupported;
+  final List<String> updates = [];
+
+  /// The last payload sent to the widgets, decoded.
+  Map<String, dynamic>? get last =>
+      updates.isEmpty ? null : jsonDecode(updates.last) as Map<String, dynamic>;
+
+  @override
+  Future<void> update(String payload) async => updates.add(payload);
+}
+
 class FakeDeviceLocationService implements DeviceLocationService {
   FakeDeviceLocationService(this.result);
 
@@ -136,6 +153,7 @@ Future<List<Override>> fixedDayOverrides(
   TasbihRepository? tasbih,
   ReminderSettingsRepository? reminders,
   NotificationService? notifications,
+  HomeWidgetService homeWidget = const NoHomeWidgetService(),
   bool remindersEnabled = false,
 }) async {
   final districts = await loadBundledDistricts();
@@ -161,6 +179,7 @@ Future<List<Override>> fixedDayOverrides(
     notificationServiceProvider.overrideWithValue(
       notifications ?? FakeNotificationService(isSupported: false),
     ),
+    homeWidgetServiceProvider.overrideWithValue(homeWidget),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(

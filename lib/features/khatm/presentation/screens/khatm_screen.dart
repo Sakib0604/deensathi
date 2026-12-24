@@ -1,3 +1,5 @@
+import 'package:deensathi/app/router/back_navigation.dart';
+import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
@@ -43,7 +45,7 @@ class KhatmScreen extends ConsumerWidget {
                   children: [
                     AppIconButton.back(
                       semanticLabel: l10n.back,
-                      onPressed: context.pop,
+                      onPressed: context.goBack,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
@@ -66,6 +68,8 @@ class KhatmScreen extends ConsumerWidget {
                     state: state,
                     onAdd: controller.addPage,
                     onRemove: controller.removePage,
+                    onRead: () =>
+                        context.push(RoutePaths.quranPage(state.plan.nextPage)),
                   )
                 else
                   AppCard(

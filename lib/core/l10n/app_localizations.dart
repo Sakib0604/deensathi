@@ -1723,6 +1723,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders are refreshed every time you open the app, so open it now and then.'**
   String get batteryHelpOpenApp;
+
+  /// No description provided for @lastNightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last ten nights'**
+  String get lastNightsTitle;
+
+  /// No description provided for @lastNightsTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight is night {night} of Ramadan'**
+  String lastNightsTonight(String night);
+
+  /// No description provided for @lastNightsOdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd night'**
+  String get lastNightsOdd;
+
+  /// No description provided for @lastNightsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for Laylatul Qadr in the odd nights of the last ten nights of Ramadan. (Sahih al-Bukhari 2017)'**
+  String get lastNightsHint;
+
+  /// No description provided for @lastNightsNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night {night}'**
+  String lastNightsNight(String night);
+
+  /// No description provided for @lastNightsDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua for Laylatul Qadr'**
+  String get lastNightsDua;
+
+  /// No description provided for @widgetNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {prayer}'**
+  String widgetNext(String prayer);
+
+  /// No description provided for @widgetEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {time}'**
+  String widgetEvent(String name, String time);
+
+  /// No description provided for @widgetPlaceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {day} {month}'**
+  String widgetPlaceDate(String place, String day, String month);
+
+  /// No description provided for @widgetOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to update the times'**
+  String get widgetOpenApp;
 }
 
 class _AppLocalizationsDelegate

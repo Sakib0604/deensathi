@@ -12,6 +12,9 @@ class AssetQuranRepository implements QuranRepository {
 
   static const String root = 'assets/quran';
 
+  /// Pages in the Madani mushaf.
+  static const int pageCount = 604;
+
   final Future<String> Function(String path) loadString;
   QuranIndex? _index;
 
@@ -120,6 +123,28 @@ class AssetQuranRepository implements QuranRepository {
     } on Object catch (e) {
       return Err(AppFailure(FailureType.unknown, message: 'Surah $id: $e'));
     }
+  }
+
+  @override
+  Future<Result<AyahRef>> pageStart(int page) async {
+    final QuranIndex quran;
+    switch (await index()) {
+      case Ok(:final value):
+        quran = value;
+      case Err(:final failure):
+        return Err(failure);
+    }
+    final target = page.clamp(1, pageCount);
+    final before = quran.surahBeforePage(target);
+    return (await surah(before.id)).fold(
+      onOk: (text) {
+        for (final ayah in text.ayahs) {
+          if (ayah.page >= target) return Ok(AyahRef(before.id, ayah.number));
+        }
+        return Ok(AyahRef(before.id + 1, 1));
+      },
+      onErr: Err.new,
+    );
   }
 
   @override

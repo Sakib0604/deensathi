@@ -8,6 +8,13 @@ final duasProvider = FutureProvider<List<Dua>>(
       (await ref.watch(duaRepositoryProvider).allDuas()).getOrThrow(),
 );
 
+/// One dua by id, or null if there is none.
+final duaByIdProvider = Provider.family<AsyncValue<Dua?>, String>(
+  (ref, id) => ref
+      .watch(duasProvider)
+      .whenData((all) => all.where((d) => d.id == id).firstOrNull),
+);
+
 /// The chosen tab, and the dua shown in full (null = the tab's first).
 class DuasSelection {
   const DuasSelection({this.category = DuaCategory.ramadan, this.duaId});

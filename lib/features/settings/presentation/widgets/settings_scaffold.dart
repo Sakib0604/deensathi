@@ -1,9 +1,9 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 /// Back button + title over a scrolling column (Settings pages).
 class SettingsScaffold extends StatelessWidget {
@@ -34,7 +34,7 @@ class SettingsScaffold extends StatelessWidget {
                   children: [
                     AppIconButton.back(
                       semanticLabel: context.l10n.back,
-                      onPressed: context.pop,
+                      onPressed: context.goBack,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(child: AppText.title(title)),

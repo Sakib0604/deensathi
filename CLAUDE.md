@@ -170,9 +170,20 @@ the Firebase source started in `bootstrap()` (fetch in the background; 1 min
 interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
 `ramadan_start_bd` (accepted only within 3 days of the calculated start) and
 `district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
-parameter; a test keeps it equal to the app's defaults. Feature switches exist
-but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
-tablet/desktop Home variants.
+parameter; a test keeps it equal to the app's defaults.
+
+Home layouts (`HomeLayout`, by window size only): compact on short phones
+(<700 high), one column on phones, two columns from 600 wide (wider when the
+system text is larger) up to 1160. The navigation rail becomes a 240-wide
+labelled sidebar from 1200.
+
+Last 10 nights mode (switch `feature_last10_nights`): from Maghrib on the 20th
+fast to Fajr on the 30th, Home shows a gold card with tonight's number
+(21–30), the odd nights and a button to the Laylatul Qadr dua (`/duas/:id`).
+The rule is `LastTenNights` in `core/calendar/`.
+
+Back buttons use `context.goBack()` (`app/router/back_navigation.dart`), which
+goes Home when nothing is behind the screen (deep link, browser refresh).
 
 More tab: tiles follow the feature switches (Zakat shows
 "শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
@@ -199,7 +210,9 @@ extra reading spreads over the remaining days (day 1 = 21 pages). The log is
 pages per calendar date in shared_preferences, on the device only. Juz start
 pages are a constant in `features/khatm/domain/quran_pages.dart` until the
 Quran build script provides Tanzil metadata. Switched-off features open
-`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
+`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে"). "Continue" opens the reader at
+the next page through `/quran/page/:page`, which resolves a mushaf page to its
+first ayah.
 
 Ramadan tracker (tab `/tracker`, switch `feature_tracker`): fast, five
 prayers, taraweeh and Quran reading as a daily checklist; a strip of the 30
@@ -249,6 +262,21 @@ reboots. Settings › রিমাইন্ডার: three switches (turning on
 permission first), an exact-alarm notice with "Allow", and an Android
 battery-saver help screen (`/settings/battery`). Not yet tried on a real
 phone.
+
+Android home-screen widgets (switch `feature_widget`): 2×2 countdown, 4×2
+countdown + today's five prayers, 4×1 next prayer + Iftar. `WidgetTimeline`
+(`features/prayer_times/domain/entities/widget_timeline.dart`) works out every
+change for the next 30 days (each prayer, Sehri end, Iftar, midnight; the same
+countdown rule as Home); `homeWidgetSyncProvider` (watched by the app root)
+words them in the app language and sends them as JSON through
+`HomeWidgetService` (`core/platform/home_widget/`, home_widget package, Android
+only). The Kotlin side (`android/.../widget/`) holds no prayer rule: it shows
+the step for now, counts down with a `Chronometer`, and sets its own alarm to
+refresh when the step ends (exact if the user allowed exact alarms, otherwise
+within 10 minutes; home_widget's scheduler can be an hour late then). After 30 days without opening the
+app it asks to open it. The countdown digits follow the phone's language, not
+the app's (a `Chronometer` limit); all other text follows the app.
+Widget colours are repeated in `res/values/colors.xml`.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -701,3 +729,5 @@ moderation for Group Khatm.
 | 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |
 | 2026-11-30 | flutter_qiblah 3.2.0 (+ flutter_compass_v2 declared directly) for the live compass; its ACCESS_FINE_LOCATION is removed in the manifest (coarse only) |
 | 2026-11-30 | Reminders: flutter_local_notifications + timezone (UTC only); plan 10 days ahead and re-plan on every launch/change; SCHEDULE_EXACT_ALARM asked in Settings (not USE_EXACT_ALARM, which Play restricts); prayer reminder = plain notification, no adhan sound yet |
+| 2026-12-24 | Last 10 nights: a night starts at Maghrib of the day before, so the mode starts at Maghrib on the 20th fast; by day it shows the coming night |
+| 2026-12-24 | home_widget 0.10 (approved) for the Android widgets: native layouts, all rules and wording prepared in Dart 30 days ahead; countdown = system `Chronometer` (no per-minute wake-ups); iOS deployment target 13 → 15 (home_widget needs 14, Firebase already needed 15) |

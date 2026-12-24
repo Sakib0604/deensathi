@@ -8,6 +8,7 @@ import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/duas/domain/entities/dua.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// One dua in full: title, when to say it, Arabic, pronunciation, meaning,
 /// source, and a copy button.
@@ -82,6 +83,18 @@ String duaCopyText(Dua dua, AppLocalizations l10n, {required bool bangla}) => [
   dua.meaning.of(bangla: bangla),
   l10n.duasSource(dua.source.of(bangla: bangla)),
 ].join('\n\n');
+
+/// Copies [dua] to the clipboard and says so.
+Future<void> copyDua(BuildContext context, Dua dua) async {
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  await Clipboard.setData(
+    ClipboardData(text: duaCopyText(dua, l10n, bangla: context.isBangla)),
+  );
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: AppText(l10n.duasCopied)));
+}
 
 class _Labelled extends StatelessWidget {
   const _Labelled({required this.label, required this.text});

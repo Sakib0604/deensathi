@@ -82,6 +82,12 @@ class QuranIndex {
 
   SurahInfo surah(int id) => surahs[id - 1];
 
+  /// The surah being read when [page] begins: the last one that started on
+  /// an earlier page. It may end exactly at the page break, in which case
+  /// the page opens with the next surah.
+  SurahInfo surahBeforePage(int page) =>
+      surahs.lastWhere((s) => s.startPage < page, orElse: () => surahs.first);
+
   TranslationInfo? translation(String key) {
     for (final t in translations) {
       if (t.key == key) return t;

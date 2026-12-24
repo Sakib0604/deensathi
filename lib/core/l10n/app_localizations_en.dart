@@ -973,4 +973,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get batteryHelpOpenApp =>
       'Reminders are refreshed every time you open the app, so open it now and then.';
+
+  @override
+  String get lastNightsTitle => 'The last ten nights';
+
+  @override
+  String lastNightsTonight(String night) {
+    return 'Tonight is night $night of Ramadan';
+  }
+
+  @override
+  String get lastNightsOdd => 'Odd night';
+
+  @override
+  String get lastNightsHint =>
+      'Look for Laylatul Qadr in the odd nights of the last ten nights of Ramadan. (Sahih al-Bukhari 2017)';
+
+  @override
+  String lastNightsNight(String night) {
+    return 'Night $night';
+  }
+
+  @override
+  String get lastNightsDua => 'Dua for Laylatul Qadr';
+
+  @override
+  String widgetNext(String prayer) {
+    return 'Next: $prayer';
+  }
+
+  @override
+  String widgetEvent(String name, String time) {
+    return '$name $time';
+  }
+
+  @override
+  String widgetPlaceDate(String place, String day, String month) {
+    return '$place · $day $month';
+  }
+
+  @override
+  String get widgetOpenApp => 'Open the app to update the times';
 }

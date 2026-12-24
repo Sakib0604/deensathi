@@ -71,6 +71,16 @@ final surahTextProvider = FutureProvider.autoDispose.family<SurahText, int>((
   return result.getOrThrow();
 });
 
+/// Where a mushaf page begins; Al-Fatiha if the data can't be read, so a
+/// link always opens the reader (which shows its own error).
+final quranPageStartProvider = FutureProvider.autoDispose.family<AyahRef, int>(
+  (ref, page) async =>
+      (await ref.watch(quranRepositoryProvider).pageStart(page)).fold(
+        onOk: (start) => start,
+        onErr: (_) => const AyahRef(1, 1),
+      ),
+);
+
 /// Footnotes of one surah in one translation, loaded only when asked for.
 final footnotesProvider = FutureProvider.autoDispose
     .family<List<String>, ({int surah, String key})>((ref, args) async {

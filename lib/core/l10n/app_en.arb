@@ -731,5 +731,59 @@
   "batteryHelpStepSamsung": "Samsung: Settings › Battery › Background usage limits: add Deen Sathi to \"Never sleeping apps\".",
   "batteryHelpStepOther": "Oppo/Vivo/Realme: turn on \"Auto launch\" and \"Allow background activity\" in App info.",
   "batteryHelpStepExact": "Keep Deen Sathi's \"Alarms & reminders\" permission on.",
-  "batteryHelpOpenApp": "Reminders are refreshed every time you open the app, so open it now and then."
+  "batteryHelpOpenApp": "Reminders are refreshed every time you open the app, so open it now and then.",
+  "lastNightsTitle": "The last ten nights",
+  "lastNightsTonight": "Tonight is night {night} of Ramadan",
+  "@lastNightsTonight": {
+    "placeholders": {
+      "night": {
+        "type": "String"
+      }
+    }
+  },
+  "lastNightsOdd": "Odd night",
+  "lastNightsHint": "Look for Laylatul Qadr in the odd nights of the last ten nights of Ramadan. (Sahih al-Bukhari 2017)",
+  "lastNightsNight": "Night {night}",
+  "@lastNightsNight": {
+    "placeholders": {
+      "night": {
+        "type": "String"
+      }
+    }
+  },
+  "lastNightsDua": "Dua for Laylatul Qadr",
+  "widgetNext": "Next: {prayer}",
+  "@widgetNext": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetEvent": "{name} {time}",
+  "@widgetEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetPlaceDate": "{place} · {day} {month}",
+  "@widgetPlaceDate": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetOpenApp": "Open the app to update the times"
 }
