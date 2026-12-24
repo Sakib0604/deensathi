@@ -87,10 +87,9 @@ class KhatmScreen extends ConsumerWidget {
                 KhatmProgressCard(state: state),
                 if (flags.groupKhatm) ...[
                   const SizedBox(height: AppSpacing.md),
-                  // TODO(week4): open the Group Khatm list.
                   AppCard(
                     tone: AppCardTone.soft,
-                    onTap: () {},
+                    onTap: () => context.push(RoutePaths.groups),
                     child: Row(
                       children: [
                         Expanded(

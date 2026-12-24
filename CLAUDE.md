@@ -278,16 +278,66 @@ app it asks to open it. The countdown digits follow the phone's language, not
 the app's (a `Chronometer` limit); all other text follows the app.
 Widget colours are repeated in `res/values/colors.xml`.
 
+Crash reports (Crashlytics, Android/iOS): `CrashReporter`
+(`core/platform/crash/`); `installCrashHandlers` in `bootstrap()` sends every
+uncaught error, `crashReportingSyncProvider` follows Settings › গোপনীয়তা
+(on by default; off also deletes unsent reports). Never attach a name,
+district, tracker or reading data. Prod debug builds never send. Before
+obfuscated releases, upload the Dart symbols (`firebase
+crashlytics:symbols:upload`).
+
+Push messages (FCM, Android only): `PushService` (`core/platform/push/`).
+Nothing is registered until onboarding is finished; then `pushSyncProvider`
+(`core/push/`) puts the phone on `bd` + its language topic at every launch.
+Android shows messages itself while the app is closed (channel
+`announcements`, set in the manifest); while it is open the app shows them
+through `NotificationService`. A `route` key in the message data (e.g.
+`/timetable`) opens that screen on tap; anything that isn't a screen of this
+app is ignored (`app/router/push_opener.dart`).
+
+Group Khatm (built, not tried on a real Firebase project yet; switch
+`feature_group_khatm` stays off): `/groups` (list, from More and the Khatm
+planner), `/groups/new`, `/groups/join` (paste a code), `/groups/:id` (progress,
+30-juz grid, my juz, members, invite code, owner's menu) and
+`/groups/:id/settings` (the new-group form again). Looking around creates no
+account: the name sheet (`ensureGroupProfile`) appears on the first create or
+join and signs in then. `groupProvider` is one live group; `GroupActions`
+(widgets) runs sheet → confirmation → `GroupActionsController`. Screen tests
+use `MemoryDocumentStore` with the real repository. Messages at the bottom go
+through `showMessage` (`core/widgets/app_message.dart`), the clipboard through
+`AppClipboard` (browsers may refuse it). The rules in Dart (`features/group_khatm/domain/`: limits, who may
+claim/release/finish a juz, successor, even split, invite codes, deadlines)
+and `firebase/firestore.rules`, tested by `firebase/test/run.sh` on the local
+emulator (no npm packages; also a CI job). `GroupKhatmRepository` →
+`FirestoreGroupKhatmRepository`; every write is built in
+`data/group_writes.dart`, and `group_rules_emulator_test.dart` sends them
+through the real rules. Firestore sits behind `DocumentStore`
+(`core/firestore/`): a commit needs the server (no offline queue), a read
+falls back to the phone's copy. A refused change is tried once more with the
+newest group, then reported as `conflict`. Sign-in is anonymous
+(`core/auth/`) and happens only when a user first uses an online feature.
+Reporting (`showReportSheet`, one of four reasons, no free text): a member by
+tapping them, the group from its menu (not by its owner); blocked users can't,
+and a second report about the same thing is refused. Reports land in
+`reports/`; until the admin panel exists they can only be read in the Firebase
+console. Still to do before switching it on: hiding a member, invite links,
+the privacy policy. The rules
+aren't deployed. How writes work: create, join, new code and delete
+are batches; removing a member must also replace the invite code; an even
+split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
+whose taker has left counts as free. A refused write may report "maximum of
+1000 expressions": the emulator says that while explaining a refusal.
+
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
-for offsets and FCM topics) and `core/settings/` (`AppSettings` in
-shared_preferences: language, district, reminders, onboarded). Both are loaded
+for offsets) and `core/settings/` (`AppSettings` in
+shared_preferences: language, district, reminders, onboarded, crash reports). Both are loaded
 in `bootstrap()` before the first frame.
 
 Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
 the flavor's `firebase_options_<flavor>.dart`; Android reads
-`android/app/src/<flavor>/google-services.json`. Remote Config is in use;
-Crashlytics and FCM are not yet. To regenerate, run `flutterfire configure`
+`android/app/src/<flavor>/google-services.json`. Remote Config,
+Crashlytics and FCM are in use. To regenerate, run `flutterfire configure`
 with the project IDs from section 1.
 
 Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
@@ -373,7 +423,7 @@ and JSON files are committed (public IDs); service account keys never are.
 |---|---|---|
 | Week 2 | Crashlytics | Both projects |
 | Week 2 | Remote Config | Parameters in section 9 |
-| Week 2 | FCM | Topics: `bd`, `district-<name>`, `lang-bn`, `lang-en` (subscribed on device; no location on the server) |
+| Week 2 | FCM | Topics: `bd`, `lang-bn`, `lang-en` (subscribed on device; no district topic, so the server never learns the district) |
 | Week 3 | Auth | Anonymous + Google; add SHA-1/SHA-256 (debug for staging, Play signing for prod) |
 | Week 3 | App Check | Play Integrity (Android), reCAPTCHA **v3** (web). Monitor mode, enforce in week 8 |
 | Week 3 | Hosting | Privacy policy, account-deletion page; admin panel in week 6 |
@@ -420,13 +470,16 @@ Rule: whoever creates a prayer-time draft can never approve it.
 ### Firestore model
 
 ```
-users/{uid}                     displayName, provider, blocked, groupIds (≤10), syncEnabled
+users/{uid}                     displayName, provider, blocked, groupIds (≤10),
+                                ownedGroupIds (≤5), syncEnabled
 users/{uid}/tracker/{yyyy-mm}   one doc per month, only if sync is on
 groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers, status,
-                                members: {uid: {name, joinedAt}},
+                                round, inviteCode, createdAt, lastJuz (the juz a write changes),
+                                members: {uid: {name, joinedAt, invite: code used}},
                                 juz: {"1": {uid, status: claimed|done, at}, ...}, doneCount
 inviteCodes/{code}              groupId   (get by exact code only; listing denied)
 reports/{reportId}              target, reason, reporterUid, createdAt, status
+                                (id = reporter_group_target: one report each)
 config/flags                    online feature switches mirrored here so rules can read them
 admin/drafts, admin/pushQueue, admin/audit   staff only
 ```
@@ -435,7 +488,9 @@ admin/drafts, admin/pushQueue, admin/audit   staff only
 - Invite codes: long and random (≥128 bits).
 - Security rules: members write only their own juz and member entry; only the
   owner changes settings; `ownerUid` changes only via handover; writes to an
-  online feature are denied when `config/flags` has it off.
+  online feature are denied when `config/flags` has it off. Leaving a group,
+  deleting an own group and deleting the account always work (a blocked
+  user's account is deleted by a job).
 - Every rule has an emulator test in CI.
 - App shows cached group data when a read fails (offline or quota exceeded).
 
@@ -731,3 +786,10 @@ moderation for Group Khatm.
 | 2026-11-30 | Reminders: flutter_local_notifications + timezone (UTC only); plan 10 days ahead and re-plan on every launch/change; SCHEDULE_EXACT_ALARM asked in Settings (not USE_EXACT_ALARM, which Play restricts); prayer reminder = plain notification, no adhan sound yet |
 | 2026-12-24 | Last 10 nights: a night starts at Maghrib of the day before, so the mode starts at Maghrib on the 20th fast; by day it shows the coming night |
 | 2026-12-24 | home_widget 0.10 (approved) for the Android widgets: native layouts, all rules and wording prepared in Dart 30 days ahead; countdown = system `Chronometer` (no per-minute wake-ups); iOS deployment target 13 → 15 (home_widget needs 14, Firebase already needed 15) |
+| 2026-12-24 | Push topics are `bd`, `lang-bn`, `lang-en` only: a `district-<name>` topic would tell Google the user's district |
+| 2026-12-24 | Crash reports on by default with an off switch in Settings; the privacy policy and Play Data safety form must mention Crashlytics and FCM |
+| 2026-12-24 | firebase_crashlytics 6.0.1 and firebase_messaging 17.0.1 pinned exactly: later versions need Flutter 3.44 (CI uses 3.38.6) |
+| 2026-12-24 | Group Khatm rules need extra fields: `ownedGroupIds`, `inviteCode`, `members.*.invite`, `round`, `lastJuz`; a member entry must carry the current invite code, and removing a member replaces the code, so they can't rejoin with the old link |
+| 2026-12-24 | Rule tests use Node's test runner and the emulator's REST API (no npm packages) |
+| 2026-12-24 | firebase_auth 7.0.1 and cloud_firestore 7.1.0 pinned (last versions for Flutter 3.38.6); group changes never queue offline, so nobody thinks they hold a juz the server later refuses |
+| 2026-12-24 | Kotlin Gradle plugin 2.2.20 → 2.3.21: firebase_auth's Android library is built with Kotlin 2.4, which 2.2 can't read |

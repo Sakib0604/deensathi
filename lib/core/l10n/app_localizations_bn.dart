@@ -1012,4 +1012,430 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get widgetOpenApp => 'সময় হালনাগাদ করতে অ্যাপ খুলুন';
+
+  @override
+  String get announcementChannel => 'ঘোষণা';
+
+  @override
+  String get settingsPrivacySection => 'গোপনীয়তা';
+
+  @override
+  String get settingsCrashReports => 'ক্র্যাশ রিপোর্ট পাঠান';
+
+  @override
+  String get settingsCrashReportsSub =>
+      'অ্যাপ বন্ধ হয়ে গেলে কারণ খুঁজে ঠিক করতে সাহায্য করে। আপনার এলাকা, ট্র্যাকার বা কুরআন পড়ার তথ্য এতে থাকে না।';
+
+  @override
+  String get cancel => 'বাতিল';
+
+  @override
+  String get errorNotAllowed =>
+      'এখন এটা করা যাচ্ছে না। গ্রুপটি দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get groupSubtitle => 'একসাথে ৩০ পারা';
+
+  @override
+  String groupMembers(int count, String number) {
+    return '$number জন সদস্য';
+  }
+
+  @override
+  String groupDaysLeft(int count, String number) {
+    return 'আর $number দিন';
+  }
+
+  @override
+  String get groupLastDay => 'আজ শেষ দিন';
+
+  @override
+  String get groupOverdue => 'সময় শেষ';
+
+  @override
+  String get groupCompletedPill => 'সম্পূর্ণ';
+
+  @override
+  String get groupArchivedPill => 'আর্কাইভ';
+
+  @override
+  String get groupPrivacy =>
+      'গ্রুপ শুধু আমন্ত্রণে খোলে। কোড ছাড়া কেউ খুঁজে পাবে না।';
+
+  @override
+  String get groupEmptyTitle => 'একসাথে কুরআন খতম করুন';
+
+  @override
+  String get groupEmptyBody =>
+      'পরিবার বা বন্ধুদের সাথে ৩০ পারা ভাগ করে নিন। যার যার অংশ পড়বেন, অগ্রগতি সবাই মিলে দেখবেন।';
+
+  @override
+  String get groupNew => 'নতুন গ্রুপ বানান';
+
+  @override
+  String get groupJoinWithCode => 'কোড দিয়ে যোগ দিন';
+
+  @override
+  String get groupYourName => 'গ্রুপে আপনার নাম';
+
+  @override
+  String get groupBlocked =>
+      'আপনি এখন গ্রুপ বানাতে বা যোগ দিতে পারবেন না। যেসব গ্রুপে আছেন, সেগুলো ছাড়তে পারবেন।';
+
+  @override
+  String get groupGone => 'এই গ্রুপটি আপনার জন্য আর খোলা নেই।';
+
+  @override
+  String get groupForget => 'তালিকা থেকে সরান';
+
+  @override
+  String get groupNameSheetTitle => 'গ্রুপে আপনাকে কী নামে দেখাবে?';
+
+  @override
+  String get groupDisplayName => 'দেখানো নাম';
+
+  @override
+  String get groupDisplayNameHint => 'যেমন: রাফি';
+
+  @override
+  String get groupDisplayNameHelper => 'শুধু আপনার গ্রুপের সদস্যরা দেখবে।';
+
+  @override
+  String get groupPhoneOnly =>
+      'ইমেইল বা ফোন নম্বর লাগবে না। গ্রুপগুলো এই ফোনের সাথে যুক্ত: অ্যাপ মুছে ফেললে আর ঢুকতে পারবেন না।';
+
+  @override
+  String groupNameInvalid(String max) {
+    return 'সর্বোচ্চ $max অক্ষরের একটি নাম লিখুন।';
+  }
+
+  @override
+  String get groupContinue => 'এগিয়ে যান';
+
+  @override
+  String get groupName => 'গ্রুপের নাম';
+
+  @override
+  String get groupNameHint => 'যেমন: আমাদের পরিবার';
+
+  @override
+  String get groupSplitTitle => 'পারা ভাগ';
+
+  @override
+  String get groupSplitChoose => 'সদস্যরা বেছে নেবে';
+
+  @override
+  String get groupSplitChooseSub => 'যার যে পারা ইচ্ছা, সে নেবে';
+
+  @override
+  String get groupSplitEven => 'সমান ভাগ';
+
+  @override
+  String get groupSplitEvenSub => 'সবাই যোগ দিলে আপনি ভাগ করে দেবেন';
+
+  @override
+  String get groupDeadlineTitle => 'শেষ করার সময়';
+
+  @override
+  String get groupDeadlineTen => '১০ দিন';
+
+  @override
+  String get groupDeadlineTwenty => '২০ দিন';
+
+  @override
+  String get groupDeadlineRamadan => 'রমজানের মধ্যে';
+
+  @override
+  String get groupDeadlineKeep => 'এখনকার তারিখই থাকুক';
+
+  @override
+  String groupUntil(String date) {
+    return '$date পর্যন্ত';
+  }
+
+  @override
+  String get groupMaxMembers => 'সর্বোচ্চ সদস্য';
+
+  @override
+  String get groupCreate => 'গ্রুপ বানান';
+
+  @override
+  String get groupSettings => 'গ্রুপের সেটিংস';
+
+  @override
+  String get groupJoinTitle => 'গ্রুপে যোগ দিন';
+
+  @override
+  String get groupJoinBody =>
+      'গ্রুপের কারও কাছ থেকে আমন্ত্রণ কোড নিয়ে এখানে পেস্ট করুন।';
+
+  @override
+  String get groupInviteCode => 'আমন্ত্রণ কোড';
+
+  @override
+  String get groupPaste => 'পেস্ট করুন';
+
+  @override
+  String get groupJoin => 'যোগ দিন';
+
+  @override
+  String get groupCodeWrong =>
+      'এই কোডটি কাজ করছে না। হয়তো বদলে গেছে, নতুন কোডটি চেয়ে নিন।';
+
+  @override
+  String get groupFullOrClosed =>
+      'যোগ দেওয়া যাচ্ছে না: গ্রুপটি ভরে গেছে বা বন্ধ।';
+
+  @override
+  String groupLimitReached(String groups, String owned) {
+    return 'আপনি সীমায় পৌঁছে গেছেন: মোট $groupsটি গ্রুপ, নিজের $ownedটি।';
+  }
+
+  @override
+  String get groupConflict =>
+      'এর মধ্যে গ্রুপে পরিবর্তন হয়েছে। এখন সর্বশেষ অবস্থা দেখছেন।';
+
+  @override
+  String get groupProgress => 'গ্রুপের অগ্রগতি';
+
+  @override
+  String groupJuzDone(String done, String total) {
+    return '$done / $total পারা সম্পন্ন';
+  }
+
+  @override
+  String groupRound(String number) {
+    return 'খতম $number';
+  }
+
+  @override
+  String get groupLegendDone => 'সম্পন্ন';
+
+  @override
+  String get groupLegendMine => 'আমার';
+
+  @override
+  String get groupLegendTaken => 'নেওয়া';
+
+  @override
+  String get groupLegendFree => 'খালি';
+
+  @override
+  String get groupMe => 'আমি';
+
+  @override
+  String groupJuz(String number) {
+    return 'পারা $number';
+  }
+
+  @override
+  String groupJuzLabel(String number, String state) {
+    return 'পারা $number, $state';
+  }
+
+  @override
+  String groupJuzTakenBy(String name) {
+    return '$name পড়ছেন';
+  }
+
+  @override
+  String groupJuzDoneBy(String name) {
+    return '$name পড়েছেন';
+  }
+
+  @override
+  String get groupJuzMine => 'এটি আপনার পড়ার পারা';
+
+  @override
+  String get groupJuzMineDone => 'আপনি পড়েছেন';
+
+  @override
+  String get groupJuzFree => 'এখনো কেউ নেয়নি';
+
+  @override
+  String get groupTake => 'আমি পড়ব';
+
+  @override
+  String get groupMarkDone => 'পড়া শেষ';
+
+  @override
+  String get groupUndoDone => 'এখনো পড়া হয়নি';
+
+  @override
+  String get groupRelease => 'পারাটি ছেড়ে দিন';
+
+  @override
+  String get groupReleaseOther => 'ফিরিয়ে নিন';
+
+  @override
+  String get groupAssign => 'কোনো সদস্যকে দিন';
+
+  @override
+  String groupAssignTitle(String number) {
+    return 'পারা $number কে পড়বেন?';
+  }
+
+  @override
+  String groupYourJuz(String list) {
+    return 'আপনার পারা: $list';
+  }
+
+  @override
+  String get groupYourJuzSub => 'একটি পড়া শেষ হলে জানান';
+
+  @override
+  String groupFinishJuz(String number) {
+    return 'পারা $number শেষ';
+  }
+
+  @override
+  String get groupPickHint => 'খালি পারায় চাপ দিয়ে বেছে নিন';
+
+  @override
+  String get groupMembersTitle => 'সদস্য';
+
+  @override
+  String groupMemberStats(String done, String total) {
+    return '$total পারার মধ্যে $done পারা পড়েছেন';
+  }
+
+  @override
+  String get groupMemberNoJuz => 'এখনো কোনো পারা নেই';
+
+  @override
+  String get groupOwner => 'পরিচালক';
+
+  @override
+  String get groupInvite => 'আমন্ত্রণ';
+
+  @override
+  String get groupInviteBody =>
+      'যাদের গ্রুপে চান, তাদের এই কোড পাঠান। কোড থাকলে যে কেউ যোগ দিতে পারবে।';
+
+  @override
+  String get groupCopyCode => 'কোড কপি করুন';
+
+  @override
+  String get groupCodeCopied => 'কোড কপি হয়েছে';
+
+  @override
+  String get groupNewCode => 'নতুন কোড বানান';
+
+  @override
+  String get groupNewCodeBody =>
+      'পুরনো কোড আর কাজ করবে না। সদস্যরা গ্রুপেই থাকবেন।';
+
+  @override
+  String get groupNewCodeDone => 'নতুন কোড তৈরি';
+
+  @override
+  String get groupMore => 'আরও অপশন';
+
+  @override
+  String get groupSplitNow => 'এখন সমান ভাগ করুন';
+
+  @override
+  String groupSplitNowBody(String number) {
+    return 'যেসব পারা এখনো পড়া হয়নি, সেগুলো $number জন সদস্যের মধ্যে নতুন করে ভাগ হবে।';
+  }
+
+  @override
+  String get groupSplitCard => 'সবাই যোগ দিয়েছেন? পারা ভাগ করে দিন।';
+
+  @override
+  String get groupLeave => 'গ্রুপ ছাড়ুন';
+
+  @override
+  String get groupLeaveBody =>
+      'আপনার না-পড়া পারাগুলো খালি হয়ে যাবে। যা পড়েছেন, তা থাকবে।';
+
+  @override
+  String groupLeaveOwnerBody(String name) {
+    return 'আপনার না-পড়া পারাগুলো খালি হবে, আর $name পরিচালক হবেন।';
+  }
+
+  @override
+  String get groupLeaveLastBody => 'আপনি একমাত্র সদস্য, তাই গ্রুপটি মুছে যাবে।';
+
+  @override
+  String get groupDelete => 'গ্রুপ মুছুন';
+
+  @override
+  String get groupDeleteBody =>
+      'গ্রুপ ও তার অগ্রগতি সবার জন্য মুছে যাবে। এটি আর ফেরানো যাবে না।';
+
+  @override
+  String get groupHandOver => 'পরিচালক বানান';
+
+  @override
+  String groupHandOverBody(String name) {
+    return '$name পরিচালক হবেন, আপনি সদস্য হিসেবে থাকবেন।';
+  }
+
+  @override
+  String get groupRemove => 'গ্রুপ থেকে বাদ দিন';
+
+  @override
+  String groupRemoveBody(String name) {
+    return '$name-এর না-পড়া পারাগুলো খালি হবে। আমন্ত্রণ কোডও বদলে যাবে, আগে পাঠানো কোড আর কাজ করবে না।';
+  }
+
+  @override
+  String get groupCompleteTitle => 'আলহামদুলিল্লাহ, খতম সম্পন্ন হয়েছে';
+
+  @override
+  String get groupCompleteBody => '৩০ পারাই পড়া হয়েছে।';
+
+  @override
+  String get groupNextRound => 'আরেকটি খতম শুরু করুন';
+
+  @override
+  String get groupArchivedNotice =>
+      'গ্রুপটি আর্কাইভ করা হয়েছে। দেখা যাবে, বদলানো যাবে না।';
+
+  @override
+  String get moreFooterOnline => 'বিজ্ঞাপনমুক্ত · শুধু গ্রুপ খতম অনলাইনে যায়';
+
+  @override
+  String get copyFailed => 'কপি করা গেল না। লেখাটি চেপে ধরে কপি করুন।';
+
+  @override
+  String get pasteFailed => 'পেস্ট করা গেল না। ঘরটি চেপে ধরে পেস্ট করুন।';
+
+  @override
+  String get groupReport => 'রিপোর্ট করুন';
+
+  @override
+  String get groupReportGroup => 'গ্রুপ রিপোর্ট করুন';
+
+  @override
+  String groupReportTitle(String name) {
+    return '$name সম্পর্কে রিপোর্ট';
+  }
+
+  @override
+  String get groupReportBody =>
+      'কী সমস্যা? দ্বীন সাথী টিম আপনার রিপোর্ট দেখবে। কে রিপোর্ট করেছে, তা গ্রুপকে জানানো হয় না।';
+
+  @override
+  String get groupReportName => 'আপত্তিকর নাম';
+
+  @override
+  String get groupReportBehaviour => 'খারাপ আচরণ';
+
+  @override
+  String get groupReportSpam => 'স্প্যাম বা বিজ্ঞাপন';
+
+  @override
+  String get groupReportOther => 'অন্য কিছু';
+
+  @override
+  String get groupReportSend => 'রিপোর্ট পাঠান';
+
+  @override
+  String get groupReportDone => 'রিপোর্ট পাঠানো হয়েছে। ধন্যবাদ।';
+
+  @override
+  String get groupReportRefused =>
+      'রিপোর্ট পাঠানো যায়নি। হয়তো আগেই রিপোর্ট করেছেন; একবারই যথেষ্ট।';
 }

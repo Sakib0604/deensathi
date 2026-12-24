@@ -3,6 +3,10 @@ import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/duas/presentation/screens/dua_detail_screen.dart';
 import 'package:deensathi/features/duas/presentation/screens/duas_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_detail_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_form_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_join_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_list_screen.dart';
 import 'package:deensathi/features/home/presentation/screens/home_screen.dart';
 import 'package:deensathi/features/khatm/presentation/screens/khatm_screen.dart';
 import 'package:deensathi/features/more/presentation/screens/more_screen.dart';
@@ -169,6 +173,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.qibla,
                 builder: (context, state) => const QiblaScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groups,
+                builder: (context, state) => const GroupListScreen(),
+              ),
+              // Fixed paths come before the pattern that would match them.
+              GoRoute(
+                path: RoutePaths.groupNew,
+                builder: (context, state) => const GroupFormScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groupJoin,
+                builder: (context, state) => const GroupJoinScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groupPattern,
+                builder: (context, state) =>
+                    GroupDetailScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: RoutePaths.groupSettingsPattern,
+                builder: (context, state) =>
+                    GroupFormScreen(groupId: state.pathParameters['id']),
               ),
             ],
           ),

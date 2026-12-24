@@ -60,12 +60,32 @@ abstract interface class NotificationService {
   Future<bool> requestExactAlarms();
 
   /// Cancels every scheduled reminder and schedules [reminders] instead.
+  /// Notifications already showing stay.
   Future<void> replaceAll(
     List<ScheduledReminder> reminders, {
     required ReminderChannelNames channels,
   });
 
   Future<void> cancelAll();
+
+  /// Creates (or renames) the channel push announcements use, which must
+  /// exist before Android shows one while the app is closed.
+  Future<void> prepareAnnouncements({required String channelName});
+
+  /// Shows an announcement now; [route] comes back when it is tapped.
+  Future<void> showAnnouncement({
+    required int id,
+    required String title,
+    required String body,
+    required String channelName,
+    String? route,
+  });
+
+  /// Routes of announcements tapped while the app is running.
+  Stream<String> get announcementTaps;
+
+  /// The route of the announcement whose tap started the app, if any.
+  Future<String?> launchAnnouncement();
 }
 
 final notificationServiceProvider = Provider<NotificationService>(

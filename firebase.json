@@ -35,5 +35,17 @@
   },
   "remoteconfig": {
     "template": "firebase/remoteconfig.template.json"
+  },
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8181
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
   }
 }

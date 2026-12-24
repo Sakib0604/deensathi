@@ -6,6 +6,8 @@ import 'package:deensathi/core/config/firebase_remote_config_source.dart';
 import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/crash/crash_reporter.dart';
+import 'package:deensathi/core/platform/crash/crash_reporting.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
@@ -35,6 +37,8 @@ Future<void> bootstrap({
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy(); // clean web URLs like /join/ABC123 (no-op on mobile)
   await Firebase.initializeApp(options: firebaseOptions);
+  final crashReporter = platformCrashReporter();
+  installCrashHandlers(crashReporter);
 
   // Small local data the first frame needs: saved settings (language,
   // district, onboarding done) and the bundled district list.
@@ -74,6 +78,7 @@ Future<void> bootstrap({
     ProviderScope(
       overrides: [
         appConfigProvider.overrideWithValue(config),
+        crashReporterProvider.overrideWithValue(crashReporter),
         settingsRepositoryProvider.overrideWithValue(
           PrefsSettingsRepository(prefs),
         ),

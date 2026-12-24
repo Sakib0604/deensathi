@@ -81,6 +81,9 @@ abstract final class AppSizes {
   /// One day in a 30-day grid.
   static const double dayCell = 22;
 
+  /// One juz in the Group Khatm grid (at normal text size).
+  static const double juzCell = 56;
+
   /// One night in the last-ten-nights strip.
   static const double nightCell = 32;
 

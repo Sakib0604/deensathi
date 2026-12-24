@@ -785,5 +785,286 @@
       }
     }
   },
-  "widgetOpenApp": "Open the app to update the times"
+  "widgetOpenApp": "Open the app to update the times",
+  "announcementChannel": "Announcements",
+  "settingsPrivacySection": "Privacy",
+  "settingsCrashReports": "Send crash reports",
+  "settingsCrashReportsSub": "Helps us find and fix crashes. Your district, tracker and Quran reading aren't included.",
+  "cancel": "Cancel",
+  "errorNotAllowed": "This isn't allowed now. Check the group and try again.",
+  "groupSubtitle": "30 juz, read together",
+  "groupMembers": "{count, plural, =1{1 member} other{{number} members}}",
+  "@groupMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupDaysLeft": "{count, plural, =1{1 day left} other{{number} days left}}",
+  "@groupDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupLastDay": "Last day today",
+  "groupOverdue": "Time is up",
+  "groupCompletedPill": "Complete",
+  "groupArchivedPill": "Archived",
+  "groupPrivacy": "Groups open by invitation only. Nobody can find one without its code.",
+  "groupEmptyTitle": "Finish the Quran together",
+  "groupEmptyBody": "Share the 30 juz with family or friends. Everyone reads their part, and you see the progress together.",
+  "groupNew": "Create a group",
+  "groupJoinWithCode": "Join with a code",
+  "groupYourName": "Your name in groups",
+  "groupBlocked": "You can't create or join groups now. You can still leave the ones you are in.",
+  "groupGone": "This group is no longer available to you.",
+  "groupForget": "Remove from my list",
+  "groupNameSheetTitle": "What should the group call you?",
+  "groupDisplayName": "Display name",
+  "groupDisplayNameHint": "For example: Rafi",
+  "groupDisplayNameHelper": "Only members of your groups see it.",
+  "groupPhoneOnly": "No email or phone number needed. Your groups are tied to this phone: if you delete the app, you lose access to them.",
+  "groupNameInvalid": "Write a name of up to {max} characters.",
+  "@groupNameInvalid": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "groupContinue": "Continue",
+  "groupName": "Group name",
+  "groupNameHint": "For example: Our family",
+  "groupSplitTitle": "Sharing the juz",
+  "groupSplitChoose": "Members choose",
+  "groupSplitChooseSub": "Everyone takes the juz they want",
+  "groupSplitEven": "Split evenly",
+  "groupSplitEvenSub": "You share them out once everyone has joined",
+  "groupDeadlineTitle": "Finish within",
+  "groupDeadlineTen": "10 days",
+  "groupDeadlineTwenty": "20 days",
+  "groupDeadlineRamadan": "Within Ramadan",
+  "groupDeadlineKeep": "Keep the current date",
+  "groupUntil": "Until {date}",
+  "@groupUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMaxMembers": "Most members",
+  "groupCreate": "Create group",
+  "groupSettings": "Group settings",
+  "groupJoinTitle": "Join a group",
+  "groupJoinBody": "Ask someone in the group for its invite code, then paste it here.",
+  "groupInviteCode": "Invite code",
+  "groupPaste": "Paste",
+  "groupJoin": "Join",
+  "groupCodeWrong": "This code doesn't work. It may have been replaced; ask for the newest one.",
+  "groupFullOrClosed": "You can't join: the group is full or closed.",
+  "groupLimitReached": "You have reached the limit: {groups} groups, {owned} of them your own.",
+  "@groupLimitReached": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      },
+      "owned": {
+        "type": "String"
+      }
+    }
+  },
+  "groupConflict": "The group has changed since. Here is the newest state.",
+  "groupProgress": "Group progress",
+  "groupJuzDone": "{done} / {total} juz done",
+  "@groupJuzDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRound": "Khatm {number}",
+  "@groupRound": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupLegendDone": "Done",
+  "groupLegendMine": "Mine",
+  "groupLegendTaken": "Taken",
+  "groupLegendFree": "Free",
+  "groupMe": "Me",
+  "groupJuz": "Juz {number}",
+  "@groupJuz": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJuzLabel": "Juz {number}, {state}",
+  "@groupJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJuzTakenBy": "{name} is reading it",
+  "@groupJuzTakenBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJuzDoneBy": "{name} has read it",
+  "@groupJuzDoneBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupJuzMine": "It's yours to read",
+  "groupJuzMineDone": "You have read it",
+  "groupJuzFree": "Nobody has taken it yet",
+  "groupTake": "I'll read it",
+  "groupMarkDone": "Mark as read",
+  "groupUndoDone": "Not read yet",
+  "groupRelease": "Give it back",
+  "groupReleaseOther": "Take it back",
+  "groupAssign": "Give to a member",
+  "groupAssignTitle": "Who reads juz {number}?",
+  "@groupAssignTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupYourJuz": "Your juz: {list}",
+  "@groupYourJuz": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "groupYourJuzSub": "Tell the group when you finish one",
+  "groupFinishJuz": "Juz {number} read",
+  "@groupFinishJuz": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPickHint": "Tap a free juz to take it",
+  "groupMembersTitle": "Members",
+  "groupMemberStats": "{done} of {total} juz read",
+  "@groupMemberStats": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMemberNoJuz": "No juz yet",
+  "groupOwner": "Owner",
+  "groupInvite": "Invite",
+  "groupInviteBody": "Send this code to the people you want in the group. Anyone who has it can join.",
+  "groupCopyCode": "Copy code",
+  "groupCodeCopied": "Code copied",
+  "groupNewCode": "Make a new code",
+  "groupNewCodeBody": "The old code stops working. Members stay in the group.",
+  "groupNewCodeDone": "New code ready",
+  "groupMore": "More options",
+  "groupSplitNow": "Split evenly now",
+  "groupSplitNowBody": "The juz not read yet are shared out again among {number} members.",
+  "@groupSplitNowBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSplitCard": "Has everyone joined? Share out the juz.",
+  "groupLeave": "Leave group",
+  "groupLeaveBody": "Your unread juz become free. What you have read stays.",
+  "groupLeaveOwnerBody": "Your unread juz become free, and {name} becomes the owner.",
+  "@groupLeaveOwnerBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupLeaveLastBody": "You are the only member, so the group will be deleted.",
+  "groupDelete": "Delete group",
+  "groupDeleteBody": "The group and its progress are deleted for everyone. This can't be undone.",
+  "groupHandOver": "Make owner",
+  "groupHandOverBody": "{name} becomes the owner, and you stay as a member.",
+  "@groupHandOverBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRemove": "Remove from group",
+  "groupRemoveBody": "{name}'s unread juz become free. The invite code changes too, so codes you already sent stop working.",
+  "@groupRemoveBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupCompleteTitle": "Alhamdulillah, the khatm is complete",
+  "groupCompleteBody": "All 30 juz have been read.",
+  "groupNextRound": "Start another khatm",
+  "groupArchivedNotice": "This group is archived. You can look, but not change anything.",
+  "moreFooterOnline": "Ad-free · only Group Khatm goes online",
+  "copyFailed": "Couldn't copy. Press and hold the text to copy it.",
+  "pasteFailed": "Couldn't paste. Press and hold the box to paste.",
+  "groupReport": "Report",
+  "groupReportGroup": "Report group",
+  "groupReportTitle": "Report {name}",
+  "@groupReportTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupReportBody": "What is wrong? The Deen Sathi team sees your report. The group isn't told who sent it.",
+  "groupReportName": "Offensive name",
+  "groupReportBehaviour": "Bad behaviour",
+  "groupReportSpam": "Spam or advertising",
+  "groupReportOther": "Something else",
+  "groupReportSend": "Send report",
+  "groupReportDone": "Report sent. Thank you.",
+  "groupReportRefused": "The report wasn't sent. You may have reported this before; one report is enough."
 }

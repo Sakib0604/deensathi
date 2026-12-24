@@ -1,14 +1,15 @@
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
+import 'package:deensathi/core/platform/app_clipboard.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/theme/app_text_styles.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
+import 'package:deensathi/core/widgets/app_message.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/duas/domain/entities/dua.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 /// One dua in full: title, when to say it, Arabic, pronunciation, meaning,
 /// source, and a copy button.
@@ -88,12 +89,10 @@ String duaCopyText(Dua dua, AppLocalizations l10n, {required bool bangla}) => [
 Future<void> copyDua(BuildContext context, Dua dua) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
-  await Clipboard.setData(
-    ClipboardData(text: duaCopyText(dua, l10n, bangla: context.isBangla)),
+  final copied = await AppClipboard.copy(
+    duaCopyText(dua, l10n, bangla: context.isBangla),
   );
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: AppText(l10n.duasCopied)));
+  messenger.showMessage(copied ? l10n.duasCopied : l10n.errorGeneric);
 }
 
 class _Labelled extends StatelessWidget {

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:deensathi/core/platform/notification/notification_service.dart';
+import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -20,6 +22,13 @@ class MobileNotificationService implements NotificationService {
   static const String _fastingChannel = 'fasting_reminders';
   static const String _prayerChannel = 'prayer_reminders';
   static const String _icon = '@mipmap/ic_launcher';
+
+  /// Channel and icon are repeated in AndroidManifest.xml, for the
+  /// announcements Android shows itself.
+  static const String _announcementChannel = 'announcements';
+  static const String _announcementIcon = '@drawable/ic_announcement';
+
+  final StreamController<String> _taps = StreamController<String>.broadcast();
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
       .resolvePlatformSpecificImplementation<
@@ -41,6 +50,10 @@ class MobileNotificationService implements NotificationService {
         requestSoundPermission: false,
       ),
     ),
+    onDidReceiveNotificationResponse: (response) {
+      final route = response.payload; // reminders have none
+      if (route != null) _taps.add(route);
+    },
   );
 
   @override
@@ -86,7 +99,7 @@ class MobileNotificationService implements NotificationService {
     required ReminderChannelNames channels,
   }) async {
     await _init();
-    await _plugin.cancelAll();
+    await _plugin.cancelAllPendingNotifications();
     if (reminders.isEmpty) return;
     final mode = await canScheduleExact()
         ? AndroidScheduleMode.exactAllowWhileIdle
@@ -106,7 +119,53 @@ class MobileNotificationService implements NotificationService {
   @override
   Future<void> cancelAll() async {
     await _init();
-    await _plugin.cancelAll();
+    await _plugin.cancelAllPendingNotifications();
+  }
+
+  @override
+  Future<void> prepareAnnouncements({required String channelName}) async {
+    await _init();
+    await _android?.createNotificationChannel(
+      AndroidNotificationChannel(_announcementChannel, channelName),
+    );
+  }
+
+  @override
+  Future<void> showAnnouncement({
+    required int id,
+    required String title,
+    required String body,
+    required String channelName,
+    String? route,
+  }) async {
+    await _init();
+    await _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      payload: route,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          _announcementChannel,
+          channelName,
+          icon: _announcementIcon,
+          color: AppColors.primary,
+          styleInformation: BigTextStyleInformation(body),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Stream<String> get announcementTaps => _taps.stream;
+
+  @override
+  Future<String?> launchAnnouncement() async {
+    await _init();
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    return launch?.didNotificationLaunchApp ?? false
+        ? launch?.notificationResponse?.payload
+        : null;
   }
 
   static NotificationDetails _details(

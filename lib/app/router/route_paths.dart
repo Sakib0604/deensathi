@@ -33,6 +33,13 @@ abstract final class RoutePaths {
   /// First-run flow: language → location → reminders.
   static const String welcome = '/welcome';
 
-  // Added in later weeks:
-  // static String join(String code) => '/join/$code';
+  static const String groups = '/groups';
+  static const String groupNew = '/groups/new';
+  static const String groupJoin = '/groups/join';
+  static const String groupPattern = '/groups/:id';
+  static String group(String id) => '/groups/$id';
+  static const String groupSettingsPattern = '/groups/:id/settings';
+  static String groupSettings(String id) => '/groups/$id/settings';
+
+  // Next: invite links, /join/<code>.
 }
