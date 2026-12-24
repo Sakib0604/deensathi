@@ -67,13 +67,19 @@ class AppShell extends StatelessWidget {
       );
     }
 
+    // Sidebar with labels beside the icons on desktop-wide windows.
+    final isSidebar = width >= AppBreakpoints.desktop;
     return Scaffold(
       body: Row(
         children: [
           NavigationRail(
             selectedIndex: shell.currentIndex,
             onDestinationSelected: _onSelect,
-            labelType: NavigationRailLabelType.all,
+            extended: isSidebar,
+            minExtendedWidth: AppSizes.sidebarWidth,
+            labelType: isSidebar
+                ? NavigationRailLabelType.none
+                : NavigationRailLabelType.all,
             backgroundColor: AppColors.surface,
             indicatorColor: AppColors.primarySoft,
             destinations: [

@@ -133,4 +133,12 @@ void main() {
     await _settle(tester);
     expect(find.text('১২'), findsOneWidget);
   });
+
+  testWidgets('a page link opens the reader where that page begins', (
+    tester,
+  ) async {
+    await _open(tester, RoutePaths.quranPage(22)); // juz 2: Al-Baqara 142
+    expect(find.text('আল-বাকারা'), findsOneWidget);
+    expect(find.text('১৪২'), findsOneWidget);
+  });
 }

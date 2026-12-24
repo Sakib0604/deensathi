@@ -11,7 +11,6 @@ import 'package:deensathi/features/duas/presentation/controllers/duas_controller
 import 'package:deensathi/features/duas/presentation/widgets/dua_card.dart';
 import 'package:deensathi/features/duas/presentation/widgets/dua_category_chips.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Duas tab: four sections; the chosen dua in full, the section's others
@@ -35,17 +34,6 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
   void _open(Dua dua) {
     ref.read(duasControllerProvider.notifier).open(dua);
     if (_scroll.hasClients) _scroll.jumpTo(0);
-  }
-
-  Future<void> _copy(Dua dua) async {
-    final l10n = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(
-      ClipboardData(text: duaCopyText(dua, l10n, bangla: context.isBangla)),
-    );
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: AppText(l10n.duasCopied)));
   }
 
   @override
@@ -86,7 +74,7 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     if (open != null)
-                      DuaCard(dua: open, onCopy: () => _copy(open)),
+                      DuaCard(dua: open, onCopy: () => copyDua(context, open)),
                     if (others.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.md),
                       AppCard(

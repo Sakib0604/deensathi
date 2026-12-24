@@ -32,6 +32,9 @@ abstract final class AppBreakpoints {
   static const double medium = 600; // navigation rail from here
   static const double expanded = 840; // 2–3 columns from here
   static const double desktop = 1200; // sidebar on web from here
+
+  /// Phones shorter than this (iPhone SE) get the compact Home.
+  static const double compactHeight = 700;
 }
 
 /// Fixed component sizes from the designs.
@@ -41,6 +44,12 @@ abstract final class AppSizes {
 
   /// Single-column content pages (Home, timetable) on wide screens.
   static const double columnMaxWidth = 640;
+
+  /// Multi-column content on tablets and web.
+  static const double contentMaxWidth = 1160;
+
+  /// Web sidebar (the extended navigation rail).
+  static const double sidebarWidth = 240;
 
   /// The "next" pill and other small badges.
   static const double badgeHeight = 20;
@@ -71,6 +80,12 @@ abstract final class AppSizes {
 
   /// One day in a 30-day grid.
   static const double dayCell = 22;
+
+  /// One juz in the Group Khatm grid (at normal text size).
+  static const double juzCell = 56;
+
+  /// One night in the last-ten-nights strip.
+  static const double nightCell = 32;
 
   /// One day in the tracker's week strip.
   static const double dayChip = 56;

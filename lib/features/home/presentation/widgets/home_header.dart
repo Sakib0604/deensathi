@@ -10,9 +10,12 @@ import 'package:go_router/go_router.dart';
 
 /// Greeting, Hijri date, civil date and the district chip.
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.data});
+  const HomeHeader({super.key, required this.data, this.compact = false});
 
   final HomeData data;
+
+  /// Leaves out the greeting on short phones.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +30,11 @@ class HomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText.caption(l10n.welcomeGreeting, color: AppColors.inkMuted),
+              if (!compact)
+                AppText.caption(
+                  l10n.welcomeGreeting,
+                  color: AppColors.inkMuted,
+                ),
               AppText.headline(
                 CalendarFormat.hijri(l10n, data.hijri, bangla: bangla),
               ),

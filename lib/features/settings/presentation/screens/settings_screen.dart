@@ -1,10 +1,12 @@
 import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_nav_row.dart';
+import 'package:deensathi/core/widgets/app_switch_row.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/choice_row.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -27,6 +29,9 @@ class SettingsScreen extends ConsumerWidget {
     final user = ref.watch(prayerUserSettingsProvider);
     final language = ref.watch(
       appSettingsProvider.select((s) => s.languageCode),
+    );
+    final crashReports = ref.watch(
+      appSettingsProvider.select((s) => s.crashReports),
     );
     void openPrayer() => context.push(RoutePaths.settingsPrayer);
 
@@ -77,6 +82,21 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => _chooseLanguage(context, ref),
           ),
         ),
+        if (ref.watch(crashReporterProvider).isSupported) ...[
+          AppSectionLabel(l10n.settingsPrivacySection),
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: AppSwitchRow(
+              label: l10n.settingsCrashReports,
+              sub: l10n.settingsCrashReportsSub,
+              value: crashReports,
+              isFirst: true,
+              onChanged: (v) => ref
+                  .read(appSettingsProvider.notifier)
+                  .setCrashReports(enabled: v),
+            ),
+          ),
+        ],
       ],
     );
   }

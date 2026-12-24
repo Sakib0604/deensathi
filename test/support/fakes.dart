@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:deensathi/core/calendar/calendar_providers.dart';
@@ -6,9 +8,12 @@ import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/geo_point.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/crash/crash_reporter.dart';
+import 'package:deensathi/core/platform/home_widget/home_widget_service.dart';
 import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
+import 'package:deensathi/core/platform/push/push_service.dart';
 import 'package:deensathi/core/settings/app_settings.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/settings/settings_repository.dart';
@@ -110,6 +115,112 @@ class FakeNotificationService implements NotificationService {
 
   @override
   Future<void> cancelAll() async => scheduled = const [];
+
+  /// Channel names given to [prepareAnnouncements], in order.
+  final List<String> announcementChannels = [];
+  final List<({int id, String title, String body, String? route})> shown = [];
+  final StreamController<String> taps = StreamController<String>.broadcast();
+  String? launchRoute;
+
+  @override
+  Future<void> prepareAnnouncements({required String channelName}) async =>
+      announcementChannels.add(channelName);
+
+  @override
+  Future<void> showAnnouncement({
+    required int id,
+    required String title,
+    required String body,
+    required String channelName,
+    String? route,
+  }) async => shown.add((id: id, title: title, body: body, route: route));
+
+  @override
+  Stream<String> get announcementTaps => taps.stream;
+
+  @override
+  Future<String?> launchAnnouncement() async => launchRoute;
+}
+
+class FakePushService implements PushService {
+  FakePushService({this.isSupported = true, this.launch});
+
+  @override
+  final bool isSupported;
+  final PushMessage? launch;
+
+  /// Everything asked of the service, in order: `start`, `+bd`, `-lang-en`.
+  final List<String> calls = [];
+  final Set<String> topics = {};
+
+  /// Subscriptions wait for this when set; [failing] makes them throw.
+  Completer<void>? gate;
+  bool failing = false;
+  final StreamController<PushMessage> receivedController =
+      StreamController<PushMessage>.broadcast();
+  final StreamController<PushMessage> openedController =
+      StreamController<PushMessage>.broadcast();
+
+  @override
+  Future<void> start() async => calls.add('start');
+
+  @override
+  Future<void> subscribe(String topic) async {
+    calls.add('+$topic');
+    await gate?.future;
+    if (failing) throw Exception('offline');
+    topics.add(topic);
+  }
+
+  @override
+  Future<void> unsubscribe(String topic) async {
+    calls.add('-$topic');
+    topics.remove(topic);
+  }
+
+  @override
+  Stream<PushMessage> get received => receivedController.stream;
+
+  @override
+  Stream<PushMessage> get opened => openedController.stream;
+
+  @override
+  Future<PushMessage?> launchMessage() async => launch;
+}
+
+class FakeCrashReporter implements CrashReporter {
+  FakeCrashReporter({this.isSupported = true});
+
+  @override
+  final bool isSupported;
+  final List<bool> enabled = [];
+  final List<({Object error, bool fatal})> records = [];
+
+  @override
+  Future<void> setEnabled({required bool enabled}) async =>
+      this.enabled.add(enabled);
+
+  @override
+  Future<void> record(
+    Object error,
+    StackTrace? stack, {
+    bool fatal = false,
+  }) async => records.add((error: error, fatal: fatal));
+}
+
+class FakeHomeWidgetService implements HomeWidgetService {
+  FakeHomeWidgetService({this.isSupported = true});
+
+  @override
+  final bool isSupported;
+  final List<String> updates = [];
+
+  /// The last payload sent to the widgets, decoded.
+  Map<String, dynamic>? get last =>
+      updates.isEmpty ? null : jsonDecode(updates.last) as Map<String, dynamic>;
+
+  @override
+  Future<void> update(String payload) async => updates.add(payload);
 }
 
 class FakeDeviceLocationService implements DeviceLocationService {
@@ -136,6 +247,9 @@ Future<List<Override>> fixedDayOverrides(
   TasbihRepository? tasbih,
   ReminderSettingsRepository? reminders,
   NotificationService? notifications,
+  HomeWidgetService homeWidget = const NoHomeWidgetService(),
+  PushService push = const NoPushService(),
+  CrashReporter crash = const NoCrashReporter(),
   bool remindersEnabled = false,
 }) async {
   final districts = await loadBundledDistricts();
@@ -161,6 +275,9 @@ Future<List<Override>> fixedDayOverrides(
     notificationServiceProvider.overrideWithValue(
       notifications ?? FakeNotificationService(isSupported: false),
     ),
+    homeWidgetServiceProvider.overrideWithValue(homeWidget),
+    pushServiceProvider.overrideWithValue(push),
+    crashReporterProvider.overrideWithValue(crash),
     settingsRepositoryProvider.overrideWithValue(
       InMemorySettingsRepository(
         AppSettings(

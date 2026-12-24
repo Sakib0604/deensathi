@@ -75,19 +75,13 @@ class _PrayerRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Row(
+            // The pill moves below the name when there is no room beside it.
+            child: Wrap(
+              spacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Flexible(
-                  child: AppText(
-                    prayer.label(l10n),
-                    color: color,
-                    weight: weight,
-                  ),
-                ),
-                if (isNext) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  const _NextPill(),
-                ],
+                AppText(prayer.label(l10n), color: color, weight: weight),
+                if (isNext) const _NextPill(),
               ],
             ),
           ),
@@ -111,15 +105,18 @@ class _NextPill extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: AppSizes.badgeHeight),
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: BorderRadius.circular(AppSizes.badgeHeight / 2),
       ),
-      child: AppText.caption(
-        context.l10n.next,
-        color: AppColors.onPrimary,
-        weight: FontWeight.w600,
+      child: Align(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: AppText.caption(
+          context.l10n.next,
+          color: AppColors.onPrimary,
+          weight: FontWeight.w600,
+        ),
       ),
     );
   }

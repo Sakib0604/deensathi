@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
@@ -8,7 +9,6 @@ import 'package:deensathi/core/widgets/location/locate_me_section.dart';
 import 'package:deensathi/features/settings/presentation/controllers/location_picker_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// Settings › Location: the same picker as onboarding, then save.
 class LocationSettingsScreen extends ConsumerWidget {
@@ -34,7 +34,7 @@ class LocationSettingsScreen extends ConsumerWidget {
           content: Text(l10n.locationSaved(district.name(bangla: bangla))),
         ),
       );
-      context.pop();
+      context.goBack();
     }
 
     return Scaffold(
@@ -54,7 +54,7 @@ class LocationSettingsScreen extends ConsumerWidget {
                 children: [
                   AppIconButton.back(
                     semanticLabel: l10n.back,
-                    onPressed: context.pop,
+                    onPressed: context.goBack,
                   ),
                   Expanded(
                     child: DistrictPicker(

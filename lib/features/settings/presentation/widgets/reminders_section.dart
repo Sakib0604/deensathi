@@ -6,7 +6,9 @@ import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/utils/bangla_digits.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
+import 'package:deensathi/core/widgets/app_message.dart';
 import 'package:deensathi/core/widgets/app_nav_row.dart';
+import 'package:deensathi/core/widgets/app_switch_row.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/reminder_plan.dart';
 import 'package:deensathi/features/settings/presentation/controllers/reminders_controller.dart';
@@ -35,9 +37,7 @@ class RemindersSection extends ConsumerWidget {
       final messenger = ScaffoldMessenger.of(context);
       final message = l10n.settingsReminderDenied;
       if (!await controller.set(next)) {
-        messenger
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: AppText(message)));
+        messenger.showMessage(message);
       }
     }
 
@@ -49,7 +49,7 @@ class RemindersSection extends ConsumerWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              _SwitchRow(
+              AppSwitchRow(
                 label: l10n.settingsReminderSehri,
                 sub: l10n.settingsReminderSehriSub(
                   n(ReminderSettings.sehriLead.inMinutes),
@@ -58,7 +58,7 @@ class RemindersSection extends ConsumerWidget {
                 isFirst: true,
                 onChanged: (v) => set(settings.copyWith(sehri: v)),
               ),
-              _SwitchRow(
+              AppSwitchRow(
                 label: l10n.settingsReminderIftar,
                 sub: l10n.settingsReminderIftarSub(
                   n(ReminderSettings.iftarLead.inMinutes),
@@ -66,7 +66,7 @@ class RemindersSection extends ConsumerWidget {
                 value: settings.iftar,
                 onChanged: (v) => set(settings.copyWith(iftar: v)),
               ),
-              _SwitchRow(
+              AppSwitchRow(
                 label: l10n.settingsReminderPrayers,
                 sub: l10n.settingsReminderPrayersSub,
                 value: settings.prayers,
@@ -137,62 +137,6 @@ class RemindersSection extends ConsumerWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _SwitchRow extends StatelessWidget {
-  const _SwitchRow({
-    required this.label,
-    required this.sub,
-    required this.value,
-    required this.onChanged,
-    this.isFirst = false,
-  });
-
-  final String label;
-  final String sub;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-  final bool isFirst;
-
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: InkWell(
-        onTap: () => onChanged(!value),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: AppSizes.listRowTall),
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.xs,
-          ),
-          decoration: BoxDecoration(
-            border: isFirst
-                ? null
-                : const Border(top: BorderSide(color: AppColors.divider)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(label),
-                    AppText.caption(sub, color: AppColors.inkMuted),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Switch.adaptive(
-                value: value,
-                onChanged: onChanged,
-                activeTrackColor: AppColors.primary,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

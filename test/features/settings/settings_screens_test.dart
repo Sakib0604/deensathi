@@ -4,6 +4,7 @@ import 'package:deensathi/core/config/app_flags.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/config/remote_config_source.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
+import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/prayer_times/domain/entities/prayer_calculation_settings.dart';
@@ -45,13 +46,18 @@ Future<_Harness> _open(
   String location, {
   Map<String, String> remote = const {},
   FakeLinkOpener? links,
+  CrashReporter crash = const NoCrashReporter(),
 }) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final prayer = InMemoryPrayerUserSettingsRepository();
   final overrides = await tester.runAsync(
-    () => fixedDayOverrides(DateTime(2026, 11, 29, 10), prayer: prayer),
+    () => fixedDayOverrides(
+      DateTime(2026, 11, 29, 10),
+      prayer: prayer,
+      crash: crash,
+    ),
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -117,6 +123,29 @@ void main() {
     await _settle(tester);
     expect(h.container.read(appSettingsProvider).languageCode, 'en');
     expect(find.text('Settings'), findsOneWidget);
+  });
+
+  testWidgets('Settings: crash reports are on and can be turned off', (
+    tester,
+  ) async {
+    final h = await _open(
+      tester,
+      RoutePaths.settings,
+      crash: FakeCrashReporter(),
+    );
+    expect(h.container.read(appSettingsProvider).crashReports, isTrue);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await _settle(tester);
+    await tester.tap(find.text('ক্র্যাশ রিপোর্ট পাঠান'));
+    await _settle(tester);
+    expect(h.container.read(appSettingsProvider).crashReports, isFalse);
+  });
+
+  testWidgets('Settings: no crash report switch where unsupported (web)', (
+    tester,
+  ) async {
+    await _open(tester, RoutePaths.settings);
+    expect(find.text('ক্র্যাশ রিপোর্ট পাঠান'), findsNothing);
   });
 
   testWidgets('Prayer settings: method, madhab, adjustment', (tester) async {

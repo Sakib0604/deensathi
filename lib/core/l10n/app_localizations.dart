@@ -1723,6 +1723,804 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders are refreshed every time you open the app, so open it now and then.'**
   String get batteryHelpOpenApp;
+
+  /// No description provided for @lastNightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last ten nights'**
+  String get lastNightsTitle;
+
+  /// No description provided for @lastNightsTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight is night {night} of Ramadan'**
+  String lastNightsTonight(String night);
+
+  /// No description provided for @lastNightsOdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd night'**
+  String get lastNightsOdd;
+
+  /// No description provided for @lastNightsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for Laylatul Qadr in the odd nights of the last ten nights of Ramadan. (Sahih al-Bukhari 2017)'**
+  String get lastNightsHint;
+
+  /// No description provided for @lastNightsNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night {night}'**
+  String lastNightsNight(String night);
+
+  /// No description provided for @lastNightsDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua for Laylatul Qadr'**
+  String get lastNightsDua;
+
+  /// No description provided for @widgetNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {prayer}'**
+  String widgetNext(String prayer);
+
+  /// No description provided for @widgetEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {time}'**
+  String widgetEvent(String name, String time);
+
+  /// No description provided for @widgetPlaceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {day} {month}'**
+  String widgetPlaceDate(String place, String day, String month);
+
+  /// No description provided for @widgetOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to update the times'**
+  String get widgetOpenApp;
+
+  /// No description provided for @announcementChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get announcementChannel;
+
+  /// No description provided for @settingsPrivacySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacySection;
+
+  /// No description provided for @settingsCrashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
+
+  /// No description provided for @settingsCrashReportsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us find and fix crashes. Your district, tracker and Quran reading aren\'t included.'**
+  String get settingsCrashReportsSub;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @errorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t allowed now. Check the group and try again.'**
+  String get errorNotAllowed;
+
+  /// No description provided for @groupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'30 juz, read together'**
+  String get groupSubtitle;
+
+  /// No description provided for @groupMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 member} other{{number} members}}'**
+  String groupMembers(int count, String number);
+
+  /// No description provided for @groupDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{number} days left}}'**
+  String groupDaysLeft(int count, String number);
+
+  /// No description provided for @groupLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day today'**
+  String get groupLastDay;
+
+  /// No description provided for @groupOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get groupOverdue;
+
+  /// No description provided for @groupCompletedPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get groupCompletedPill;
+
+  /// No description provided for @groupArchivedPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get groupArchivedPill;
+
+  /// No description provided for @groupPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups open by invitation only. Nobody can find one without its code.'**
+  String get groupPrivacy;
+
+  /// No description provided for @groupEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the Quran together'**
+  String get groupEmptyTitle;
+
+  /// No description provided for @groupEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the 30 juz with family or friends. Everyone reads their part, and you see the progress together.'**
+  String get groupEmptyBody;
+
+  /// No description provided for @groupNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group'**
+  String get groupNew;
+
+  /// No description provided for @groupJoinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a code'**
+  String get groupJoinWithCode;
+
+  /// No description provided for @groupYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name in groups'**
+  String get groupYourName;
+
+  /// No description provided for @groupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t create or join groups now. You can still leave the ones you are in.'**
+  String get groupBlocked;
+
+  /// No description provided for @groupGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is no longer available to you.'**
+  String get groupGone;
+
+  /// No description provided for @groupForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my list'**
+  String get groupForget;
+
+  /// No description provided for @groupNameSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the group call you?'**
+  String get groupNameSheetTitle;
+
+  /// No description provided for @groupDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get groupDisplayName;
+
+  /// No description provided for @groupDisplayNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Rafi'**
+  String get groupDisplayNameHint;
+
+  /// No description provided for @groupDisplayNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Only members of your groups see it.'**
+  String get groupDisplayNameHelper;
+
+  /// No description provided for @groupPhoneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'No email or phone number needed. Your groups are tied to this phone: if you delete the app, you lose access to them.'**
+  String get groupPhoneOnly;
+
+  /// No description provided for @groupNameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name of up to {max} characters.'**
+  String groupNameInvalid(String max);
+
+  /// No description provided for @groupContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get groupContinue;
+
+  /// No description provided for @groupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get groupName;
+
+  /// No description provided for @groupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Our family'**
+  String get groupNameHint;
+
+  /// No description provided for @groupSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing the juz'**
+  String get groupSplitTitle;
+
+  /// No description provided for @groupSplitChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Members choose'**
+  String get groupSplitChoose;
+
+  /// No description provided for @groupSplitChooseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone takes the juz they want'**
+  String get groupSplitChooseSub;
+
+  /// No description provided for @groupSplitEven.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly'**
+  String get groupSplitEven;
+
+  /// No description provided for @groupSplitEvenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You share them out once everyone has joined'**
+  String get groupSplitEvenSub;
+
+  /// No description provided for @groupDeadlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish within'**
+  String get groupDeadlineTitle;
+
+  /// No description provided for @groupDeadlineTen.
+  ///
+  /// In en, this message translates to:
+  /// **'10 days'**
+  String get groupDeadlineTen;
+
+  /// No description provided for @groupDeadlineTwenty.
+  ///
+  /// In en, this message translates to:
+  /// **'20 days'**
+  String get groupDeadlineTwenty;
+
+  /// No description provided for @groupDeadlineRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Within Ramadan'**
+  String get groupDeadlineRamadan;
+
+  /// No description provided for @groupDeadlineKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the current date'**
+  String get groupDeadlineKeep;
+
+  /// No description provided for @groupUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String groupUntil(String date);
+
+  /// No description provided for @groupMaxMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Most members'**
+  String get groupMaxMembers;
+
+  /// No description provided for @groupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create group'**
+  String get groupCreate;
+
+  /// No description provided for @groupSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get groupSettings;
+
+  /// No description provided for @groupJoinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group'**
+  String get groupJoinTitle;
+
+  /// No description provided for @groupJoinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask someone in the group for its invite code, then paste it here.'**
+  String get groupJoinBody;
+
+  /// No description provided for @groupInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get groupInviteCode;
+
+  /// No description provided for @groupPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get groupPaste;
+
+  /// No description provided for @groupJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get groupJoin;
+
+  /// No description provided for @groupCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This code doesn\'t work. It may have been replaced; ask for the newest one.'**
+  String get groupCodeWrong;
+
+  /// No description provided for @groupFullOrClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t join: the group is full or closed.'**
+  String get groupFullOrClosed;
+
+  /// No description provided for @groupLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the limit: {groups} groups, {owned} of them your own.'**
+  String groupLimitReached(String groups, String owned);
+
+  /// No description provided for @groupConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The group has changed since. Here is the newest state.'**
+  String get groupConflict;
+
+  /// No description provided for @groupProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Group progress'**
+  String get groupProgress;
+
+  /// No description provided for @groupJuzDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} juz done'**
+  String groupJuzDone(String done, String total);
+
+  /// No description provided for @groupRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Khatm {number}'**
+  String groupRound(String number);
+
+  /// No description provided for @groupLegendDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get groupLegendDone;
+
+  /// No description provided for @groupLegendMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get groupLegendMine;
+
+  /// No description provided for @groupLegendTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get groupLegendTaken;
+
+  /// No description provided for @groupLegendFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get groupLegendFree;
+
+  /// No description provided for @groupMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get groupMe;
+
+  /// No description provided for @groupJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number}'**
+  String groupJuz(String number);
+
+  /// No description provided for @groupJuzLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number}, {state}'**
+  String groupJuzLabel(String number, String state);
+
+  /// No description provided for @groupJuzTakenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is reading it'**
+  String groupJuzTakenBy(String name);
+
+  /// No description provided for @groupJuzDoneBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has read it'**
+  String groupJuzDoneBy(String name);
+
+  /// No description provided for @groupJuzMine.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s yours to read'**
+  String get groupJuzMine;
+
+  /// No description provided for @groupJuzMineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have read it'**
+  String get groupJuzMineDone;
+
+  /// No description provided for @groupJuzFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has taken it yet'**
+  String get groupJuzFree;
+
+  /// No description provided for @groupTake.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll read it'**
+  String get groupTake;
+
+  /// No description provided for @groupMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get groupMarkDone;
+
+  /// No description provided for @groupUndoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet'**
+  String get groupUndoDone;
+
+  /// No description provided for @groupRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it back'**
+  String get groupRelease;
+
+  /// No description provided for @groupReleaseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get groupReleaseOther;
+
+  /// No description provided for @groupAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to a member'**
+  String get groupAssign;
+
+  /// No description provided for @groupAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who reads juz {number}?'**
+  String groupAssignTitle(String number);
+
+  /// No description provided for @groupYourJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Your juz: {list}'**
+  String groupYourJuz(String list);
+
+  /// No description provided for @groupYourJuzSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the group when you finish one'**
+  String get groupYourJuzSub;
+
+  /// No description provided for @groupFinishJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz {number} read'**
+  String groupFinishJuz(String number);
+
+  /// No description provided for @groupPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a free juz to take it'**
+  String get groupPickHint;
+
+  /// No description provided for @groupMembersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get groupMembersTitle;
+
+  /// No description provided for @groupMemberStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} juz read'**
+  String groupMemberStats(String done, String total);
+
+  /// No description provided for @groupMemberNoJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'No juz yet'**
+  String get groupMemberNoJuz;
+
+  /// No description provided for @groupOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get groupOwner;
+
+  /// No description provided for @groupInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get groupInvite;
+
+  /// No description provided for @groupInviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this code to the people you want in the group. Anyone who has it can join.'**
+  String get groupInviteBody;
+
+  /// No description provided for @groupCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get groupCopyCode;
+
+  /// No description provided for @groupCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get groupCodeCopied;
+
+  /// No description provided for @groupNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get groupNewCode;
+
+  /// No description provided for @groupNewCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The old code stops working. Members stay in the group.'**
+  String get groupNewCodeBody;
+
+  /// No description provided for @groupNewCodeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'New code ready'**
+  String get groupNewCodeDone;
+
+  /// No description provided for @groupMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get groupMore;
+
+  /// No description provided for @groupSplitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly now'**
+  String get groupSplitNow;
+
+  /// No description provided for @groupSplitNowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The juz not read yet are shared out again among {number} members.'**
+  String groupSplitNowBody(String number);
+
+  /// No description provided for @groupSplitCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Has everyone joined? Share out the juz.'**
+  String get groupSplitCard;
+
+  /// No description provided for @groupLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get groupLeave;
+
+  /// No description provided for @groupLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unread juz become free. What you have read stays.'**
+  String get groupLeaveBody;
+
+  /// No description provided for @groupLeaveOwnerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unread juz become free, and {name} becomes the owner.'**
+  String groupLeaveOwnerBody(String name);
+
+  /// No description provided for @groupLeaveLastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the only member, so the group will be deleted.'**
+  String get groupLeaveLastBody;
+
+  /// No description provided for @groupDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get groupDelete;
+
+  /// No description provided for @groupDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The group and its progress are deleted for everyone. This can\'t be undone.'**
+  String get groupDeleteBody;
+
+  /// No description provided for @groupHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Make owner'**
+  String get groupHandOver;
+
+  /// No description provided for @groupHandOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} becomes the owner, and you stay as a member.'**
+  String groupHandOverBody(String name);
+
+  /// No description provided for @groupRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get groupRemove;
+
+  /// No description provided for @groupRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s unread juz become free. The invite code changes too, so codes you already sent stop working.'**
+  String groupRemoveBody(String name);
+
+  /// No description provided for @groupCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah, the khatm is complete'**
+  String get groupCompleteTitle;
+
+  /// No description provided for @groupCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All 30 juz have been read.'**
+  String get groupCompleteBody;
+
+  /// No description provided for @groupNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Start another khatm'**
+  String get groupNextRound;
+
+  /// No description provided for @groupArchivedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is archived. You can look, but not change anything.'**
+  String get groupArchivedNotice;
+
+  /// No description provided for @moreFooterOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad-free · only Group Khatm goes online'**
+  String get moreFooterOnline;
+
+  /// No description provided for @copyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t copy. Press and hold the text to copy it.'**
+  String get copyFailed;
+
+  /// No description provided for @pasteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t paste. Press and hold the box to paste.'**
+  String get pasteFailed;
+
+  /// No description provided for @groupReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get groupReport;
+
+  /// No description provided for @groupReportGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Report group'**
+  String get groupReportGroup;
+
+  /// No description provided for @groupReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String groupReportTitle(String name);
+
+  /// No description provided for @groupReportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong? The Deen Sathi team sees your report. The group isn\'t told who sent it.'**
+  String get groupReportBody;
+
+  /// No description provided for @groupReportName.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive name'**
+  String get groupReportName;
+
+  /// No description provided for @groupReportBehaviour.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad behaviour'**
+  String get groupReportBehaviour;
+
+  /// No description provided for @groupReportSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or advertising'**
+  String get groupReportSpam;
+
+  /// No description provided for @groupReportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get groupReportOther;
+
+  /// No description provided for @groupReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get groupReportSend;
+
+  /// No description provided for @groupReportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Thank you.'**
+  String get groupReportDone;
+
+  /// No description provided for @groupReportRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The report wasn\'t sent. You may have reported this before; one report is enough.'**
+  String get groupReportRefused;
 }
 
 class _AppLocalizationsDelegate

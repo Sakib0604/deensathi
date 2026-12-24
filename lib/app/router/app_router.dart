@@ -1,7 +1,12 @@
 import 'package:deensathi/app/router/app_shell.dart';
 import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/duas/presentation/screens/dua_detail_screen.dart';
 import 'package:deensathi/features/duas/presentation/screens/duas_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_detail_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_form_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_join_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/group_list_screen.dart';
 import 'package:deensathi/features/home/presentation/screens/home_screen.dart';
 import 'package:deensathi/features/khatm/presentation/screens/khatm_screen.dart';
 import 'package:deensathi/features/more/presentation/screens/more_screen.dart';
@@ -9,6 +14,7 @@ import 'package:deensathi/features/onboarding/presentation/screens/onboarding_sc
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
 import 'package:deensathi/features/prayer_times/presentation/screens/timetable_screen.dart';
 import 'package:deensathi/features/qibla/presentation/screens/qibla_screen.dart';
+import 'package:deensathi/features/quran/presentation/controllers/quran_controllers.dart';
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/surah_reader_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/battery_help_screen.dart';
@@ -92,6 +98,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => const QuranScreen(),
               ),
               GoRoute(
+                path: RoutePaths.quranPagePattern,
+                redirect: (context, state) async {
+                  final page = int.tryParse(state.pathParameters['page'] ?? '');
+                  final start = await ref.read(
+                    quranPageStartProvider(page ?? 1).future,
+                  );
+                  return RoutePaths.surah(start.surah, ayah: start.ayah);
+                },
+              ),
+              GoRoute(
                 path: RoutePaths.surahPattern,
                 builder: (context, state) => SurahReaderScreen(
                   surahId:
@@ -116,6 +132,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.duas,
                 builder: (context, state) => const DuasScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.duaPattern,
+                builder: (context, state) =>
+                    DuaDetailScreen(duaId: state.pathParameters['id'] ?? ''),
               ),
             ],
           ),
@@ -152,6 +173,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.qibla,
                 builder: (context, state) => const QiblaScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groups,
+                builder: (context, state) => const GroupListScreen(),
+              ),
+              // Fixed paths come before the pattern that would match them.
+              GoRoute(
+                path: RoutePaths.groupNew,
+                builder: (context, state) => const GroupFormScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groupJoin,
+                builder: (context, state) => const GroupJoinScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.groupPattern,
+                builder: (context, state) =>
+                    GroupDetailScreen(groupId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: RoutePaths.groupSettingsPattern,
+                builder: (context, state) =>
+                    GroupFormScreen(groupId: state.pathParameters['id']),
               ),
             ],
           ),

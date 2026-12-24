@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
@@ -13,7 +14,6 @@ import 'package:deensathi/features/qibla/presentation/controllers/qibla_controll
 import 'package:deensathi/features/qibla/presentation/widgets/qibla_compass.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// Qibla from the chosen district. With a compass the dial turns with the
 /// phone; without one (web, for now everywhere) north is at the top and
@@ -48,7 +48,7 @@ class QiblaScreen extends ConsumerWidget {
                   children: [
                     AppIconButton.back(
                       semanticLabel: l10n.back,
-                      onPressed: context.pop,
+                      onPressed: context.goBack,
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(

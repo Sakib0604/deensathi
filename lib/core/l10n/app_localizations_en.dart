@@ -973,4 +973,485 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get batteryHelpOpenApp =>
       'Reminders are refreshed every time you open the app, so open it now and then.';
+
+  @override
+  String get lastNightsTitle => 'The last ten nights';
+
+  @override
+  String lastNightsTonight(String night) {
+    return 'Tonight is night $night of Ramadan';
+  }
+
+  @override
+  String get lastNightsOdd => 'Odd night';
+
+  @override
+  String get lastNightsHint =>
+      'Look for Laylatul Qadr in the odd nights of the last ten nights of Ramadan. (Sahih al-Bukhari 2017)';
+
+  @override
+  String lastNightsNight(String night) {
+    return 'Night $night';
+  }
+
+  @override
+  String get lastNightsDua => 'Dua for Laylatul Qadr';
+
+  @override
+  String widgetNext(String prayer) {
+    return 'Next: $prayer';
+  }
+
+  @override
+  String widgetEvent(String name, String time) {
+    return '$name $time';
+  }
+
+  @override
+  String widgetPlaceDate(String place, String day, String month) {
+    return '$place · $day $month';
+  }
+
+  @override
+  String get widgetOpenApp => 'Open the app to update the times';
+
+  @override
+  String get announcementChannel => 'Announcements';
+
+  @override
+  String get settingsPrivacySection => 'Privacy';
+
+  @override
+  String get settingsCrashReports => 'Send crash reports';
+
+  @override
+  String get settingsCrashReportsSub =>
+      'Helps us find and fix crashes. Your district, tracker and Quran reading aren\'t included.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get errorNotAllowed =>
+      'This isn\'t allowed now. Check the group and try again.';
+
+  @override
+  String get groupSubtitle => '30 juz, read together';
+
+  @override
+  String groupMembers(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$number members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupDaysLeft(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$number days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLastDay => 'Last day today';
+
+  @override
+  String get groupOverdue => 'Time is up';
+
+  @override
+  String get groupCompletedPill => 'Complete';
+
+  @override
+  String get groupArchivedPill => 'Archived';
+
+  @override
+  String get groupPrivacy =>
+      'Groups open by invitation only. Nobody can find one without its code.';
+
+  @override
+  String get groupEmptyTitle => 'Finish the Quran together';
+
+  @override
+  String get groupEmptyBody =>
+      'Share the 30 juz with family or friends. Everyone reads their part, and you see the progress together.';
+
+  @override
+  String get groupNew => 'Create a group';
+
+  @override
+  String get groupJoinWithCode => 'Join with a code';
+
+  @override
+  String get groupYourName => 'Your name in groups';
+
+  @override
+  String get groupBlocked =>
+      'You can\'t create or join groups now. You can still leave the ones you are in.';
+
+  @override
+  String get groupGone => 'This group is no longer available to you.';
+
+  @override
+  String get groupForget => 'Remove from my list';
+
+  @override
+  String get groupNameSheetTitle => 'What should the group call you?';
+
+  @override
+  String get groupDisplayName => 'Display name';
+
+  @override
+  String get groupDisplayNameHint => 'For example: Rafi';
+
+  @override
+  String get groupDisplayNameHelper => 'Only members of your groups see it.';
+
+  @override
+  String get groupPhoneOnly =>
+      'No email or phone number needed. Your groups are tied to this phone: if you delete the app, you lose access to them.';
+
+  @override
+  String groupNameInvalid(String max) {
+    return 'Write a name of up to $max characters.';
+  }
+
+  @override
+  String get groupContinue => 'Continue';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupNameHint => 'For example: Our family';
+
+  @override
+  String get groupSplitTitle => 'Sharing the juz';
+
+  @override
+  String get groupSplitChoose => 'Members choose';
+
+  @override
+  String get groupSplitChooseSub => 'Everyone takes the juz they want';
+
+  @override
+  String get groupSplitEven => 'Split evenly';
+
+  @override
+  String get groupSplitEvenSub => 'You share them out once everyone has joined';
+
+  @override
+  String get groupDeadlineTitle => 'Finish within';
+
+  @override
+  String get groupDeadlineTen => '10 days';
+
+  @override
+  String get groupDeadlineTwenty => '20 days';
+
+  @override
+  String get groupDeadlineRamadan => 'Within Ramadan';
+
+  @override
+  String get groupDeadlineKeep => 'Keep the current date';
+
+  @override
+  String groupUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get groupMaxMembers => 'Most members';
+
+  @override
+  String get groupCreate => 'Create group';
+
+  @override
+  String get groupSettings => 'Group settings';
+
+  @override
+  String get groupJoinTitle => 'Join a group';
+
+  @override
+  String get groupJoinBody =>
+      'Ask someone in the group for its invite code, then paste it here.';
+
+  @override
+  String get groupInviteCode => 'Invite code';
+
+  @override
+  String get groupPaste => 'Paste';
+
+  @override
+  String get groupJoin => 'Join';
+
+  @override
+  String get groupCodeWrong =>
+      'This code doesn\'t work. It may have been replaced; ask for the newest one.';
+
+  @override
+  String get groupFullOrClosed =>
+      'You can\'t join: the group is full or closed.';
+
+  @override
+  String groupLimitReached(String groups, String owned) {
+    return 'You have reached the limit: $groups groups, $owned of them your own.';
+  }
+
+  @override
+  String get groupConflict =>
+      'The group has changed since. Here is the newest state.';
+
+  @override
+  String get groupProgress => 'Group progress';
+
+  @override
+  String groupJuzDone(String done, String total) {
+    return '$done / $total juz done';
+  }
+
+  @override
+  String groupRound(String number) {
+    return 'Khatm $number';
+  }
+
+  @override
+  String get groupLegendDone => 'Done';
+
+  @override
+  String get groupLegendMine => 'Mine';
+
+  @override
+  String get groupLegendTaken => 'Taken';
+
+  @override
+  String get groupLegendFree => 'Free';
+
+  @override
+  String get groupMe => 'Me';
+
+  @override
+  String groupJuz(String number) {
+    return 'Juz $number';
+  }
+
+  @override
+  String groupJuzLabel(String number, String state) {
+    return 'Juz $number, $state';
+  }
+
+  @override
+  String groupJuzTakenBy(String name) {
+    return '$name is reading it';
+  }
+
+  @override
+  String groupJuzDoneBy(String name) {
+    return '$name has read it';
+  }
+
+  @override
+  String get groupJuzMine => 'It\'s yours to read';
+
+  @override
+  String get groupJuzMineDone => 'You have read it';
+
+  @override
+  String get groupJuzFree => 'Nobody has taken it yet';
+
+  @override
+  String get groupTake => 'I\'ll read it';
+
+  @override
+  String get groupMarkDone => 'Mark as read';
+
+  @override
+  String get groupUndoDone => 'Not read yet';
+
+  @override
+  String get groupRelease => 'Give it back';
+
+  @override
+  String get groupReleaseOther => 'Take it back';
+
+  @override
+  String get groupAssign => 'Give to a member';
+
+  @override
+  String groupAssignTitle(String number) {
+    return 'Who reads juz $number?';
+  }
+
+  @override
+  String groupYourJuz(String list) {
+    return 'Your juz: $list';
+  }
+
+  @override
+  String get groupYourJuzSub => 'Tell the group when you finish one';
+
+  @override
+  String groupFinishJuz(String number) {
+    return 'Juz $number read';
+  }
+
+  @override
+  String get groupPickHint => 'Tap a free juz to take it';
+
+  @override
+  String get groupMembersTitle => 'Members';
+
+  @override
+  String groupMemberStats(String done, String total) {
+    return '$done of $total juz read';
+  }
+
+  @override
+  String get groupMemberNoJuz => 'No juz yet';
+
+  @override
+  String get groupOwner => 'Owner';
+
+  @override
+  String get groupInvite => 'Invite';
+
+  @override
+  String get groupInviteBody =>
+      'Send this code to the people you want in the group. Anyone who has it can join.';
+
+  @override
+  String get groupCopyCode => 'Copy code';
+
+  @override
+  String get groupCodeCopied => 'Code copied';
+
+  @override
+  String get groupNewCode => 'Make a new code';
+
+  @override
+  String get groupNewCodeBody =>
+      'The old code stops working. Members stay in the group.';
+
+  @override
+  String get groupNewCodeDone => 'New code ready';
+
+  @override
+  String get groupMore => 'More options';
+
+  @override
+  String get groupSplitNow => 'Split evenly now';
+
+  @override
+  String groupSplitNowBody(String number) {
+    return 'The juz not read yet are shared out again among $number members.';
+  }
+
+  @override
+  String get groupSplitCard => 'Has everyone joined? Share out the juz.';
+
+  @override
+  String get groupLeave => 'Leave group';
+
+  @override
+  String get groupLeaveBody =>
+      'Your unread juz become free. What you have read stays.';
+
+  @override
+  String groupLeaveOwnerBody(String name) {
+    return 'Your unread juz become free, and $name becomes the owner.';
+  }
+
+  @override
+  String get groupLeaveLastBody =>
+      'You are the only member, so the group will be deleted.';
+
+  @override
+  String get groupDelete => 'Delete group';
+
+  @override
+  String get groupDeleteBody =>
+      'The group and its progress are deleted for everyone. This can\'t be undone.';
+
+  @override
+  String get groupHandOver => 'Make owner';
+
+  @override
+  String groupHandOverBody(String name) {
+    return '$name becomes the owner, and you stay as a member.';
+  }
+
+  @override
+  String get groupRemove => 'Remove from group';
+
+  @override
+  String groupRemoveBody(String name) {
+    return '$name\'s unread juz become free. The invite code changes too, so codes you already sent stop working.';
+  }
+
+  @override
+  String get groupCompleteTitle => 'Alhamdulillah, the khatm is complete';
+
+  @override
+  String get groupCompleteBody => 'All 30 juz have been read.';
+
+  @override
+  String get groupNextRound => 'Start another khatm';
+
+  @override
+  String get groupArchivedNotice =>
+      'This group is archived. You can look, but not change anything.';
+
+  @override
+  String get moreFooterOnline => 'Ad-free · only Group Khatm goes online';
+
+  @override
+  String get copyFailed =>
+      'Couldn\'t copy. Press and hold the text to copy it.';
+
+  @override
+  String get pasteFailed => 'Couldn\'t paste. Press and hold the box to paste.';
+
+  @override
+  String get groupReport => 'Report';
+
+  @override
+  String get groupReportGroup => 'Report group';
+
+  @override
+  String groupReportTitle(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String get groupReportBody =>
+      'What is wrong? The Deen Sathi team sees your report. The group isn\'t told who sent it.';
+
+  @override
+  String get groupReportName => 'Offensive name';
+
+  @override
+  String get groupReportBehaviour => 'Bad behaviour';
+
+  @override
+  String get groupReportSpam => 'Spam or advertising';
+
+  @override
+  String get groupReportOther => 'Something else';
+
+  @override
+  String get groupReportSend => 'Send report';
+
+  @override
+  String get groupReportDone => 'Report sent. Thank you.';
+
+  @override
+  String get groupReportRefused =>
+      'The report wasn\'t sent. You may have reported this before; one report is enough.';
 }

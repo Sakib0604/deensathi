@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
@@ -11,7 +12,6 @@ import 'package:deensathi/features/quran/presentation/widgets/ayah_card.dart';
 import 'package:deensathi/features/quran/presentation/widgets/reader_sheets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// Reads one surah, opening at [initialAyah].
 class SurahReaderScreen extends ConsumerWidget {
@@ -76,7 +76,10 @@ class _Header extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          AppIconButton.back(semanticLabel: l10n.back, onPressed: context.pop),
+          AppIconButton.back(
+            semanticLabel: l10n.back,
+            onPressed: context.goBack,
+          ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: s == null

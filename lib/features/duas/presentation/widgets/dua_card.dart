@@ -1,10 +1,12 @@
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
+import 'package:deensathi/core/platform/app_clipboard.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/theme/app_text_styles.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
+import 'package:deensathi/core/widgets/app_message.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/duas/domain/entities/dua.dart';
 import 'package:flutter/material.dart';
@@ -82,6 +84,16 @@ String duaCopyText(Dua dua, AppLocalizations l10n, {required bool bangla}) => [
   dua.meaning.of(bangla: bangla),
   l10n.duasSource(dua.source.of(bangla: bangla)),
 ].join('\n\n');
+
+/// Copies [dua] to the clipboard and says so.
+Future<void> copyDua(BuildContext context, Dua dua) async {
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  final copied = await AppClipboard.copy(
+    duaCopyText(dua, l10n, bangla: context.isBangla),
+  );
+  messenger.showMessage(copied ? l10n.duasCopied : l10n.errorGeneric);
+}
 
 class _Labelled extends StatelessWidget {
   const _Labelled({required this.label, required this.text});

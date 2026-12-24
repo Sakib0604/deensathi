@@ -2,6 +2,7 @@ import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/utils/bangla_digits.dart';
+import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/khatm/presentation/controllers/khatm_controller.dart';
@@ -14,11 +15,15 @@ class KhatmTodayCard extends StatelessWidget {
     required this.state,
     required this.onAdd,
     required this.onRemove,
+    required this.onRead,
   });
 
   final KhatmState state;
   final VoidCallback onAdd;
   final VoidCallback onRemove;
+
+  /// Opens the Quran reader at the next page.
+  final VoidCallback onRead;
 
   @override
   Widget build(BuildContext context) {
@@ -96,15 +101,19 @@ class KhatmTodayCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          // TODO(week2): a button that opens the Quran reader at this page.
-          AppText(
-            plan.isComplete
-                ? l10n.khatmComplete
-                : l10n.khatmContinueFrom(n(plan.nextJuz), n(plan.nextPage)),
-            color: AppColors.primary,
-            weight: FontWeight.w700,
-            align: TextAlign.center,
-          ),
+          if (plan.isComplete)
+            AppText(
+              l10n.khatmComplete,
+              color: AppColors.primary,
+              weight: FontWeight.w700,
+              align: TextAlign.center,
+            )
+          else
+            AppButton.secondary(
+              label: l10n.khatmContinueFrom(n(plan.nextJuz), n(plan.nextPage)),
+              icon: Icons.menu_book_rounded,
+              onPressed: onRead,
+            ),
         ],
       ),
     );
