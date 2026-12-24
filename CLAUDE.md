@@ -725,7 +725,8 @@ moderation for Group Khatm.
 
 1. **One task from section 13 per session.** Small branch, small pull request.
 2. **Before saying a task is done:** `dart format .`, `flutter analyze` (zero
-   issues, infos included), `flutter test` all pass. Add tests for every domain
+   issues, infos included), `flutter test` all pass (outside Bangladesh:
+   `TZ=Asia/Dhaka flutter test`, as in CI). Add tests for every domain
    rule, controller and repository you touch.
 3. **Follow `CONVENTIONS.md` strictly** — especially no inline colours, sizes,
    URLs, routes or strings; logic out of `build()`; widgets never call data

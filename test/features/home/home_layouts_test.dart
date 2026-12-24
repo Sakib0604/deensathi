@@ -133,6 +133,18 @@ void main() {
       expect(right - left, lessThanOrEqualTo(1160));
     });
 
+    // The highlighted row is the widest one, and each prayer's differs.
+    for (final size in const [Size(360, 640), Size(800, 600)]) {
+      testWidgets('every prayer fits as the next one, $size', (tester) async {
+        for (final hour in [2, 10, 14, 17, 18]) {
+          await _pump(tester, DateTime(2026, 11, 29, hour), size: size);
+          await tester.scrollUntilVisible(find.text('পরবর্তী'), 100);
+          expect(tester.takeException(), isNull, reason: 'at $hour:00');
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    }
+
     for (final size in const [Size(360, 640), Size(375, 667), Size(600, 900)]) {
       testWidgets('no overflow at 200% text, $size', (tester) async {
         await _pump(tester, night22, size: size, textScale: 2);

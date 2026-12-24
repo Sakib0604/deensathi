@@ -9,6 +9,9 @@ jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Prayer times show in the device's zone; the tests expect Bangladesh.
+      TZ: Asia/Dhaka
     steps:
       - uses: actions/checkout@v4
 
