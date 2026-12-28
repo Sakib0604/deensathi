@@ -12,11 +12,11 @@ import 'package:flutter/material.dart';
 
 enum JuzAction { claim, markDone, undoDone, release, assign }
 
-enum MemberAction { handOver, remove, report }
+enum MemberAction { handOver, remove, report, hide, show }
 
 enum GroupMenuAction { settings, splitEvenly, report, leave, delete }
 
-enum InviteAction { copy, replace }
+enum InviteAction { copyLink, copyCode, replace }
 
 /// Who has juz [number], and what this member may do with it.
 Future<JuzAction?> showJuzSheet(
@@ -103,6 +103,11 @@ Future<MemberAction?> showMemberSheet(
           context.l10n.groupHandOver,
           AppButtonVariant.secondary,
         ),
+      (
+        member.isHidden ? MemberAction.show : MemberAction.hide,
+        member.isHidden ? context.l10n.groupShow : context.l10n.groupHide,
+        AppButtonVariant.secondary,
+      ),
       if (canReport)
         (
           MemberAction.report,
@@ -170,7 +175,16 @@ Future<InviteAction?> showInviteSheet(
     body: context.l10n.groupInviteBody,
     highlight: group.inviteCode,
     choices: [
-      (InviteAction.copy, context.l10n.groupCopyCode, AppButtonVariant.primary),
+      (
+        InviteAction.copyLink,
+        context.l10n.groupCopyLink,
+        AppButtonVariant.primary,
+      ),
+      (
+        InviteAction.copyCode,
+        context.l10n.groupCopyCode,
+        AppButtonVariant.secondary,
+      ),
       if (group.isOwner(uid) && group.status != GroupStatus.archived)
         (
           InviteAction.replace,

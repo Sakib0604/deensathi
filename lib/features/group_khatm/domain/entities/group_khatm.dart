@@ -15,11 +15,15 @@ class GroupMember {
     required this.uid,
     required this.name,
     required this.joinedAt,
+    this.isHidden = false,
   });
 
   final String uid;
   final String name;
   final DateTime joinedAt;
+
+  /// This user chose not to see the name; [name] is then a stand-in.
+  final bool isHidden;
 }
 
 /// Who took a juz, and whether it has been read.
@@ -74,6 +78,31 @@ class GroupKhatm {
   bool isMember(String uid) => members.containsKey(uid);
   bool get isFull => members.length >= maxMembers;
   int get doneCount => juz.values.where((c) => c.isDone).length;
+
+  /// The group with [placeholder] for the names of [uids].
+  GroupKhatm hiding(Set<String> uids, String placeholder) => GroupKhatm(
+    id: id,
+    name: name,
+    ownerUid: ownerUid,
+    splitMode: splitMode,
+    deadline: deadline,
+    maxMembers: maxMembers,
+    status: status,
+    round: round,
+    inviteCode: inviteCode,
+    juz: juz,
+    members: {
+      for (final m in members.values)
+        m.uid: uids.contains(m.uid)
+            ? GroupMember(
+                uid: m.uid,
+                name: placeholder,
+                joinedAt: m.joinedAt,
+                isHidden: true,
+              )
+            : m,
+    },
+  );
 
   /// Free when nobody took it, or when whoever took it has left before
   /// reading it. A juz that was read stays read.

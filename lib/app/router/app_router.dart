@@ -29,14 +29,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// Where to send the user, or null to stay: first-run users always see
-/// onboarding; finished users never return to it.
+/// onboarding; finished users never return to it. Afterwards they go to
+/// [invite], the invite link they came with, or Home.
 String? onboardingRedirect({
   required bool hasOnboarded,
   required String location,
+  String? invite,
 }) {
   final atWelcome = location == RoutePaths.welcome;
   if (!hasOnboarded && !atWelcome) return RoutePaths.welcome;
-  if (hasOnboarded && atWelcome) return RoutePaths.home;
+  if (hasOnboarded && atWelcome) return invite ?? RoutePaths.home;
   return null;
 }
 
@@ -59,13 +61,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   // TODO: drop once on flutter_riverpod >= 3.5 (needs Dart 3.12).
   ref.listen(prayerTimesRepositoryProvider, (_, _) {});
 
+  String? invite;
   return GoRouter(
     initialLocation: RoutePaths.home,
     refreshListenable: hasOnboarded,
-    redirect: (context, state) => onboardingRedirect(
-      hasOnboarded: hasOnboarded.value,
-      location: state.matchedLocation,
-    ),
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      if (location.startsWith(RoutePaths.invitePrefix)) invite = location;
+      return onboardingRedirect(
+        hasOnboarded: hasOnboarded.value,
+        location: location,
+        invite: invite,
+      );
+    },
     routes: [
       GoRoute(
         path: RoutePaths.welcome,
@@ -186,6 +194,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.groupJoin,
                 builder: (context, state) => const GroupJoinScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.invitePattern,
+                builder: (context, state) =>
+                    GroupJoinScreen(code: state.pathParameters['code']),
               ),
               GoRoute(
                 path: RoutePaths.groupPattern,

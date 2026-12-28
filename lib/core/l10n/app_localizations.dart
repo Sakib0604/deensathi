@@ -2063,7 +2063,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupJoinBody.
   ///
   /// In en, this message translates to:
-  /// **'Ask someone in the group for its invite code, then paste it here.'**
+  /// **'Ask someone in the group for its invite link or code, then paste it here.'**
   String get groupJoinBody;
 
   /// No description provided for @groupInviteCode.
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupInviteBody.
   ///
   /// In en, this message translates to:
-  /// **'Send this code to the people you want in the group. Anyone who has it can join.'**
+  /// **'Send the link to the people you want in the group. They can also type in the code. Anyone who has either can join.'**
   String get groupInviteBody;
 
   /// No description provided for @groupCopyCode.
@@ -2521,6 +2521,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The report wasn\'t sent. You may have reported this before; one report is enough.'**
   String get groupReportRefused;
+
+  /// No description provided for @groupHiddenMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden member'**
+  String get groupHiddenMember;
+
+  /// No description provided for @groupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide name'**
+  String get groupHide;
+
+  /// No description provided for @groupHideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Name hidden, only on your phone.'**
+  String get groupHideDone;
+
+  /// No description provided for @groupShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show name'**
+  String get groupShow;
+
+  /// No description provided for @groupCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get groupCopyLink;
+
+  /// No description provided for @groupLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get groupLinkCopied;
 }
 
 class _AppLocalizationsDelegate

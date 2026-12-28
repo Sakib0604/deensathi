@@ -10,6 +10,10 @@ abstract final class GroupInput {
     '^[A-Za-z0-9_-]{${GroupLimits.inviteCodeLength}}\$',
   );
 
+  static final RegExp _inviteLink = RegExp(
+    '/join/([A-Za-z0-9_-]{${GroupLimits.inviteCodeLength}})(?![A-Za-z0-9_-])',
+  );
+
   /// A tidy group name, or null if it is empty or too long.
   static String? groupName(String raw) => _name(raw, GroupLimits.maxGroupName);
 
@@ -23,6 +27,14 @@ abstract final class GroupInput {
   }
 
   static bool isInviteCode(String code) => _inviteCode.hasMatch(code);
+
+  /// The code in what someone pasted: the code itself, or an invite link
+  /// (also inside a message). Null when there is none.
+  static String? inviteCodeIn(String text) {
+    final trimmed = text.trim();
+    if (isInviteCode(trimmed)) return trimmed;
+    return _inviteLink.firstMatch(trimmed)?.group(1);
+  }
 
   static String newInviteCode([Random? random]) {
     final source = random ?? Random.secure();

@@ -327,7 +327,7 @@
   "groupCreate": "গ্রুপ বানান",
   "groupSettings": "গ্রুপের সেটিংস",
   "groupJoinTitle": "গ্রুপে যোগ দিন",
-  "groupJoinBody": "গ্রুপের কারও কাছ থেকে আমন্ত্রণ কোড নিয়ে এখানে পেস্ট করুন।",
+  "groupJoinBody": "গ্রুপের কারও কাছ থেকে আমন্ত্রণ লিংক বা কোড নিয়ে এখানে পেস্ট করুন।",
   "groupInviteCode": "আমন্ত্রণ কোড",
   "groupPaste": "পেস্ট করুন",
   "groupJoin": "যোগ দিন",
@@ -366,7 +366,7 @@
   "groupMemberNoJuz": "এখনো কোনো পারা নেই",
   "groupOwner": "পরিচালক",
   "groupInvite": "আমন্ত্রণ",
-  "groupInviteBody": "যাদের গ্রুপে চান, তাদের এই কোড পাঠান। কোড থাকলে যে কেউ যোগ দিতে পারবে।",
+  "groupInviteBody": "যাদের গ্রুপে চান, তাদের লিংকটি পাঠান। কোড লিখেও যোগ দেওয়া যায়। লিংক বা কোড থাকলে যে কেউ যোগ দিতে পারবে।",
   "groupCopyCode": "কোড কপি করুন",
   "groupCodeCopied": "কোড কপি হয়েছে",
   "groupNewCode": "নতুন কোড বানান",
@@ -403,5 +403,11 @@
   "groupReportOther": "অন্য কিছু",
   "groupReportSend": "রিপোর্ট পাঠান",
   "groupReportDone": "রিপোর্ট পাঠানো হয়েছে। ধন্যবাদ।",
-  "groupReportRefused": "রিপোর্ট পাঠানো যায়নি। হয়তো আগেই রিপোর্ট করেছেন; একবারই যথেষ্ট।"
+  "groupReportRefused": "রিপোর্ট পাঠানো যায়নি। হয়তো আগেই রিপোর্ট করেছেন; একবারই যথেষ্ট।",
+  "groupHiddenMember": "লুকানো সদস্য",
+  "groupHide": "নাম লুকান",
+  "groupHideDone": "নাম লুকানো হয়েছে, শুধু আপনার ফোনে।",
+  "groupShow": "নাম দেখান",
+  "groupCopyLink": "আমন্ত্রণ লিংক কপি করুন",
+  "groupLinkCopied": "লিংক কপি হয়েছে"
 }

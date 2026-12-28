@@ -41,5 +41,7 @@ abstract final class RoutePaths {
   static const String groupSettingsPattern = '/groups/:id/settings';
   static String groupSettings(String id) => '/groups/$id/settings';
 
-  // Next: invite links, /join/<code>.
+  /// Invite links; `AppUrls.groupInvite` builds the full address.
+  static const String invitePrefix = '/join/';
+  static const String invitePattern = '/join/:code';
 }

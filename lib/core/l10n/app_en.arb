@@ -866,7 +866,7 @@
   "groupCreate": "Create group",
   "groupSettings": "Group settings",
   "groupJoinTitle": "Join a group",
-  "groupJoinBody": "Ask someone in the group for its invite code, then paste it here.",
+  "groupJoinBody": "Ask someone in the group for its invite link or code, then paste it here.",
   "groupInviteCode": "Invite code",
   "groupPaste": "Paste",
   "groupJoin": "Join",
@@ -994,7 +994,7 @@
   "groupMemberNoJuz": "No juz yet",
   "groupOwner": "Owner",
   "groupInvite": "Invite",
-  "groupInviteBody": "Send this code to the people you want in the group. Anyone who has it can join.",
+  "groupInviteBody": "Send the link to the people you want in the group. They can also type in the code. Anyone who has either can join.",
   "groupCopyCode": "Copy code",
   "groupCodeCopied": "Code copied",
   "groupNewCode": "Make a new code",
@@ -1066,5 +1066,11 @@
   "groupReportOther": "Something else",
   "groupReportSend": "Send report",
   "groupReportDone": "Report sent. Thank you.",
-  "groupReportRefused": "The report wasn't sent. You may have reported this before; one report is enough."
+  "groupReportRefused": "The report wasn't sent. You may have reported this before; one report is enough.",
+  "groupHiddenMember": "Hidden member",
+  "groupHide": "Hide name",
+  "groupHideDone": "Name hidden, only on your phone.",
+  "groupShow": "Show name",
+  "groupCopyLink": "Copy invite link",
+  "groupLinkCopied": "Link copied"
 }

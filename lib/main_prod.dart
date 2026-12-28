@@ -7,6 +7,7 @@ Future<void> main() => bootstrap(
   config: const AppConfig(
     flavor: AppFlavor.prod,
     apiBaseUrl: AppUrls.prodApiBase,
+    webBaseUrl: AppUrls.prodWebBase,
   ),
   firebaseOptions: firebase.DefaultFirebaseOptions.currentPlatform,
 );

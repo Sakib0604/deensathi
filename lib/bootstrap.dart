@@ -10,6 +10,8 @@ import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/platform/crash/crash_reporting.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
+import 'package:deensathi/features/group_khatm/data/repositories/prefs_hidden_members_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -52,6 +54,7 @@ Future<void> bootstrap({
         ...PrefsReminderSettingsRepository.keys,
         ...PrefsTrackerRepository.keys,
         ...PrefsTasbihRepository.keys,
+        ...PrefsHiddenMembersRepository.keys,
       },
     ),
   );
@@ -98,6 +101,9 @@ Future<void> bootstrap({
         ),
         quranPrefsRepositoryProvider.overrideWithValue(
           PrefsQuranPrefsRepository(prefs),
+        ),
+        hiddenMembersRepositoryProvider.overrideWithValue(
+          PrefsHiddenMembersRepository(prefs),
         ),
         remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],

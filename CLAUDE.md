@@ -320,9 +320,24 @@ Reporting (`showReportSheet`, one of four reasons, no free text): a member by
 tapping them, the group from its menu (not by its owner); blocked users can't,
 and a second report about the same thing is refused. Reports land in
 `reports/`; until the admin panel exists they can only be read in the Firebase
-console. Still to do before switching it on: hiding a member, invite links,
-the privacy policy. The rules
-aren't deployed. How writes work: create, join, new code and delete
+console. Hiding a member (from their sheet) is local: `hiddenMembersProvider`
+keeps their id in shared_preferences and `GroupKhatm.hiding` swaps the name for
+"লুকানো সদস্য" on the group screen; nothing is written to the server.
+
+Invite links: `https://<flavor's web.app host>/join/<code>` (`AppUrls.groupInvite`;
+host in `AppConfig.webBaseUrl` and `inviteHost` in `build.gradle.kts`). The app
+opens `/join/:code` with the code filled in and never joins by itself; on first
+launch the link waits for onboarding. The code field also accepts a whole link.
+Copy only: a share sheet needs a package. `firebase/hosting/` (section `hosting` in
+`firebase.json`, local preview: `firebase emulators:start --only hosting
+--project demo-deensathi`) has the page browsers show for a link, the privacy
+policy (**draft**: contact address and account deletion are marked `[[…]]`) and
+`assetlinks.json` (this Mac's debug key for staging only; add the Play signing
+fingerprint for prod).
+
+Still to do before switching Group Khatm on: finish the privacy policy, account
+deletion, deploy Hosting and the rules (neither is deployed), try it on
+staging. How writes work: create, join, new code and delete
 are batches; removing a member must also replace the invite code; an even
 split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
 whose taker has left counts as free. A refused write may report "maximum of
@@ -794,3 +809,5 @@ moderation for Group Khatm.
 | 2026-12-24 | Rule tests use Node's test runner and the emulator's REST API (no npm packages) |
 | 2026-12-24 | firebase_auth 7.0.1 and cloud_firestore 7.1.0 pinned (last versions for Flutter 3.38.6); group changes never queue offline, so nobody thinks they hold a juz the server later refuses |
 | 2026-12-24 | Kotlin Gradle plugin 2.2.20 → 2.3.21: firebase_auth's Android library is built with Kotlin 2.4, which 2.2 can't read |
+| 2026-12-28 | Hiding a member is per phone and reversible, applies in every group and is never sent to the server |
+| 2026-12-28 | Invite links use each flavor's Firebase Hosting address and only fill in the code; the user still taps Join |

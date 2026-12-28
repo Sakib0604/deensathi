@@ -1167,7 +1167,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get groupJoinBody =>
-      'গ্রুপের কারও কাছ থেকে আমন্ত্রণ কোড নিয়ে এখানে পেস্ট করুন।';
+      'গ্রুপের কারও কাছ থেকে আমন্ত্রণ লিংক বা কোড নিয়ে এখানে পেস্ট করুন।';
 
   @override
   String get groupInviteCode => 'আমন্ত্রণ কোড';
@@ -1310,7 +1310,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get groupInviteBody =>
-      'যাদের গ্রুপে চান, তাদের এই কোড পাঠান। কোড থাকলে যে কেউ যোগ দিতে পারবে।';
+      'যাদের গ্রুপে চান, তাদের লিংকটি পাঠান। কোড লিখেও যোগ দেওয়া যায়। লিংক বা কোড থাকলে যে কেউ যোগ দিতে পারবে।';
 
   @override
   String get groupCopyCode => 'কোড কপি করুন';
@@ -1438,4 +1438,22 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get groupReportRefused =>
       'রিপোর্ট পাঠানো যায়নি। হয়তো আগেই রিপোর্ট করেছেন; একবারই যথেষ্ট।';
+
+  @override
+  String get groupHiddenMember => 'লুকানো সদস্য';
+
+  @override
+  String get groupHide => 'নাম লুকান';
+
+  @override
+  String get groupHideDone => 'নাম লুকানো হয়েছে, শুধু আপনার ফোনে।';
+
+  @override
+  String get groupShow => 'নাম দেখান';
+
+  @override
+  String get groupCopyLink => 'আমন্ত্রণ লিংক কপি করুন';
+
+  @override
+  String get groupLinkCopied => 'লিংক কপি হয়েছে';
 }

@@ -1181,7 +1181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupJoinBody =>
-      'Ask someone in the group for its invite code, then paste it here.';
+      'Ask someone in the group for its invite link or code, then paste it here.';
 
   @override
   String get groupInviteCode => 'Invite code';
@@ -1324,7 +1324,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupInviteBody =>
-      'Send this code to the people you want in the group. Anyone who has it can join.';
+      'Send the link to the people you want in the group. They can also type in the code. Anyone who has either can join.';
 
   @override
   String get groupCopyCode => 'Copy code';
@@ -1454,4 +1454,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get groupReportRefused =>
       'The report wasn\'t sent. You may have reported this before; one report is enough.';
+
+  @override
+  String get groupHiddenMember => 'Hidden member';
+
+  @override
+  String get groupHide => 'Hide name';
+
+  @override
+  String get groupHideDone => 'Name hidden, only on your phone.';
+
+  @override
+  String get groupShow => 'Show name';
+
+  @override
+  String get groupCopyLink => 'Copy invite link';
+
+  @override
+  String get groupLinkCopied => 'Link copied';
 }

@@ -37,10 +37,13 @@ android {
             dimension = "env"
             applicationIdSuffix = ".staging"
             resValue("string", "app_name", "দ্বীন সাথী (staging)")
+            // Invite links; the hosts in AppUrls.
+            manifestPlaceholders["inviteHost"] = "deen-sathi-staging.web.app"
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "দ্বীন সাথী")
+            manifestPlaceholders["inviteHost"] = "deen-sathi-35833.web.app"
         }
     }
 

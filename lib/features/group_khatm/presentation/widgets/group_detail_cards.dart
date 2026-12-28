@@ -154,18 +154,15 @@ class GroupMembersCard extends StatelessWidget {
     super.key,
     required this.group,
     required this.uid,
-    required this.canReport,
     required this.onTap,
   });
 
   final GroupKhatm group;
   final String uid;
-  final bool canReport;
   final ValueChanged<GroupMember> onTap;
 
   @override
   Widget build(BuildContext context) {
-    final canOpen = canReport || group.canManageMembers(uid);
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
@@ -176,7 +173,7 @@ class GroupMembersCard extends StatelessWidget {
               group: group,
               member: member,
               isMe: member.uid == uid,
-              onTap: canOpen && member.uid != uid ? () => onTap(member) : null,
+              onTap: member.uid == uid ? null : () => onTap(member),
             ),
           ],
         ],
