@@ -32,9 +32,12 @@ class FakeAuthRepository implements AuthRepository {
 /// security rules (the emulator tests cover those), except that a group
 /// refuses people who aren't in it.
 class MemoryDocumentStore implements DocumentStore {
-  MemoryDocumentStore(this.auth);
+  MemoryDocumentStore(this.auth, {this.isStaff = false});
 
   final AuthRepository auth;
+
+  /// Staff may also read groups they aren't in.
+  final bool isStaff;
   final Map<String, Map<String, Object?>> docs = {};
   final StreamController<void> _changes = StreamController.broadcast();
 
@@ -49,7 +52,7 @@ class MemoryDocumentStore implements DocumentStore {
 
   Map<String, Object?>? _read(String path) {
     final doc = docs[path];
-    if (path.startsWith('groups/')) {
+    if (path.startsWith('groups/') && !isStaff) {
       final members = doc?['members'] as Map<String, Object?>?;
       if (members == null || !members.containsKey(auth.currentUid)) {
         throw const AppFailure(FailureType.forbidden);
@@ -60,6 +63,30 @@ class MemoryDocumentStore implements DocumentStore {
 
   @override
   Future<Map<String, Object?>?> get(String path) async => _read(path);
+
+  @override
+  Future<List<StoredDoc>> list(
+    String collection, {
+    (String, Object)? where,
+    String? newestBy,
+    int limit = 100,
+  }) async {
+    final found = <StoredDoc>[
+      for (final MapEntry(key: path, value: doc) in docs.entries)
+        if (path.startsWith('$collection/') &&
+            !path.substring(collection.length + 1).contains('/') &&
+            (where == null || doc[where.$1] == where.$2))
+          (id: path.split('/').last, data: _copy(doc)),
+    ];
+    if (newestBy != null) {
+      found.sort(
+        (a, b) => (b.data[newestBy]! as DateTime).compareTo(
+          a.data[newestBy]! as DateTime,
+        ),
+      );
+    }
+    return found.take(limit).toList();
+  }
 
   @override
   Stream<Map<String, Object?>?> watch(String path) async* {

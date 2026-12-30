@@ -1,0 +1,74 @@
+import 'package:deensathi/app/admin/admin_paths.dart';
+import 'package:deensathi/core/theme/app_colors.dart';
+import 'package:deensathi/core/theme/app_spacing.dart';
+import 'package:deensathi/features/admin/domain/entities/staff.dart';
+import 'package:deensathi/features/admin/presentation/admin_text.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+/// The panel's navigation: only the pages this person's role can use.
+class AdminShell extends StatelessWidget {
+  const AdminShell({
+    super.key,
+    required this.staff,
+    required this.location,
+    required this.child,
+  });
+
+  final Staff staff;
+  final String location;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      (AdminPaths.reports, Icons.flag_outlined, AdminText.reports),
+      (AdminPaths.blocked, Icons.block_rounded, AdminText.blocked),
+      if (staff.role?.canReadAudit ?? false)
+        (AdminPaths.audit, Icons.history_rounded, AdminText.audit),
+    ];
+    // A single report belongs to Reports.
+    final found = pages.indexWhere((p) => p.$1 == location);
+    final index = found < 0 ? 0 : found;
+    void select(int i) => context.go(pages[i].$1);
+
+    final width = MediaQuery.sizeOf(context).width;
+    if (width < AppBreakpoints.medium) {
+      return Scaffold(
+        body: child,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: index,
+          onDestinationSelected: select,
+          destinations: [
+            for (final (_, icon, label) in pages)
+              NavigationDestination(icon: Icon(icon), label: label),
+          ],
+        ),
+      );
+    }
+    final isWide = width >= AppBreakpoints.desktop;
+    return Scaffold(
+      body: Row(
+        children: [
+          NavigationRail(
+            selectedIndex: index,
+            onDestinationSelected: select,
+            extended: isWide,
+            minExtendedWidth: AppSizes.sidebarWidth,
+            labelType: isWide
+                ? NavigationRailLabelType.none
+                : NavigationRailLabelType.all,
+            backgroundColor: AppColors.surface,
+            indicatorColor: AppColors.primarySoft,
+            destinations: [
+              for (final (_, icon, label) in pages)
+                NavigationRailDestination(icon: Icon(icon), label: Text(label)),
+            ],
+          ),
+          const VerticalDivider(width: 1, color: AppColors.outline),
+          Expanded(child: child),
+        ],
+      ),
+    );
+  }
+}
