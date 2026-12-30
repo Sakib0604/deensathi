@@ -28,6 +28,8 @@ class AdminShell extends StatelessWidget {
       ],
       if (staff.role?.canReviewPrayerTimes ?? false)
         (AdminPaths.prayerTimes, Icons.schedule_rounded, AdminText.prayerTimes),
+      if (staff.role?.canSendMessages ?? false)
+        (AdminPaths.messages, Icons.campaign_outlined, AdminText.messages),
       if (staff.role?.canSwitchFeatures ?? false)
         (AdminPaths.switches, Icons.toggle_on_outlined, AdminText.switches),
       if (staff.role?.canReadAudit ?? false)
@@ -51,6 +53,8 @@ class AdminShell extends StatelessWidget {
         bottomNavigationBar: NavigationBar(
           selectedIndex: index,
           onDestinationSelected: select,
+          // The owner's six names don't fit next to each other.
+          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
           destinations: [
             for (final (_, icon, label) in pages)
               NavigationDestination(icon: Icon(icon), label: label),

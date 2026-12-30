@@ -861,6 +861,48 @@ test('the owner withdraws until the job takes over', async () => {
   await denied(boss, update('admin/prayerTimesLive', { at: serverTime }));
 });
 
+// ── Messages ───────────────────────────────────────────────────────────────
+
+const PQ = 'admin/pushQueue';
+const queueing = (extra = {}, who = boss) => [
+  set(PQ, {
+    texts: { bn: { title: 'শিরোনাম', body: 'লেখা' }, en: { title: 'T', body: 'B' } },
+    route: '/timetable', state: 'queued', byUid: who.id, at: serverTime, ...extra,
+  }),
+  ...audit(who, 'queueMessage', 'push'),
+];
+
+test('only the owner queues messages, in the right shape', async () => {
+  await denied(boss, queueing()[0]);
+  for (const who of [mod, reviewer]) await denied(who, ...queueing({}, who));
+  const en = (title, body) => ({ texts: { en: { title, body } } });
+  for (const bad of [
+    { state: 'sent' }, { byUid: 'mod' }, { at: joined }, { texts: {} },
+    { texts: 'x' }, { texts: { fr: { title: 'T', body: 'B' } } }, { more: 1 },
+    en('', 'B'), en('T', ''), en('x'.repeat(101), 'B'), en('T', 'x'.repeat(401)),
+    en(1, 'B'), { texts: { en: { title: 'T' } } }, { route: 1 },
+  ]) await denied(boss, ...queueing(bad));
+  await ok(boss, ...queueing(en('x'.repeat(100), 'x'.repeat(400))));
+  assert.equal((await read(boss, PQ)).state, 'queued');
+  for (const who of [mod, reviewer, 'bela', null]) {
+    assert.equal(await read(who, PQ), 'denied');
+  }
+});
+
+test('a message is withdrawn or replaced only before sending', async () => {
+  const withdraw = [
+    update(PQ, { state: 'withdrawn' }), ...audit(boss, 'withdrawMessage', 'push')];
+  await ok(boss, ...queueing());
+  await ok(boss, ...withdraw);
+  await ok(boss, ...queueing());
+  await setAdmin(PQ, { state: 'sending' });
+  await denied(boss, ...withdraw);
+  await denied(boss, ...queueing());
+  await setAdmin(PQ, { state: 'sent' });
+  await denied(boss, ...withdraw);
+  await ok(boss, ...queueing());
+});
+
 // ── Keep last ──────────────────────────────────────────────────────────────
 
 test('refusals come from the rules, not from the 1000-expression limit', async () => {

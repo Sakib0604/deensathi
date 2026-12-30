@@ -1,7 +1,7 @@
 # Publishes what was approved or queued in the admin panel (jobs/): prayer
 # times and feature switches.
 # Each GitHub environment (staging, prod) needs the secret
-# FIREBASE_SERVICE_ACCOUNT: a key that may only use Firestore and Remote Config.
+# FIREBASE_SERVICE_ACCOUNT: a key with only the roles in jobs/README.md.
 name: Publish config
 
 on:

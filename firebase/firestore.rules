@@ -567,7 +567,8 @@ service cloud.firestore {
             'approvePrayerTimes', 'rejectPrayerTimes'])
           || (isOwner() && after().action in [
             'requestSwitches', 'withdrawSwitches', 'onlineOff', 'onlineOn',
-            'draftPrayerTimes', 'withdrawPrayerTimes']))
+            'draftPrayerTimes', 'withdrawPrayerTimes',
+            'queueMessage', 'withdrawMessage']))
         && after().targetId is string
         && after().targetId.size() > 0
         && after().targetId.size() <= 200
@@ -670,6 +671,40 @@ service cloud.firestore {
     }
     match /admin/prayerTimesLive {
       allow get: if reviews();
+    }
+
+    // ── Messages to every phone: the owner queues, the job sends ──────────
+    // One at a time. Lengths are the panel's and the job's.
+    match /admin/pushQueue {
+      function isText(t) {
+        return t.keys().hasOnly(['title', 'body'])
+          && t.title is string && t.title.size() > 0 && t.title.size() <= 100
+          && t.body is string && t.body.size() > 0 && t.body.size() <= 400;
+      }
+      function queues() {
+        return after().keys().hasOnly(['texts', 'route', 'state', 'byUid', 'at'])
+          && after().texts.keys().hasOnly(['bn', 'en'])
+          && after().texts.size() > 0
+          && (!('bn' in after().texts) || isText(after().texts.bn))
+          && (!('en' in after().texts) || isText(after().texts.en))
+          && after().route is string
+          && after().route.size() <= 60
+          && after().state == 'queued'
+          && after().byUid == uid()
+          && after().at == request.time
+          && audited(['queueMessage'], 'push');
+      }
+      function withdraws() {
+        return onlyChanges(['state'])
+          && before().state == 'queued'
+          && after().state == 'withdrawn'
+          && audited(['withdrawMessage'], 'push');
+      }
+      allow get: if isOwner();
+      allow create: if isOwner() && queues();
+      // Not while the job is sending: it must be able to say how it went.
+      allow update: if isOwner()
+        && ((queues() && before().state != 'sending') || withdraws());
     }
 
     // The rest of admin/** and trackers: no access (yet).

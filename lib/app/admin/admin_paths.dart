@@ -7,6 +7,7 @@ abstract final class AdminPaths {
   static const String blocked = '/blocked';
   static const String prayerTimes = '/prayer-times';
   static const String districtPattern = '/prayer-times/:district';
+  static const String messages = '/messages';
   static const String switches = '/switches';
   static const String audit = '/audit';
 

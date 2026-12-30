@@ -395,6 +395,19 @@ announced start also moves the days before and after it (a day late gives
 Sha'ban 30 days), until the end of that Hijri year. To correct a later month
 with `hijri_offset_bd`, set 1 Ramadan back to "calculated" once Ramadan is over.
 
+Messages (panel page for the owner, job `send-push`; never run against a real
+Firebase project): one at a time in `admin/pushQueue`, a Bangla and/or English
+text and one of the screens in `firebase/push_screens.json` (tests compare it
+with `PushScreen` and the app's router). Each text goes to its language topic
+(`lang-bn`, `lang-en`): by country or district isn't possible, and there is no
+"send to my own phone", because the app never gives its token to us; try a
+message in the staging project first. Workflow `send-push.yml` runs at 4:40 PM
+or by hand. The job sends only from 9 AM to 5:30 PM Bangladesh time (GitHub
+may start late; the message then stays queued), phones that are offline until
+7 PM never get it, and a message older than two days is refused. It never
+retries: it marks the message `sending` first, and a run that finds that mark
+reports it instead. Not built: Khatm reminders and "group completed" messages.
+
 Still to do before switching Group Khatm on: a contact address on the web
 pages, deploy Hosting and the rules (neither is deployed), try it on
 staging. How writes work: create, join, new code and delete
@@ -566,7 +579,8 @@ admin/prayerTimes               the draft: values {offsets, ramadanStart}, draft
                                 (draft | approved | rejected | withdrawn | publishing |
                                 published | refused), refusal, byUid, at, reviewedBy, reviewedAt
 admin/prayerTimesLive           values, previous, at (written by the job)
-admin/pushQueue                 staff only (not built yet)
+admin/pushQueue                 the message: texts {bn, en: {title, body}}, route, state
+                                (queued | sending | sent | withdrawn | failed), problem, byUid, at
 ```
 
 - **One group = one document** → opening a group costs one read.
@@ -726,7 +740,7 @@ location, empty) · Widgets (Android 2×2, 4×2, 4×1; iOS small/medium/lock scr
   minimum data, deleted with the account.
 - Moon-watcher classifier reads untrusted news text: only fixed outputs
   accepted, two sources must agree, veto window.
-- Service account (Remote Config + Firestore only) lives in GitHub encrypted
+- Service account (Remote Config, Firestore and Cloud Messaging only) lives in GitHub encrypted
   secrets. Play App Signing; upload key only in CI secrets; pinned action versions.
 - Before launch: OWASP Mobile Top 10 review, rules audit, App Check enforcing.
 
@@ -890,3 +904,4 @@ moderation for Group Khatm.
 | 2026-12-30 | Jobs live in `jobs/` (Spring Boot 4.2, Java 17, Gradle); plain REST calls with the JDK's HTTP client instead of Google's client libraries |
 | 2026-12-30 | Prayer-time drafts are approved by a different person than the author, so one owner alone can't publish: a second person needs the owner or reviewer role |
 | 2026-12-30 | Jobs mark a request `publishing` before changing Remote Config, so a withdrawal can't leave the app with values nobody recorded |
+| 2026-12-30 | Messages are sent at most once: a run that stops midway is reported, not repeated; the job itself refuses to send outside 9 AM–5:30 PM Bangladesh time |

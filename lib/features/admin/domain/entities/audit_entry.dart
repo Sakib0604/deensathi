@@ -15,12 +15,15 @@ enum AuditAction {
   withdrawPrayerTimes,
   approvePrayerTimes,
   rejectPrayerTimes,
+  queueMessage,
+  withdrawMessage,
 
   // Written by the jobs (`jobs/`), never by the panel.
   publishSwitches,
-  publishPrayerTimes;
+  publishPrayerTimes,
+  sendMessage;
 
-  bool get isFromJob => this == publishSwitches || this == publishPrayerTimes;
+  bool get isFromJob => index >= publishSwitches.index;
 }
 
 /// One line of the audit log.

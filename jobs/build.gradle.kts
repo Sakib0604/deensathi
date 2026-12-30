@@ -20,7 +20,7 @@ dependencies {
 
 tasks.processResources {
     // One list of switches for the app, the panel and this job.
-    from("../firebase") { include("switches.json", "remoteconfig.template.json") }
+    from("../firebase") { include("switches.json", "remoteconfig.template.json", "push_screens.json") }
     from("../assets/data") { include("districts.json") }
 }
 

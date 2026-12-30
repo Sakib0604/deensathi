@@ -6,6 +6,7 @@ import 'package:deensathi/features/admin/presentation/screens/audit_screen.dart'
 import 'package:deensathi/features/admin/presentation/screens/blocked_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/district_times_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/prayer_times_screen.dart';
+import 'package:deensathi/features/admin/presentation/screens/push_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/report_case_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/reports_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/switches_screen.dart';
@@ -60,6 +61,10 @@ final adminRouterProvider = Provider<GoRouter>(
                 districtId: state.pathParameters['district']!,
               ),
             ),
+          ),
+          GoRoute(
+            path: AdminPaths.messages,
+            builder: (context, state) => const PushMessagesScreen(),
           ),
           GoRoute(
             path: AdminPaths.switches,

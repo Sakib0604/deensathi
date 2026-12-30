@@ -27,6 +27,11 @@ abstract final class AppUrls {
       'https://github.com/Sakib0604/deensathi/actions/workflows/'
       'publish-config.yml';
 
+  /// The same for the message job.
+  static const String pushWorkflow =
+      'https://github.com/Sakib0604/deensathi/actions/workflows/'
+      'send-push.yml';
+
   // ── Invite links ──────────────────────────────────────────────────────
   // The Android manifest opens these hosts in the app (build.gradle.kts).
   static const String stagingWebBase = 'https://deen-sathi-staging.web.app';

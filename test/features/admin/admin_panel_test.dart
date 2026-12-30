@@ -87,7 +87,8 @@ void main() {
     await tapText(tester, AdminText.deleteGroup);
     expect(store.docs, isNot(contains('groups/g1')));
     expect(find.text(AdminText.groupGone), findsOneWidget);
-    await tapText(tester, AdminText.audit);
+    await tester.tap(find.byIcon(Icons.history_rounded));
+    await tester.pumpAndSettle();
     expect(
       find.text(AdminText.action(AuditAction.deleteGroup)),
       findsOneWidget,
@@ -164,7 +165,8 @@ void main() {
         'at': DateTime(2027),
       },
     });
-    await tapText(tester, AdminText.switches);
+    await tester.tap(find.byIcon(Icons.toggle_on_outlined));
+    await tester.pumpAndSettle();
     expect(find.text('Because.'), findsOneWidget);
     await tapText(tester, SwitchesText.goBack);
     expect(find.text(SwitchesText.queue(1)), findsOneWidget);

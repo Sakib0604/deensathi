@@ -2,12 +2,16 @@ package com.studio71.deensathi.jobs;
 
 import com.studio71.deensathi.jobs.google.Firestore;
 import com.studio71.deensathi.jobs.google.GoogleHttp;
+import com.studio71.deensathi.jobs.google.Messaging;
 import com.studio71.deensathi.jobs.google.RemoteConfig;
 import com.studio71.deensathi.jobs.google.ServiceAccount;
 import com.studio71.deensathi.jobs.prayer.PublishPrayerTimes;
+import com.studio71.deensathi.jobs.push.PushCheck;
+import com.studio71.deensathi.jobs.push.SendPush;
 import com.studio71.deensathi.jobs.switches.PublishSwitches;
 import com.studio71.deensathi.jobs.switches.SwitchCatalog;
 import com.studio71.deensathi.jobs.switches.SwitchTemplate;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import org.slf4j.Logger;
@@ -44,7 +48,9 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
             switch (names.size() == 1 ? names.get(0) : "") {
                 case "publish-switches" -> publishSwitches(target(args), dryRun);
                 case "publish-prayer-times" -> publishPrayerTimes(target(args), dryRun);
-                default -> throw new JobFailure("Unknown job. Known: publish-switches, publish-prayer-times");
+                case "send-push" -> sendPush(target(args), dryRun);
+                default -> throw new JobFailure(
+                        "Unknown job. Known: publish-switches, publish-prayer-times, send-push");
             }
         } catch (JobFailure e) {
             log.error(e.getMessage());
@@ -61,7 +67,7 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
         return target;
     }
 
-    private record Project(Firestore firestore, RemoteConfig remoteConfig) {}
+    private record Project(Firestore firestore, RemoteConfig remoteConfig, Messaging messaging) {}
 
     private Project connect(JobsProperties.Target target) {
         var key = System.getenv(KEY_VARIABLE);
@@ -76,7 +82,13 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
         var token = account.accessToken(http);
         return new Project(
                 Firestore.live(http, target.projectId(), token),
-                new RemoteConfig(http, RemoteConfig.LIVE, target.projectId(), token));
+                new RemoteConfig(http, RemoteConfig.LIVE, target.projectId(), token),
+                new Messaging(http, Messaging.LIVE, target.projectId(), token));
+    }
+
+    private void sendPush(JobsProperties.Target target, boolean dryRun) {
+        var project = connect(target);
+        new SendPush(project.firestore(), project.messaging(), new PushCheck(json), Instant::now).run(dryRun);
     }
 
     private void publishPrayerTimes(JobsProperties.Target target, boolean dryRun) {
