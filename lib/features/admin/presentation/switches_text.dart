@@ -16,8 +16,11 @@ abstract final class SwitchesText {
       'open the publishing page and choose “Run workflow”.';
   static const publishNow = 'Open publishing page';
   static const withdraw = 'Withdraw';
+  static const publishingTitle = 'Publishing has started';
+  static const publishingBody =
+      "The job hasn't finished. It tries again on its next run. A new request "
+      'replaces this one.';
   static const refusedTitle = 'The job refused the last request';
-  static const linkFailed = "Couldn't open the page.";
 
   static const goBack = 'Bring back the previous values';
 

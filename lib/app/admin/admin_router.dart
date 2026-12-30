@@ -1,11 +1,16 @@
 import 'package:deensathi/app/admin/admin_paths.dart';
 import 'package:deensathi/app/admin/admin_shell.dart';
+import 'package:deensathi/features/admin/domain/entities/staff.dart';
+import 'package:deensathi/features/admin/presentation/controllers/staff_controller.dart';
 import 'package:deensathi/features/admin/presentation/screens/audit_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/blocked_screen.dart';
+import 'package:deensathi/features/admin/presentation/screens/district_times_screen.dart';
+import 'package:deensathi/features/admin/presentation/screens/prayer_times_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/report_case_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/reports_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/switches_screen.dart';
 import 'package:deensathi/features/admin/presentation/widgets/staff_gate.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,8 +27,14 @@ final adminRouterProvider = Provider<GoRouter>(
         routes: [
           GoRoute(
             path: AdminPaths.reports,
-            builder: (context, state) => ReportsScreen(
-              onOpen: (target) => context.push(AdminPaths.reportCase(target)),
+            // Reviewers have nothing but prayer times.
+            builder: (context, state) => _WithStaff(
+              (staff) => staff.role?.canModerate ?? false
+                  ? ReportsScreen(
+                      onOpen: (target) =>
+                          context.push(AdminPaths.reportCase(target)),
+                    )
+                  : _prayerTimes(context, staff),
             ),
           ),
           GoRoute(
@@ -35,6 +46,20 @@ final adminRouterProvider = Provider<GoRouter>(
           GoRoute(
             path: AdminPaths.blocked,
             builder: (context, state) => const BlockedScreen(),
+          ),
+          GoRoute(
+            path: AdminPaths.prayerTimes,
+            builder: (context, state) =>
+                _WithStaff((staff) => _prayerTimes(context, staff)),
+          ),
+          GoRoute(
+            path: AdminPaths.districtPattern,
+            builder: (context, state) => _WithStaff(
+              (staff) => DistrictTimesScreen(
+                me: staff,
+                districtId: state.pathParameters['district']!,
+              ),
+            ),
           ),
           GoRoute(
             path: AdminPaths.switches,
@@ -49,3 +74,22 @@ final adminRouterProvider = Provider<GoRouter>(
     ],
   ),
 );
+
+Widget _prayerTimes(BuildContext context, Staff staff) => PrayerTimesScreen(
+  me: staff,
+  onOpen: (id) => context.push(AdminPaths.district(id)),
+);
+
+/// The gate has already checked that somebody is signed in.
+class _WithStaff extends ConsumerWidget {
+  const _WithStaff(this.builder);
+
+  final Widget Function(Staff staff) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      switch (ref.watch(staffProvider).value) {
+        final staff? => builder(staff),
+        null => const SizedBox.shrink(),
+      };
+}

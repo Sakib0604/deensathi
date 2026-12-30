@@ -4,6 +4,7 @@ Command-line jobs in Spring Boot, run by GitHub Actions. There is no server.
 
 | Job | Workflow | What it does |
 |---|---|---|
+| `publish-prayer-times` | `publish-config.yml` | Publishes prayer times that one person drafted and another approved in the admin panel (offsets within ±5 minutes, 1 Ramadan within a day of the calculated date) |
 | `publish-switches` | `publish-config.yml` | Checks what the owner queued in the admin panel, then updates Remote Config, `config/flags` and the audit log |
 
 ## Set up once per project

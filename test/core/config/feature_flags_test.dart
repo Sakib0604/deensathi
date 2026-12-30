@@ -71,6 +71,14 @@ void main() {
     expect(c.read(ramadanPeriodProvider).start, DateTime(2027, 2, 9));
   });
 
+  test('Home shows the eve of an announced start correctly', () async {
+    final c = await container(DateTime(2027, 2, 7, 12));
+    await publish({FlagKeys.ramadanStartBd: '2027-02-08'});
+    final data = await c.read(homeControllerProvider.future);
+    expect(data.ramadanDay, isNull);
+    expect((data.hijri.month, data.hijri.day), (8, 29));
+  });
+
   test('Home header follows the announced Ramadan start', () async {
     final c = await container(DateTime(2027, 2, 10, 12));
     await publish({FlagKeys.ramadanStartBd: '2027-02-10'});

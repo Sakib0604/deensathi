@@ -21,12 +21,9 @@ abstract final class AdminText {
   static String noRoleBody(String account) =>
       '$account has no role. Ask the owner to add you, then check again.';
   static const checkAgain = 'Check again';
-  static const nothingYetTitle = 'Nothing for reviewers yet';
-  static const nothingYetBody =
-      'Prayer-time drafts will appear here once that part is built.';
-
   static const reports = 'Reports';
   static const blocked = 'Blocked people';
+  static const prayerTimes = 'Prayer times';
   static const switches = 'Switches';
   static const audit = 'Audit log';
   static const refresh = 'Refresh';
@@ -82,6 +79,7 @@ abstract final class AdminText {
   static const dismiss = 'Close: nothing wrong';
   static const done = 'Done';
   static const closed = 'Reports closed';
+  static const linkFailed = "Couldn't open the page.";
   static const failed = "That didn't work. Refresh and try again.";
   static const offline = 'No connection. Nothing was changed.';
 
@@ -97,10 +95,14 @@ abstract final class AdminText {
     AuditAction.withdrawSwitches => 'Withdrew queued switches',
     AuditAction.onlineOff => 'Turned everything online off',
     AuditAction.onlineOn => 'Turned online features back on',
+    AuditAction.draftPrayerTimes => 'Sent prayer times for approval',
+    AuditAction.withdrawPrayerTimes => 'Withdrew prayer times',
+    AuditAction.approvePrayerTimes => 'Approved prayer times',
+    AuditAction.rejectPrayerTimes => 'Rejected prayer times',
     AuditAction.publishSwitches => 'Published feature switches',
+    AuditAction.publishPrayerTimes => 'Published prayer times',
   };
-  static String actor(AuditEntry e, Staff? me) =>
-      e.action == AuditAction.publishSwitches
+  static String actor(AuditEntry e, Staff? me) => e.action.isFromJob
       ? 'Publishing job'
       : e.actorUid == me?.uid
       ? 'You'

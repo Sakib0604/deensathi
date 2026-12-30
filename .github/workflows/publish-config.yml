@@ -1,4 +1,5 @@
-# Publishes the feature switches queued in the admin panel (jobs/).
+# Publishes what was approved or queued in the admin panel (jobs/): prayer
+# times and feature switches.
 # Each GitHub environment (staging, prod) needs the secret
 # FIREBASE_SERVICE_ACCOUNT: a key that may only use Firestore and Remote Config.
 name: Publish config
@@ -60,8 +61,15 @@ jobs:
       - name: Build
         if: steps.key.outputs.ready
         run: jobs/gradlew -p jobs --console=plain bootJar
-      - name: Publish
+      - name: Publish prayer times
         if: steps.key.outputs.ready
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: java -jar jobs/build/libs/deensathi-jobs.jar publish-prayer-times "--target=$TARGET" $DRY_RUN
+      # A refused draft above mustn't hold this back.
+      - name: Publish feature switches
+        if: ${{ !cancelled() && steps.key.outputs.ready }}
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}

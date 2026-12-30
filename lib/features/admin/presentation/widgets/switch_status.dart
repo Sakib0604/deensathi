@@ -1,11 +1,9 @@
-import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
-import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
-import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/features/admin/domain/entities/feature_switch.dart';
 import 'package:deensathi/features/admin/presentation/controllers/switches_controller.dart';
 import 'package:deensathi/features/admin/presentation/switches_text.dart';
+import 'package:deensathi/features/admin/presentation/widgets/admin_status_card.dart';
 import 'package:deensathi/features/admin/presentation/widgets/switch_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,7 +21,7 @@ class SwitchStatus extends ConsumerWidget {
     final request = board.request;
     final previous = board.previous;
     if (board.isQueued) {
-      return _Card(
+      return AdminStatusCard(
         tone: AppCardTone.accent,
         title: SwitchesText.queuedTitle,
         lines: [
@@ -41,13 +39,19 @@ class SwitchStatus extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
+        if (request?.state == RequestState.publishing)
+          const AdminStatusCard(
+            tone: AppCardTone.accent,
+            title: SwitchesText.publishingTitle,
+            lines: [SwitchesText.publishingBody],
+          ),
         if (request?.state == RequestState.refused)
-          _Card(
+          AdminStatusCard(
             tone: AppCardTone.accent,
             title: SwitchesText.refusedTitle,
             lines: [?request?.refusal],
           ),
-        _Card(
+        AdminStatusCard(
           lines: [
             switch (board.publishedAt) {
               final at? => SwitchesText.live(at),
@@ -83,7 +87,7 @@ class EmergencyCard extends ConsumerWidget {
     final isBusy = ref.watch(switchesControllerProvider).isBusy;
     final actions = SwitchActions(context, ref);
     final isOff = board.isOnlineOff;
-    return _Card(
+    return AdminStatusCard(
       tone: isOff ?? false ? AppCardTone.accent : AppCardTone.plain,
       title: SwitchesText.onlineTitle,
       lines: [
@@ -104,59 +108,6 @@ class EmergencyCard extends ConsumerWidget {
         if (board.isAppBehind)
           (SwitchesText.publishNow, actions.openPublishing),
       ],
-    );
-  }
-}
-
-class _Card extends StatelessWidget {
-  const _Card({
-    required this.lines,
-    this.title,
-    this.tone = AppCardTone.plain,
-    this.buttons = const [],
-    this.isDanger = false,
-  });
-
-  final String? title;
-  final List<String> lines;
-  final AppCardTone tone;
-  final List<(String, VoidCallback?)> buttons;
-
-  /// The first button is a drastic one.
-  final bool isDanger;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = tone == AppCardTone.accent
-        ? AppColors.onAccentSoft
-        : AppColors.ink;
-    return AppCard(
-      tone: tone,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.xs,
-        children: [
-          if (title case final title?) AppText.section(title, color: color),
-          for (final line in lines) AppText(line, color: color),
-          if (buttons.isNotEmpty)
-            Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xs,
-              children: [
-                for (final (i, (label, onPressed)) in buttons.indexed)
-                  AppButton(
-                    label: label,
-                    variant: isDanger && i == 0
-                        ? AppButtonVariant.danger
-                        : AppButtonVariant.secondary,
-                    size: AppButtonSize.small,
-                    expand: false,
-                    onPressed: onPressed,
-                  ),
-              ],
-            ),
-        ],
-      ),
     );
   }
 }

@@ -11,9 +11,16 @@ enum AuditAction {
   withdrawSwitches,
   onlineOff,
   onlineOn,
+  draftPrayerTimes,
+  withdrawPrayerTimes,
+  approvePrayerTimes,
+  rejectPrayerTimes,
 
-  /// Written by the job (`jobs/`), never by the panel.
+  // Written by the jobs (`jobs/`), never by the panel.
   publishSwitches,
+  publishPrayerTimes;
+
+  bool get isFromJob => this == publishSwitches || this == publishPrayerTimes;
 }
 
 /// One line of the audit log.

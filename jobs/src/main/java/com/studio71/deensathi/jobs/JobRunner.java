@@ -4,10 +4,12 @@ import com.studio71.deensathi.jobs.google.Firestore;
 import com.studio71.deensathi.jobs.google.GoogleHttp;
 import com.studio71.deensathi.jobs.google.RemoteConfig;
 import com.studio71.deensathi.jobs.google.ServiceAccount;
+import com.studio71.deensathi.jobs.prayer.PublishPrayerTimes;
 import com.studio71.deensathi.jobs.switches.PublishSwitches;
 import com.studio71.deensathi.jobs.switches.SwitchCatalog;
 import com.studio71.deensathi.jobs.switches.SwitchTemplate;
-import java.util.List;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -37,10 +39,13 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
             return; // the context starts without a job in tests
         }
         try {
-            if (!args.getNonOptionArgs().equals(List.of("publish-switches"))) {
-                throw new JobFailure("Unknown job. Known: publish-switches");
+            var names = args.getNonOptionArgs();
+            var dryRun = args.containsOption("dry-run");
+            switch (names.size() == 1 ? names.get(0) : "") {
+                case "publish-switches" -> publishSwitches(target(args), dryRun);
+                case "publish-prayer-times" -> publishPrayerTimes(target(args), dryRun);
+                default -> throw new JobFailure("Unknown job. Known: publish-switches, publish-prayer-times");
             }
-            publishSwitches(target(args), args.containsOption("dry-run"));
         } catch (JobFailure e) {
             log.error(e.getMessage());
             exitCode = 1;
@@ -56,7 +61,9 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
         return target;
     }
 
-    private void publishSwitches(JobsProperties.Target target, boolean dryRun) {
+    private record Project(Firestore firestore, RemoteConfig remoteConfig) {}
+
+    private Project connect(JobsProperties.Target target) {
         var key = System.getenv(KEY_VARIABLE);
         if (key == null || key.isBlank()) {
             throw new JobFailure(KEY_VARIABLE + " is not set");
@@ -67,10 +74,23 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
             throw new JobFailure("The key is for another project than " + target.projectId());
         }
         var token = account.accessToken(http);
+        return new Project(
+                Firestore.live(http, target.projectId(), token),
+                new RemoteConfig(http, RemoteConfig.LIVE, target.projectId(), token));
+    }
+
+    private void publishPrayerTimes(JobsProperties.Target target, boolean dryRun) {
+        var project = connect(target);
+        var today = LocalDate.now(ZoneId.of("Asia/Dhaka"));
+        new PublishPrayerTimes(project.firestore(), project.remoteConfig(), json, today).run(dryRun);
+    }
+
+    private void publishSwitches(JobsProperties.Target target, boolean dryRun) {
+        var project = connect(target);
         var catalog = SwitchCatalog.load(json);
         new PublishSwitches(
-                        Firestore.live(http, target.projectId(), token),
-                        new RemoteConfig(http, RemoteConfig.LIVE, target.projectId(), token),
+                        project.firestore(),
+                        project.remoteConfig(),
                         catalog,
                         new SwitchTemplate(catalog, target.appIds(), json))
                 .run(dryRun);

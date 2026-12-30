@@ -43,7 +43,7 @@ class SwitchActions {
         .read(linkOpenerProvider)
         .open(AppUrls.publishWorkflow);
     if (!opened && messenger.mounted) {
-      messenger.showMessage(SwitchesText.linkFailed);
+      messenger.showMessage(AdminText.linkFailed);
     }
   }
 

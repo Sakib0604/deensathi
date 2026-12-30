@@ -22,15 +22,25 @@ class AdminShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      (AdminPaths.reports, Icons.flag_outlined, AdminText.reports),
-      (AdminPaths.blocked, Icons.block_rounded, AdminText.blocked),
+      if (staff.role?.canModerate ?? false) ...[
+        (AdminPaths.reports, Icons.flag_outlined, AdminText.reports),
+        (AdminPaths.blocked, Icons.block_rounded, AdminText.blocked),
+      ],
+      if (staff.role?.canReviewPrayerTimes ?? false)
+        (AdminPaths.prayerTimes, Icons.schedule_rounded, AdminText.prayerTimes),
       if (staff.role?.canSwitchFeatures ?? false)
         (AdminPaths.switches, Icons.toggle_on_outlined, AdminText.switches),
       if (staff.role?.canReadAudit ?? false)
         (AdminPaths.audit, Icons.history_rounded, AdminText.audit),
     ];
-    // A single report belongs to Reports.
-    final found = pages.indexWhere((p) => p.$1 == location);
+    // Reviewers have one page: no menu.
+    if (pages.length < 2) return Scaffold(body: child);
+    // A single district belongs to Prayer times, a single report to Reports.
+    final found = pages.indexWhere(
+      (p) =>
+          p.$1 == location ||
+          (p.$1 != AdminPaths.reports && location.startsWith('${p.$1}/')),
+    );
     final index = found < 0 ? 0 : found;
     void select(int i) => context.go(pages[i].$1);
 
