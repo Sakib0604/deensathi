@@ -1,3 +1,4 @@
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_settings.dart';
 
@@ -73,7 +74,7 @@ abstract final class ModerationDto {
       'actorRole': final String actorRole,
       'at': final DateTime at,
     }) {
-      final known = ModerationAction.values.asNameMap()[action];
+      final known = AuditAction.values.asNameMap()[action];
       if (known == null) return null;
       return AuditEntry(
         action: known,
@@ -81,6 +82,7 @@ abstract final class ModerationDto {
         actorUid: actorUid,
         actorRole: actorRole,
         at: at,
+        detail: d['detail'] is String ? d['detail']! as String : null,
       );
     }
     return null;

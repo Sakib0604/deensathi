@@ -122,30 +122,3 @@ class ModeratedUser {
 
   bool get hasNeutralName => name == NeutralNames.user;
 }
-
-enum ModerationAction {
-  resetUserName,
-  blockUser,
-  unblockUser,
-  resetGroupName,
-  deleteGroup,
-  resolveReports,
-  dismissReports,
-}
-
-/// One line of the audit log.
-class AuditEntry {
-  const AuditEntry({
-    required this.action,
-    required this.targetId,
-    required this.actorUid,
-    required this.actorRole,
-    required this.at,
-  });
-
-  final ModerationAction action;
-  final String targetId;
-  final String actorUid;
-  final String actorRole;
-  final DateTime at;
-}

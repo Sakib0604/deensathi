@@ -2,18 +2,18 @@ import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/firestore/document_store.dart';
 import 'package:deensathi/core/firestore/firebase_failure.dart';
+import 'package:deensathi/features/admin/data/audit_writes.dart';
 import 'package:deensathi/features/admin/data/moderation_dto.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/admin/domain/repositories/moderation_repository.dart';
-import 'package:deensathi/features/group_khatm/domain/entities/group_input.dart';
 
 class FirestoreModerationRepository implements ModerationRepository {
   const FirestoreModerationRepository(this._store);
 
   final DocumentStore _store;
 
-  static const String _auditEntries = 'admin/audit/entries';
   static const int _auditPage = 50;
 
   static String _user(String uid) => 'users/$uid';
@@ -43,40 +43,37 @@ class FirestoreModerationRepository implements ModerationRepository {
 
   @override
   Future<Result<void>> resetUserName(Staff by, String uid) =>
-      _takeName(by, uid, ModerationAction.resetUserName);
+      _takeName(by, uid, AuditAction.resetUserName);
 
   @override
   Future<Result<void>> blockUser(Staff by, String uid) =>
-      _takeName(by, uid, ModerationAction.blockUser);
+      _takeName(by, uid, AuditAction.blockUser);
 
   /// The profile and every group in one write, so no copy of the name stays.
-  Future<Result<void>> _takeName(
-    Staff by,
-    String uid,
-    ModerationAction action,
-  ) => _run(() async {
-    final data = await _store.get(_user(uid));
-    final user = data == null ? null : ModerationDto.user(uid, data);
-    if (user == null) throw const AppFailure(FailureType.notFound);
-    final groups = await Future.wait(user.groupIds.map(_readGroup));
-    await _store.commit([
-      DocUpdate(_user(uid), {
-        'displayName': NeutralNames.user,
-        if (action == ModerationAction.blockUser) 'blocked': true,
-      }),
-      // Their own list may still name a group they are no longer in.
-      for (final g in groups.nonNulls)
-        if (g.members.containsKey(uid))
-          DocUpdate(_group(g.id), {'members.$uid.name': NeutralNames.user}),
-      ..._audit(by, action, uid),
-    ]);
-  });
+  Future<Result<void>> _takeName(Staff by, String uid, AuditAction action) =>
+      _run(() async {
+        final data = await _store.get(_user(uid));
+        final user = data == null ? null : ModerationDto.user(uid, data);
+        if (user == null) throw const AppFailure(FailureType.notFound);
+        final groups = await Future.wait(user.groupIds.map(_readGroup));
+        await _store.commit([
+          DocUpdate(_user(uid), {
+            'displayName': NeutralNames.user,
+            if (action == AuditAction.blockUser) 'blocked': true,
+          }),
+          // Their own list may still name a group they are no longer in.
+          for (final g in groups.nonNulls)
+            if (g.members.containsKey(uid))
+              DocUpdate(_group(g.id), {'members.$uid.name': NeutralNames.user}),
+          ...AuditWrites.of(by, action, uid),
+        ]);
+      });
 
   @override
   Future<Result<void>> unblockUser(Staff by, String uid) => _run(
     () => _store.commit([
       DocUpdate(_user(uid), {'blocked': false}),
-      ..._audit(by, ModerationAction.unblockUser, uid),
+      ...AuditWrites.of(by, AuditAction.unblockUser, uid),
     ]),
   );
 
@@ -84,7 +81,7 @@ class FirestoreModerationRepository implements ModerationRepository {
   Future<Result<void>> resetGroupName(Staff by, String groupId) => _run(
     () => _store.commit([
       DocUpdate(_group(groupId), {'name': NeutralNames.group}),
-      ..._audit(by, ModerationAction.resetGroupName, groupId),
+      ...AuditWrites.of(by, AuditAction.resetGroupName, groupId),
     ]),
   );
 
@@ -96,7 +93,7 @@ class FirestoreModerationRepository implements ModerationRepository {
     await _store.commit([
       DocDelete(_group(groupId)),
       DocDelete('inviteCodes/${group.inviteCode}'),
-      ..._audit(by, ModerationAction.deleteGroup, groupId),
+      ...AuditWrites.of(by, AuditAction.deleteGroup, groupId),
     ]);
   });
 
@@ -111,11 +108,9 @@ class FirestoreModerationRepository implements ModerationRepository {
         DocUpdate('reports/${r.id}', {
           'status': dismissed ? 'dismissed' : 'resolved',
         }),
-      ..._audit(
+      ...AuditWrites.of(
         by,
-        dismissed
-            ? ModerationAction.dismissReports
-            : ModerationAction.resolveReports,
+        dismissed ? AuditAction.dismissReports : AuditAction.resolveReports,
         reportCase.target.id,
       ),
     ]),
@@ -124,7 +119,7 @@ class FirestoreModerationRepository implements ModerationRepository {
   @override
   Future<Result<List<AuditEntry>>> auditLog() => _run(() async {
     final docs = await _store.list(
-      _auditEntries,
+      AuditWrites.entries,
       newestBy: 'at',
       limit: _auditPage,
     );
@@ -134,25 +129,6 @@ class FirestoreModerationRepository implements ModerationRepository {
   Future<ModeratedGroup?> _readGroup(String id) async {
     final data = await _store.get(_group(id));
     return data == null ? null : ModerationDto.group(id, data);
-  }
-
-  /// The entry, and the mark that tells the rules which entry it is.
-  static List<DocWrite> _audit(
-    Staff by,
-    ModerationAction action,
-    String targetId,
-  ) {
-    final id = GroupInput.newInviteCode(); // 128 random bits
-    return [
-      DocCreate('$_auditEntries/$id', {
-        'action': action.name,
-        'targetId': targetId,
-        'actorUid': by.uid,
-        'actorRole': by.role?.name,
-        'at': const ServerTime(),
-      }),
-      DocCreate('admin/staff/marks/${by.uid}', {'auditId': id}),
-    ];
   }
 
   static Future<Result<T>> _run<T>(Future<T> Function() action) async {

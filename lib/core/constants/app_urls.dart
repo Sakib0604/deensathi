@@ -21,6 +21,12 @@ abstract final class AppUrls {
   static const String playStore =
       'https://play.google.com/store/apps/details?id=com.studio71.deensathi';
 
+  // ── Admin panel ───────────────────────────────────────────────────────
+  /// Where the owner starts the publishing job by hand ("Run workflow").
+  static const String publishWorkflow =
+      'https://github.com/Sakib0604/deensathi/actions/workflows/'
+      'publish-config.yml';
+
   // ── Invite links ──────────────────────────────────────────────────────
   // The Android manifest opens these hosts in the app (build.gradle.kts).
   static const String stagingWebBase = 'https://deen-sathi-staging.web.app';

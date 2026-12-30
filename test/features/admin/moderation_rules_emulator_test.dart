@@ -2,6 +2,9 @@ import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/firestore/document_store.dart';
 import 'package:deensathi/features/admin/data/repositories/firestore_moderation_repository.dart';
+import 'package:deensathi/features/admin/data/repositories/firestore_switches_repository.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
+import 'package:deensathi/features/admin/domain/entities/feature_switch.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -78,10 +81,10 @@ void main() {
       expect(
         [for (final e in log) e.action],
         [
-          ModerationAction.dismissReports,
-          ModerationAction.resolveReports,
-          ModerationAction.unblockUser,
-          ModerationAction.blockUser,
+          AuditAction.dismissReports,
+          AuditAction.resolveReports,
+          AuditAction.unblockUser,
+          AuditAction.blockUser,
         ],
       );
       expect(log.last.actorRole, 'moderator');
@@ -97,6 +100,40 @@ void main() {
       (await mod.deleteGroup(_mod, 'g1')).getOrThrow();
       expect((await mod.group('g1')).getOrThrow(), isNull);
       expect((await mod.user('bela')).getOrThrow()!.isBlocked, isFalse);
+    });
+
+    test('switches: queue, withdraw, and stop everything', () async {
+      await const EmulatorDocumentStore(null).commit([
+        const DocCreate('config/flags', {
+          'feature_group_khatm': true,
+          'emergency_online_off': false,
+        }),
+      ]);
+      const store = EmulatorDocumentStore.staff('boss', 'owner');
+      const switches = FirestoreSwitchesRepository(store);
+      final wanted = SwitchValues.builtIn().set(
+        FeatureSwitch.groupKhatm,
+        SwitchPlatform.android,
+        20,
+      );
+      (await switches.queue(_boss, wanted)).getOrThrow();
+      var board = (await switches.board()).getOrThrow();
+      expect(board.isQueued, isTrue);
+      expect(board.shown.changesTo(wanted), isEmpty);
+      expect(board.isOnlineOff, isFalse);
+
+      (await switches.withdraw(_boss)).getOrThrow();
+      (await switches.setOnlineOff(_boss, isOff: true)).getOrThrow();
+      board = (await switches.board()).getOrThrow();
+      expect(board.request!.state, RequestState.withdrawn);
+      expect(board.isOnlineOff, isTrue);
+      expect(board.isAppBehind, isTrue);
+
+      const helper = FirestoreSwitchesRepository(
+        EmulatorDocumentStore.staff('mod', 'moderator'),
+      );
+      expect(await helper.board(), isA<Err<SwitchBoard>>());
+      expect(await helper.queue(_mod, wanted), isA<Err<void>>());
     });
 
     test('not for reviewers, and the log not for moderators', () async {

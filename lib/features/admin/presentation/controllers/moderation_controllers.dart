@@ -1,6 +1,7 @@
 import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/features/admin/data/admin_providers.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/admin/domain/repositories/moderation_repository.dart';
