@@ -59,7 +59,7 @@ void main() {
     expect(find.text(AdminText.aPerson), findsNothing);
     expect(find.text(AdminText.aGroup), findsOneWidget);
 
-    await tapText(tester, AdminText.blocked);
+    await tapText(tester, AdminText.users);
     expect(find.text('bela'), findsOneWidget);
   });
 

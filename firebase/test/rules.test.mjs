@@ -592,6 +592,7 @@ test('staff read what moderation needs; nobody else does', async () => {
     assert.equal((await read(who, G)).name, 'Family');
     assert.equal((await read(who, 'users/bela')).displayName, 'Bela');
     assert.equal(await read(who, 'groups/gone'), null);
+    assert.equal((await read(who, `inviteCodes/${CODE}`)).groupId, 'g1');
     assert.deepEqual(
       await list(who, 'reports', 'status', 'open'), ['bela_g1_chad']);
     assert.deepEqual(await list(who, 'users', 'blocked', true), ['evan']);
@@ -601,6 +602,7 @@ test('staff read what moderation needs; nobody else does', async () => {
     assert.equal(await list(who, 'groups'), 'denied');
     assert.equal(await list(who, 'inviteCodes'), 'denied');
   }
+  assert.equal(await read(reviewer, `inviteCodes/${CODE}`), 'denied');
   for (const who of [
     reviewer, 'dina', staff('x', 'boss'), staff('x'),
     staff('x', 'owner', 'anonymous'), staff('x', 'moderator', 'password'),

@@ -192,6 +192,8 @@ service cloud.firestore {
     // ── inviteCodes/{code}: only useful to someone who has the code ───────
     match /inviteCodes/{code} {
       allow get: if mayTakePart();
+      // To find the group somebody writes to us about.
+      allow get: if moderates();
       allow create: if mayTakePart()
         && code.matches('^[A-Za-z0-9_-]{22}$')
         && after().keys().hasOnly(['groupId'])

@@ -24,7 +24,7 @@ class AdminShell extends StatelessWidget {
     final pages = [
       if (staff.role?.canModerate ?? false) ...[
         (AdminPaths.reports, Icons.flag_outlined, AdminText.reports),
-        (AdminPaths.blocked, Icons.block_rounded, AdminText.blocked),
+        (AdminPaths.users, Icons.person_search_outlined, AdminText.users),
       ],
       if (staff.role?.canReviewPrayerTimes ?? false)
         (AdminPaths.prayerTimes, Icons.schedule_rounded, AdminText.prayerTimes),

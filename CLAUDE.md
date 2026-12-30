@@ -349,7 +349,10 @@ asks for Google sign-in and the `role` claim, which only
 `tool/admin/set_role.py` can give (service account key kept outside the repo;
 `--prod` for prod). Pages: open reports (one card per person or group), one
 case (reset a name, block, reset the group name, delete the group, close the
-reports), blocked people, audit log (owner only, last 50). Moderators can't
+reports), users, audit log (owner only, last 50). Users: find one person or
+group by invite link or id, and everyone blocked; each has a page (`/users/:uid`,
+`/users/groups/:id`) that reports and the audit log also lead to. Names can't be
+searched and there is no list of all users: the rules allow that to nobody. Moderators can't
 write names of their own, only the fixed ones in `NeutralNames`, repeated in
 the rules (a test compares them). Every action is one commit with an audit
 entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
@@ -905,3 +908,4 @@ moderation for Group Khatm.
 | 2026-12-30 | Prayer-time drafts are approved by a different person than the author, so one owner alone can't publish: a second person needs the owner or reviewer role |
 | 2026-12-30 | Jobs mark a request `publishing` before changing Remote Config, so a withdrawal can't leave the app with values nobody recorded |
 | 2026-12-30 | Messages are sent at most once: a run that stops midway is reported, not repeated; the job itself refuses to send outside 9 AM–5:30 PM Bangladesh time |
+| 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |
