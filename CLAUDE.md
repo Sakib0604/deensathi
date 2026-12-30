@@ -28,7 +28,7 @@ this file in the same pull request and add a line to the Decision log at the end
 | Staging application ID | `com.studio71.deensathi.staging` |
 | Dart package | `deensathi` (imports: `package:deensathi/...`) |
 | Firebase projects | staging `deen-sathi-staging`, prod `deen-sathi-35833` (display name "Deen Sathi") |
-| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid) |
+| Public web address | `https://deen-sathi-35833.web.app` (follows the prod project ID; custom domain after Eid; `AppUrls`) |
 | Play Store title (≤30 chars) | `Deen Sathi: সেহরি ইফতার নামাজ` |
 
 ### Key dates
@@ -97,7 +97,7 @@ mosque/community groups, recurring monthly khatm.
 | State | Riverpod (`Notifier`/`AsyncNotifier`, no code generation) |
 | Routing | go_router with `StatefulShellRoute` (5 tabs), path URLs on web |
 | HTTP | dio, wrapped by `ApiClient` (only used once a server exists) |
-| Local DB | drift (SQLite); `shared_preferences` for settings |
+| Local DB | Quran: bundled split JSON (no DB); drift (SQLite) when app data needs it; `shared_preferences` for settings |
 | Prayer times | `adhan_dart` (offline calculation) |
 | Notifications | `flutter_local_notifications` + `timezone` |
 | Qibla / widget | `flutter_qiblah`, `home_widget` |
@@ -170,9 +170,39 @@ the Firebase source started in `bootstrap()` (fetch in the background; 1 min
 interval on staging, 1 h on prod). It drives `hijri_offset_bd`,
 `ramadan_start_bd` (accepted only within 3 days of the calculated start) and
 `district_offsets` (±5 min). `firebase/remoteconfig.template.json` holds every
-parameter; a test keeps it equal to the app's defaults. Feature switches exist
-but no switchable screen is built yet. Not built yet: compact (iPhone SE) and
-tablet/desktop Home variants, district chip → Settings.
+parameter; a test keeps it equal to the app's defaults.
+
+Home layouts (`HomeLayout`, by window size only): compact on short phones
+(<700 high), one column on phones, two columns from 600 wide (wider when the
+system text is larger) up to 1160. The navigation rail becomes a 240-wide
+labelled sidebar from 1200.
+
+Last 10 nights mode (switch `feature_last10_nights`): from Maghrib on the 20th
+fast to Fajr on the 30th, Home shows a gold card with tonight's number
+(21–30), the odd nights and a button to the Laylatul Qadr dua (`/duas/:id`).
+The rule is `LastTenNights` in `core/calendar/`.
+
+Back buttons use `context.goBack()` (`app/router/back_navigation.dart`), which
+goes Home when nothing is behind the screen (deep link, browser refresh).
+
+More tab: tiles follow the feature switches (Zakat shows
+"শীঘ্রই" until built). Settings (`/settings`): location (`/settings/location`,
+the shared district picker with GPS; the Home district chip opens it),
+calculation (`/settings/prayer`: Karachi / MWL / Umm al-Qura / ISNA, Asr
+madhab, hand adjustments ±10 min for Fajr/Maghrib/Isha that add to the
+Remote Config district calibration), language. Sources (`/sources`): Tanzil,
+both Bangla translations and Saheeh with versions read from the bundled
+data, adhan_dart and district-data credits, privacy policy URL, Flutter's
+licence page. Links open in the browser through `LinkOpener`
+(`core/platform/links/`, url_launcher; https only).
+
+Quran (tab `/quran`, reader `/quran/:surah?ayah=N`): surah / para /
+bookmark lists with search, a "continue reading" card, and a reader that
+builds only visible ayahs outward from the opening ayah, saves the top ayah
+as last read when scrolling stops, toggles translation, changes text size,
+switches between the three translations, and opens footnotes on demand
+(`<b>` rendered as bold, text otherwise untouched). Reading prefs live in
+shared_preferences. The Arabic uses the system font until Amiri is bundled.
 
 Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
 khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
@@ -180,18 +210,155 @@ extra reading spreads over the remaining days (day 1 = 21 pages). The log is
 pages per calendar date in shared_preferences, on the device only. Juz start
 pages are a constant in `features/khatm/domain/quran_pages.dart` until the
 Quran build script provides Tanzil metadata. Switched-off features open
-`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে").
+`FeatureOffView` ("এই ফিচার এখন বন্ধ আছে"). "Continue" opens the reader at
+the next page through `/quran/page/:page`, which resolves a mushaf page to its
+first ayah.
+
+Ramadan tracker (tab `/tracker`, switch `feature_tracker`): fast, five
+prayers, taraweeh and Quran reading as a daily checklist; a strip of the 30
+Ramadan days (days after today can't be chosen), progress for the chosen day
+and a fasting streak. Ticks are stored per calendar date in
+shared_preferences (`tracker.log`), on the device only. Before Ramadan the
+tab says when it starts.
+
+Duas (tab `/duas`, switch `feature_duas`): four sections (Ramadan,
+morning-evening, prayer, daily); the chosen dua in full (title, when to say
+it, Arabic, pronunciation, meaning, source, copy button) and the section's
+other duas below it. Content: `assets/data/duas.json` (16 duas, Bangla and
+English for every field) with `"reviewed": false` — **it must be reviewed by
+a knowledgeable person before release**, then set to true. No audio (after
+Eid); copy instead of share until a share package is approved.
+
+Tasbih (`/tasbih`, from More; switch `feature_tasbih`): Subhanallah /
+Alhamdulillah / Allahu Akbar, tap anywhere around the ring to count (light
+haptic), 33 per dhikr then "সম্পন্ন" (counting continues), reset per dhikr,
+and today's total (starts again each day). Stored in shared_preferences
+(`tasbih.state`), on the device only.
+
+Qibla (`/qibla`, from More; switch `feature_qibla`): great-circle bearing
+from the chosen district to the Kaaba (`features/qibla/domain/qibla.dart`,
+checked against London/New York/Dhaka reference values), compass dial with
+the Kaaba on the rim, angle, 8-point direction and distance. The heading
+comes from `CompassService` (`core/platform/compass/`): on Android/iOS
+flutter_qiblah's sensor check + its compass stream (heading only — the
+bearing never needs GPS), behind a `dart.library.io` conditional import
+because the package uses `dart:io`; on the web and devices without a
+magnetometer `NoCompassService`, so north stays at the top and the card
+explains how to turn. With a heading the dial turns, and a pill says
+"facing the Qibla" (±5°) or which way to turn.
+
+Reminders (Android/iOS only): `ReminderPlanner`
+(`features/prayer_times/domain/entities/reminder_plan.dart`) turns the next
+10 days of schedules into notifications — Sehri 30 min before it ends and
+Iftar 10 min before (fasting days only), and optionally each of the five
+prayers at its start. `reminderSyncProvider` (watched by the app root)
+replaces everything on the device whenever the plan, district or language
+changes, worded in the app language; at most 300 on Android and 60 on iOS.
+`MobileNotificationService` uses flutter_local_notifications with UTC
+`TZDateTime`s (absolute moments, no time-zone database), two channels
+(Sehri & Iftar high, prayers default), exact alarms when the user allows
+them (inexact otherwise), and the plugin's boot receiver to survive
+reboots. Settings › রিমাইন্ডার: three switches (turning one on asks for
+permission first), an exact-alarm notice with "Allow", and an Android
+battery-saver help screen (`/settings/battery`). Not yet tried on a real
+phone.
+
+Android home-screen widgets (switch `feature_widget`): 2×2 countdown, 4×2
+countdown + today's five prayers, 4×1 next prayer + Iftar. `WidgetTimeline`
+(`features/prayer_times/domain/entities/widget_timeline.dart`) works out every
+change for the next 30 days (each prayer, Sehri end, Iftar, midnight; the same
+countdown rule as Home); `homeWidgetSyncProvider` (watched by the app root)
+words them in the app language and sends them as JSON through
+`HomeWidgetService` (`core/platform/home_widget/`, home_widget package, Android
+only). The Kotlin side (`android/.../widget/`) holds no prayer rule: it shows
+the step for now, counts down with a `Chronometer`, and sets its own alarm to
+refresh when the step ends (exact if the user allowed exact alarms, otherwise
+within 10 minutes; home_widget's scheduler can be an hour late then). After 30 days without opening the
+app it asks to open it. The countdown digits follow the phone's language, not
+the app's (a `Chronometer` limit); all other text follows the app.
+Widget colours are repeated in `res/values/colors.xml`.
+
+Crash reports (Crashlytics, Android/iOS): `CrashReporter`
+(`core/platform/crash/`); `installCrashHandlers` in `bootstrap()` sends every
+uncaught error, `crashReportingSyncProvider` follows Settings › গোপনীয়তা
+(on by default; off also deletes unsent reports). Never attach a name,
+district, tracker or reading data. Prod debug builds never send. Before
+obfuscated releases, upload the Dart symbols (`firebase
+crashlytics:symbols:upload`).
+
+Push messages (FCM, Android only): `PushService` (`core/platform/push/`).
+Nothing is registered until onboarding is finished; then `pushSyncProvider`
+(`core/push/`) puts the phone on `bd` + its language topic at every launch.
+Android shows messages itself while the app is closed (channel
+`announcements`, set in the manifest); while it is open the app shows them
+through `NotificationService`. A `route` key in the message data (e.g.
+`/timetable`) opens that screen on tap; anything that isn't a screen of this
+app is ignored (`app/router/push_opener.dart`).
+
+Group Khatm (built, not tried on a real Firebase project yet; switch
+`feature_group_khatm` stays off): `/groups` (list, from More and the Khatm
+planner), `/groups/new`, `/groups/join` (paste a code), `/groups/:id` (progress,
+30-juz grid, my juz, members, invite code, owner's menu) and
+`/groups/:id/settings` (the new-group form again). Looking around creates no
+account: the name sheet (`ensureGroupProfile`) appears on the first create or
+join and signs in then. `groupProvider` is one live group; `GroupActions`
+(widgets) runs sheet → confirmation → `GroupActionsController`. Screen tests
+use `MemoryDocumentStore` with the real repository. Messages at the bottom go
+through `showMessage` (`core/widgets/app_message.dart`), the clipboard through
+`AppClipboard` (browsers may refuse it). The rules in Dart (`features/group_khatm/domain/`: limits, who may
+claim/release/finish a juz, successor, even split, invite codes, deadlines)
+and `firebase/firestore.rules`, tested by `firebase/test/run.sh` on the local
+emulator (no npm packages; also a CI job). `GroupKhatmRepository` →
+`FirestoreGroupKhatmRepository`; every write is built in
+`data/group_writes.dart`, and `group_rules_emulator_test.dart` sends them
+through the real rules. Firestore sits behind `DocumentStore`
+(`core/firestore/`): a commit needs the server (no offline queue), a read
+falls back to the phone's copy. A refused change is tried once more with the
+newest group, then reported as `conflict`. Sign-in is anonymous
+(`core/auth/`) and happens only when a user first uses an online feature.
+Reporting (`showReportSheet`, one of four reasons, no free text): a member by
+tapping them, the group from its menu (not by its owner); blocked users can't,
+and a second report about the same thing is refused. Reports land in
+`reports/`; until the admin panel exists they can only be read in the Firebase
+console. Hiding a member (from their sheet) is local: `hiddenMembersProvider`
+keeps their id in shared_preferences and `GroupKhatm.hiding` swaps the name for
+"লুকানো সদস্য" on the group screen; nothing is written to the server.
+
+Invite links: `https://<flavor's web.app host>/join/<code>` (`AppUrls.groupInvite`;
+host in `AppConfig.webBaseUrl` and `inviteHost` in `build.gradle.kts`). The app
+opens `/join/:code` with the code filled in and never joins by itself; on first
+launch the link waits for onboarding. The code field also accepts a whole link.
+Copy only: a share sheet needs a package. `firebase/hosting/` (section `hosting` in
+`firebase.json`, local preview: `firebase emulators:start --only hosting
+--project demo-deensathi`) has the page browsers show for a link, the privacy
+policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]`) and
+`assetlinks.json` (this Mac's debug key for staging only; add the Play signing
+fingerprint for prod).
+
+Account (`/settings/account`, `AccountScreen`; works with the switch off):
+`AccountDeletionController` leaves every group (`deleteProfile`), deletes the
+profile, then the sign-in; repeating it after a failure finishes the rest. A
+blocked user only leaves the groups; a job must delete that profile. Data on
+the phone stays. Tracker sync must add its documents to `deleteProfile`.
+
+Still to do before switching Group Khatm on: a contact address on the web
+pages, deploy Hosting and the rules (neither is deployed), try it on
+staging. How writes work: create, join, new code and delete
+are batches; removing a member must also replace the invite code; an even
+split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
+whose taker has left counts as free. A refused write may report "maximum of
+1000 expressions": the emulator says that while explaining a refusal.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
-for offsets and FCM topics) and `core/settings/` (`AppSettings` in
-shared_preferences: language, district, reminders, onboarded). Both are loaded
+for offsets) and `core/settings/` (`AppSettings` in
+shared_preferences: language, district, reminders, onboarded, crash reports). Both are loaded
 in `bootstrap()` before the first frame.
 
 Firebase core is connected: `bootstrap()` calls `Firebase.initializeApp` with
 the flavor's `firebase_options_<flavor>.dart`; Android reads
-`android/app/src/<flavor>/google-services.json`. Remote Config is in use;
-Crashlytics and FCM are not yet. To regenerate, run `flutterfire configure`
+`android/app/src/<flavor>/google-services.json`. Remote Config,
+Crashlytics and FCM are in use. To regenerate, run `flutterfire configure`
 with the project IDs from section 1.
 
 Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
@@ -237,11 +404,14 @@ to `main` and `dev`.
 - **Metadata** (surah names, ayah counts, juz and 604-page boundaries): Tanzil
   metadata. Bangla surah names written by us.
 - Build script `tool/quran/build_quran.py` (Python standard library):
-  `fetch` downloads into `tool/quran/sources/`, `build` writes
-  `assets/quran/quran.sqlite` + `assets/quran/surah/NNN.json` + `index.json`,
-  `verify` (CI) checks counts and that every text is byte-identical to the
-  source. Zakaria's footnotes are long commentary, so the data is large
-  (SQLite 21 MB, JSON 19 MB; ~4.5 MB each compressed).
+  `fetch` downloads into `tool/quran/sources/`, `build` writes split JSON to
+  `assets/quran/` — `index.json`, `ar/NNN.json` (Arabic + juz/page/sajda),
+  `tr/<key>/NNN.json` (translation text), `fn/<key>/NNN.json` (footnotes,
+  loaded only when opened) — and `verify` (CI) checks counts and that every
+  text is byte-identical to the source. Same files on every platform; opening
+  Al-Baqarah loads ~280 KB (Zakaria's footnotes alone are 1 MB, so they stay
+  separate). Bangla surah names: `tool/quran/surah_names_bn.json` (ours;
+  review before release).
 - CI check: 114 surahs, 6,236 ayahs, checksum identical to the source.
 - **Never edit, trim or "fix" Quran or translation text in code.**
 - Quran Foundation API (audio, tafsir) needs a server holding the secret → after Eid.
@@ -274,7 +444,7 @@ and JSON files are committed (public IDs); service account keys never are.
 |---|---|---|
 | Week 2 | Crashlytics | Both projects |
 | Week 2 | Remote Config | Parameters in section 9 |
-| Week 2 | FCM | Topics: `bd`, `district-<name>`, `lang-bn`, `lang-en` (subscribed on device; no location on the server) |
+| Week 2 | FCM | Topics: `bd`, `lang-bn`, `lang-en` (subscribed on device; no district topic, so the server never learns the district) |
 | Week 3 | Auth | Anonymous + Google; add SHA-1/SHA-256 (debug for staging, Play signing for prod) |
 | Week 3 | App Check | Play Integrity (Android), reCAPTCHA **v3** (web). Monitor mode, enforce in week 8 |
 | Week 3 | Hosting | Privacy policy, account-deletion page; admin panel in week 6 |
@@ -321,13 +491,16 @@ Rule: whoever creates a prayer-time draft can never approve it.
 ### Firestore model
 
 ```
-users/{uid}                     displayName, provider, blocked, groupIds (≤10), syncEnabled
+users/{uid}                     displayName, provider, blocked, groupIds (≤10),
+                                ownedGroupIds (≤5), syncEnabled
 users/{uid}/tracker/{yyyy-mm}   one doc per month, only if sync is on
 groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers, status,
-                                members: {uid: {name, joinedAt}},
+                                round, inviteCode, createdAt, lastJuz (the juz a write changes),
+                                members: {uid: {name, joinedAt, invite: code used}},
                                 juz: {"1": {uid, status: claimed|done, at}, ...}, doneCount
 inviteCodes/{code}              groupId   (get by exact code only; listing denied)
 reports/{reportId}              target, reason, reporterUid, createdAt, status
+                                (id = reporter_group_target: one report each)
 config/flags                    online feature switches mirrored here so rules can read them
 admin/drafts, admin/pushQueue, admin/audit   staff only
 ```
@@ -336,7 +509,9 @@ admin/drafts, admin/pushQueue, admin/audit   staff only
 - Invite codes: long and random (≥128 bits).
 - Security rules: members write only their own juz and member entry; only the
   owner changes settings; `ownerUid` changes only via handover; writes to an
-  online feature are denied when `config/flags` has it off.
+  online feature are denied when `config/flags` has it off. Leaving a group,
+  deleting an own group and deleting the account always work (a blocked
+  user's account is deleted by a job).
 - Every rule has an emulator test in CI.
 - App shows cached group data when a read fails (offline or quota exceeded).
 
@@ -571,7 +746,8 @@ moderation for Group Khatm.
 
 1. **One task from section 13 per session.** Small branch, small pull request.
 2. **Before saying a task is done:** `dart format .`, `flutter analyze` (zero
-   issues, infos included), `flutter test` all pass. Add tests for every domain
+   issues, infos included), `flutter test` all pass (outside Bangladesh:
+   `TZ=Asia/Dhaka flutter test`, as in CI). Add tests for every domain
    rule, controller and repository you touch.
 3. **Follow `CONVENTIONS.md` strictly** — especially no inline colours, sizes,
    URLs, routes or strings; logic out of `build()`; widgets never call data
@@ -620,3 +796,25 @@ moderation for Group Khatm.
 | 2026-11-29 | Khatm planner: daily target = ceil(remaining ÷ days left) (day 1 = 21, not 20, so 30 days cover 604 pages); log stored per date so an announced Ramadan start keeps it correct |
 | 2026-11-29 | Two Bangla translations shipped (Zakaria and Rowwad), the user chooses; English = Saheeh International; all via QuranEnc API |
 | 2026-11-29 | Quran build script in Python (stdlib only, downloads via curl); juz page table in the Khatm planner verified against Tanzil metadata |
+| 2026-11-29 | Quran data = split JSON on every platform (no SQLite/drift for the Quran): least memory and load time; footnotes in separate files loaded on demand |
+| 2026-11-29 | Prayer-time settings: user method/madhab override and ±10 min hand adjustments (Fajr, Maghrib, Isha) on top of the remote district calibration |
+| 2026-11-29 | Riverpod stays 3.3.2 (3.5 needs Dart 3.12); the router listens to the prayer-times chain to avoid a 3.3 mid-frame rebuild when hidden screens resume |
+| 2026-11-30 | url_launcher added behind `LinkOpener` (https only); Android declares an https VIEW query |
+| 2026-11-30 | Tracker: 8 daily items stored per date on the device; earlier days editable, future days not; streak = consecutive days with the fast ticked (today counts once ticked) |
+| 2026-11-30 | Duas: bundled JSON with a `reviewed` flag; only duas with a hadith source (no fasting niyyah wording, which has none); copy to clipboard instead of share for now |
+| 2026-11-30 | Tasbih: target 33 per dhikr, counts kept until reset, daily total resets at midnight; haptic via Flutter's HapticFeedback (no package) |
+| 2026-11-30 | Qibla: bearing from the district HQ (no GPS needed); live compass behind `CompassService`, plugin pending approval |
+| 2026-11-30 | flutter_qiblah 3.2.0 (+ flutter_compass_v2 declared directly) for the live compass; its ACCESS_FINE_LOCATION is removed in the manifest (coarse only) |
+| 2026-11-30 | Reminders: flutter_local_notifications + timezone (UTC only); plan 10 days ahead and re-plan on every launch/change; SCHEDULE_EXACT_ALARM asked in Settings (not USE_EXACT_ALARM, which Play restricts); prayer reminder = plain notification, no adhan sound yet |
+| 2026-12-24 | Last 10 nights: a night starts at Maghrib of the day before, so the mode starts at Maghrib on the 20th fast; by day it shows the coming night |
+| 2026-12-24 | home_widget 0.10 (approved) for the Android widgets: native layouts, all rules and wording prepared in Dart 30 days ahead; countdown = system `Chronometer` (no per-minute wake-ups); iOS deployment target 13 → 15 (home_widget needs 14, Firebase already needed 15) |
+| 2026-12-24 | Push topics are `bd`, `lang-bn`, `lang-en` only: a `district-<name>` topic would tell Google the user's district |
+| 2026-12-24 | Crash reports on by default with an off switch in Settings; the privacy policy and Play Data safety form must mention Crashlytics and FCM |
+| 2026-12-24 | firebase_crashlytics 6.0.1 and firebase_messaging 17.0.1 pinned exactly: later versions need Flutter 3.44 (CI uses 3.38.6) |
+| 2026-12-24 | Group Khatm rules need extra fields: `ownedGroupIds`, `inviteCode`, `members.*.invite`, `round`, `lastJuz`; a member entry must carry the current invite code, and removing a member replaces the code, so they can't rejoin with the old link |
+| 2026-12-24 | Rule tests use Node's test runner and the emulator's REST API (no npm packages) |
+| 2026-12-24 | firebase_auth 7.0.1 and cloud_firestore 7.1.0 pinned (last versions for Flutter 3.38.6); group changes never queue offline, so nobody thinks they hold a juz the server later refuses |
+| 2026-12-24 | Kotlin Gradle plugin 2.2.20 → 2.3.21: firebase_auth's Android library is built with Kotlin 2.4, which 2.2 can't read |
+| 2026-12-28 | Hiding a member is per phone and reversible, applies in every group and is never sent to the server |
+| 2026-12-28 | Invite links use each flavor's Firebase Hosting address and only fill in the code; the user still taps Join |
+| 2026-12-28 | Deleting the account keeps finished juz and reports with only the random id; if Firebase refuses to delete an old anonymous sign-in, the app signs out and an empty id stays |

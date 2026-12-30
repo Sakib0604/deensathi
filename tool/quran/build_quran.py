@@ -2,7 +2,7 @@
 """Quran data for Deen Sathi: fetch the sources, build app data, verify it.
 
     python3 -I tool/quran/build_quran.py fetch    # download into tool/quran/sources/
-    python3 -I tool/quran/build_quran.py build    # write assets/quran/
+    python3 -I tool/quran/build_quran.py build    # write assets/quran/ (split JSON)
     python3 -I tool/quran/build_quran.py verify   # CI: outputs == sources
 
 Sources (see CLAUDE.md section 5; never edit their text):
@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
+import shutil
 import sys
 import time
 import subprocess
@@ -209,6 +209,26 @@ def _digest(parts) -> str:
 
 
 # ── build ────────────────────────────────────────────────────────────────
+#
+# Output layout (small files, so opening a surah loads only what is shown):
+#   index.json                 surahs (with Bangla names), juz starts,
+#                              translations + versions, checksums, sources
+#   ar/NNN.json                {"bismillah", "ayahs": [[text, juz, page, sajda], ...]}
+#   tr/<key>/NNN.json          [translation text per ayah]
+#   fn/<key>/NNN.json          [footnotes per ayah] - loaded only on demand
+
+
+def _write_json(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(value, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
+def _surah_names_bn() -> dict[int, str]:
+    names = json.loads((ROOT / "tool" / "quran" / "surah_names_bn.json").read_text(encoding="utf-8"))
+    return {int(k): v for k, v in names.items() if not k.startswith("_")}
 
 
 def build() -> None:
@@ -216,6 +236,7 @@ def build() -> None:
     bismillah = _bismillah()
     meta = _metadata()
     manifest = _manifest()
+    names_bn = _surah_names_bn()
     translations = {t["key"]: _translation(t["key"]) for t in TRANSLATIONS}
     versions = {t["key"]: t for t in manifest["translations"]}
 
@@ -224,84 +245,31 @@ def build() -> None:
     page_of = {k: _start_of(meta["pages"], *k) for k in keys}
     sajdas = set(meta["sajdas"])
 
-    (OUT / "surah").mkdir(parents=True, exist_ok=True)
-    db_path = OUT / "quran.sqlite"
-    if db_path.exists():
-        db_path.unlink()
-    db = sqlite3.connect(db_path)
-    db.executescript(
-        """
-        CREATE TABLE surah (id INTEGER PRIMARY KEY, ayah_count INTEGER,
-          name_ar TEXT, name_translit TEXT, name_en TEXT, revelation TEXT,
-          revelation_order INTEGER, rukus INTEGER, bismillah TEXT);
-        CREATE TABLE ayah (surah INTEGER, ayah INTEGER, text_ar TEXT,
-          juz INTEGER, page INTEGER, sajda INTEGER,
-          PRIMARY KEY (surah, ayah));
-        CREATE TABLE translation (key TEXT PRIMARY KEY, language TEXT,
-          name TEXT, publisher TEXT, title TEXT, version TEXT);
-        CREATE TABLE ayah_translation (key TEXT, surah INTEGER, ayah INTEGER,
-          text TEXT, footnotes TEXT, PRIMARY KEY (key, surah, ayah));
-        CREATE TABLE info (name TEXT PRIMARY KEY, value TEXT);
-        """
-    )
-
-    for t in TRANSLATIONS:
-        v = versions[t["key"]]
-        db.execute(
-            "INSERT INTO translation VALUES (?,?,?,?,?,?)",
-            (t["key"], t["language"], t["name"], t["publisher"], v["title"], v["version"]),
-        )
-
+    shutil.rmtree(OUT, ignore_errors=True)
     for s in meta["suras"]:
         sid = s["index"]
-        db.execute(
-            "INSERT INTO surah VALUES (?,?,?,?,?,?,?,?,?)",
-            (sid, s["ayas"], s["name"], s["tname"], s["ename"], s["type"],
-             s["order"], s["rukus"], bismillah.get(sid)),
+        ayahs = range(1, s["ayas"] + 1)
+        _write_json(
+            OUT / "ar" / f"{sid:03d}.json",
+            {
+                "bismillah": bismillah.get(sid),
+                "ayahs": [
+                    [arabic[(sid, a)], juz_of[(sid, a)], page_of[(sid, a)], int((sid, a) in sajdas)]
+                    for a in ayahs
+                ],
+            },
         )
-        ayahs = []
-        for a in range(1, s["ayas"] + 1):
-            k = (sid, a)
-            db.execute(
-                "INSERT INTO ayah VALUES (?,?,?,?,?,?)",
-                (sid, a, arabic[k], juz_of[k], page_of[k], int(k in sajdas)),
-            )
-            entry = {
-                "n": a,
-                "ar": arabic[k],
-                "juz": juz_of[k],
-                "page": page_of[k],
-                "tr": {},
-            }
-            if k in sajdas:
-                entry["sajda"] = True
-            for t in TRANSLATIONS:
-                row = translations[t["key"]][k]
-                db.execute(
-                    "INSERT INTO ayah_translation VALUES (?,?,?,?,?)",
-                    (t["key"], sid, a, row["text"], row["footnotes"]),
-                )
-                entry["tr"][t["key"]] = row
-            ayahs.append(entry)
-        surah_json = {
-            "id": sid,
-            "name_ar": s["name"],
-            "name_translit": s["tname"],
-            "name_en": s["ename"],
-            "revelation": s["type"],
-            "bismillah": bismillah.get(sid),
-            "ayahs": ayahs,
-        }
-        (OUT / "surah" / f"{sid:03d}.json").write_text(
-            json.dumps(surah_json, ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8",
-        )
+        for t in TRANSLATIONS:
+            rows = translations[t["key"]]
+            _write_json(OUT / "tr" / t["key"] / f"{sid:03d}.json", [rows[(sid, a)]["text"] for a in ayahs])
+            _write_json(OUT / "fn" / t["key"] / f"{sid:03d}.json", [rows[(sid, a)]["footnotes"] for a in ayahs])
 
     index = {
         "surahs": [
             {"id": s["index"], "ayahs": s["ayas"], "name_ar": s["name"],
-             "name_translit": s["tname"], "name_en": s["ename"],
-             "revelation": s["type"]}
+             "name_bn": names_bn[s["index"]], "name_translit": s["tname"],
+             "name_en": s["ename"], "revelation": s["type"],
+             "page": page_of[(s["index"], 1)]}
             for s in meta["suras"]
         ],
         "juz_starts": [{"surah": s, "ayah": a, "page": page_of[(s, a)]} for s, a in meta["juz"]],
@@ -318,15 +286,9 @@ def build() -> None:
             "translations": "QuranEnc.com",
         },
     }
-    for name, value in (("index", index),):
-        (OUT / f"{name}.json").write_text(
-            json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
-    for k, v in index["checksums"].items():
-        db.execute("INSERT INTO info VALUES (?,?)", (f"sha256_{k}", v))
-    db.commit()
-    db.execute("VACUUM")
-    db.close()
+    (OUT / "index.json").write_text(
+        json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     print(f"built {len(meta['suras'])} surahs, {len(keys)} ayahs -> {OUT.relative_to(ROOT)}")
 
 
@@ -339,6 +301,10 @@ def _checksums(arabic, translations) -> dict[str, str]:
 
 
 # ── verify ───────────────────────────────────────────────────────────────
+
+
+def _read(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def verify() -> None:
@@ -355,38 +321,31 @@ def verify() -> None:
         if set(rows) != set(arabic):
             errors.append(f"{key}: ayah set differs from the Arabic text")
 
-    expected = _checksums(arabic, translations)
-    index = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
-    if index["checksums"] != expected:
+    index = _read(OUT / "index.json")
+    if index["checksums"] != _checksums(arabic, translations):
         errors.append("index.json checksums differ from the sources")
+    if len(index["surahs"]) != SURAH_COUNT or any(not s["name_bn"] for s in index["surahs"]):
+        errors.append("index.json: surah list or Bangla names incomplete")
 
     # Every output text must be byte-identical to its source.
     seen = 0
     for s in meta["suras"]:
-        data = json.loads((OUT / "surah" / f"{s['index']:03d}.json").read_text(encoding="utf-8"))
-        if len(data["ayahs"]) != s["ayas"]:
-            errors.append(f"surah {s['index']}: {len(data['ayahs'])} ayahs")
-        for entry in data["ayahs"]:
-            k = (s["index"], entry["n"])
+        sid = s["index"]
+        ar = _read(OUT / "ar" / f"{sid:03d}.json")["ayahs"]
+        if len(ar) != s["ayas"]:
+            errors.append(f"surah {sid}: {len(ar)} Arabic ayahs")
+        for a, row in enumerate(ar, start=1):
             seen += 1
-            if entry["ar"] != arabic[k]:
-                errors.append(f"{k}: Arabic text changed")
-            for key, rows in translations.items():
-                if entry["tr"][key] != rows[k]:
-                    errors.append(f"{k}: {key} text changed")
+            if row[0] != arabic[(sid, a)]:
+                errors.append(f"{(sid, a)}: Arabic text changed")
+        for key, rows in translations.items():
+            texts = _read(OUT / "tr" / key / f"{sid:03d}.json")
+            notes = _read(OUT / "fn" / key / f"{sid:03d}.json")
+            for a in range(1, s["ayas"] + 1):
+                if texts[a - 1] != rows[(sid, a)]["text"] or notes[a - 1] != rows[(sid, a)]["footnotes"]:
+                    errors.append(f"{(sid, a)}: {key} text changed")
     if seen != AYAH_COUNT:
         errors.append(f"json: {seen} ayahs")
-
-    db = sqlite3.connect(OUT / "quran.sqlite")
-    if db.execute("SELECT count(*) FROM surah").fetchone()[0] != SURAH_COUNT:
-        errors.append("sqlite: surah count")
-    for s, a, text in db.execute("SELECT surah, ayah, text_ar FROM ayah"):
-        if arabic.get((s, a)) != text:
-            errors.append(f"sqlite {(s, a)}: Arabic text changed")
-    for key, s, a, text, notes in db.execute("SELECT * FROM ayah_translation"):
-        if translations[key].get((s, a)) != {"text": text, "footnotes": notes}:
-            errors.append(f"sqlite {(s, a)}: {key} text changed")
-    db.close()
 
     if errors:
         print("\n".join(errors[:50]))

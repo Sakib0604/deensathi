@@ -1,0 +1,412 @@
+{
+  "_note": "All dua content must be reviewed by a knowledgeable person before release (CLAUDE.md section 5). Set reviewed to true only after that review.",
+  "reviewed": false,
+  "categories": [
+    "ramadan",
+    "morningEvening",
+    "prayer",
+    "daily"
+  ],
+  "duas": [
+    {
+      "id": "iftar",
+      "category": "ramadan",
+      "title": {
+        "bn": "ইফতারের দোয়া",
+        "en": "Dua at iftar"
+      },
+      "when": {
+        "bn": "ইফতারের পর",
+        "en": "After breaking the fast"
+      },
+      "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+      "pronunciation": {
+        "bn": "যাহাবায যামাউ, ওয়াবতাল্লাতিল উরূকু, ওয়া সাবাতাল আজরু ইনশাআল্লাহ।",
+        "en": "Dhahaba al-zama'u, wabtallat al-'uruqu, wa thabata al-ajru in sha' Allah."
+      },
+      "meaning": {
+        "bn": "পিপাসা দূর হলো, শিরাগুলো সিক্ত হলো এবং আল্লাহ চাইলে সওয়াব নিশ্চিত হলো।",
+        "en": "The thirst has gone, the veins are moistened, and the reward is certain, if Allah wills."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ২৩৫৭",
+        "en": "Sunan Abu Dawud 2357"
+      }
+    },
+    {
+      "id": "laylatul-qadr",
+      "category": "ramadan",
+      "title": {
+        "bn": "লাইলাতুল কদরের দোয়া",
+        "en": "Dua for Laylatul Qadr"
+      },
+      "when": {
+        "bn": "শেষ দশ রাতে",
+        "en": "In the last ten nights"
+      },
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "pronunciation": {
+        "bn": "আল্লাহুম্মা ইন্নাকা আফুওউন তুহিব্বুল আফওয়া ফা'ফু আন্নি।",
+        "en": "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন, অতএব আমাকে ক্ষমা করুন।",
+        "en": "O Allah, You are Most Forgiving and love to forgive, so forgive me."
+      },
+      "source": {
+        "bn": "জামে আত-তিরমিযী, ৩৫১৩",
+        "en": "Jami at-Tirmidhi 3513"
+      }
+    },
+    {
+      "id": "new-moon",
+      "category": "ramadan",
+      "title": {
+        "bn": "নতুন চাঁদ দেখার দোয়া",
+        "en": "Dua on seeing the new moon"
+      },
+      "when": {
+        "bn": "নতুন চাঁদ দেখলে",
+        "en": "On seeing the new moon"
+      },
+      "arabic": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ",
+      "pronunciation": {
+        "bn": "আল্লাহুম্মা আহিল্লাহু আলাইনা বিল ইউমনি ওয়াল ঈমানি, ওয়াস সালামাতি ওয়াল ইসলাম, রাব্বি ওয়া রাব্বুকাল্লাহ।",
+        "en": "Allahumma ahillahu 'alayna bil-yumni wal-iman, was-salamati wal-Islam, rabbi wa rabbuk-Allah."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, এ চাঁদকে আমাদের জন্য বরকত, ঈমান, নিরাপত্তা ও ইসলামের সাথে উদিত করুন। (হে চাঁদ) আমার ও তোমার রব আল্লাহ।",
+        "en": "O Allah, bring it over us with blessing and faith, safety and Islam. My Lord and your Lord is Allah."
+      },
+      "source": {
+        "bn": "জামে আত-তিরমিযী, ৩৪৫১",
+        "en": "Jami at-Tirmidhi 3451"
+      }
+    },
+    {
+      "id": "fasting-provoked",
+      "category": "ramadan",
+      "title": {
+        "bn": "কেউ ঝগড়া করতে চাইলে",
+        "en": "When someone provokes you while fasting"
+      },
+      "when": {
+        "bn": "রোজা অবস্থায়",
+        "en": "While fasting"
+      },
+      "arabic": "إِنِّي صَائِمٌ",
+      "pronunciation": {
+        "bn": "ইন্নি সা-ইমুন।",
+        "en": "Inni sa'im."
+      },
+      "meaning": {
+        "bn": "আমি রোজাদার।",
+        "en": "I am fasting."
+      },
+      "source": {
+        "bn": "সহীহ বুখারী, ১৯০৪",
+        "en": "Sahih al-Bukhari 1904"
+      }
+    },
+    {
+      "id": "iftar-host",
+      "category": "ramadan",
+      "title": {
+        "bn": "কারও বাড়িতে ইফতার করলে",
+        "en": "After iftar at someone's home"
+      },
+      "when": {
+        "bn": "মেজবানের জন্য",
+        "en": "For the host"
+      },
+      "arabic": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلَائِكَةُ",
+      "pronunciation": {
+        "bn": "আফতারা ইনদাকুমুস সা-ইমূন, ওয়া আকালা ত্বআমাকুমুল আবরার, ওয়া সাল্লাত আলাইকুমুল মালা-ইকাহ।",
+        "en": "Aftara 'indakumus-sa'imun, wa akala ta'amakumul-abrar, wa sallat 'alaykumul-mala'ikah."
+      },
+      "meaning": {
+        "bn": "রোজাদাররা তোমাদের কাছে ইফতার করুক, নেককাররা তোমাদের খাবার খাক এবং ফেরেশতারা তোমাদের জন্য দোয়া করুক।",
+        "en": "May fasting people break their fast with you, may the righteous eat your food, and may the angels pray for you."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ৩৮৫৪",
+        "en": "Sunan Abu Dawud 3854"
+      }
+    },
+    {
+      "id": "sayyidul-istighfar",
+      "category": "morningEvening",
+      "title": {
+        "bn": "সাইয়িদুল ইস্তিগফার",
+        "en": "The best prayer for forgiveness"
+      },
+      "when": {
+        "bn": "সকালে ও সন্ধ্যায়",
+        "en": "Morning and evening"
+      },
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "pronunciation": {
+        "bn": "আল্লাহুম্মা আনতা রাব্বি, লা ইলাহা ইল্লা আনতা, খালাকতানি ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাত্বা'তু, আউযু বিকা মিন শাররি মা সানা'তু, আবূউ লাকা বিনি'মাতিকা আলাইয়্যা, ওয়া আবূউ লাকা বিযাম্বি, ফাগফিরলি, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।",
+        "en": "Allahumma anta rabbi, la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bi-ni'matika 'alayya, wa abu'u laka bi-dhanbi, faghfir li, fa-innahu la yaghfirudh-dhunuba illa anta."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, আপনি আমার রব, আপনি ছাড়া কোনো ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা। আমি সাধ্যমতো আপনার সাথে করা অঙ্গীকার ও প্রতিশ্রুতির উপর আছি। আমার কৃতকর্মের মন্দ থেকে আপনার আশ্রয় চাই। আমার উপর আপনার নিয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি। অতএব আমাকে ক্ষমা করুন, কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।",
+        "en": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You."
+      },
+      "source": {
+        "bn": "সহীহ বুখারী, ৬৩০৬",
+        "en": "Sahih al-Bukhari 6306"
+      }
+    },
+    {
+      "id": "bismillah-protection",
+      "category": "morningEvening",
+      "title": {
+        "bn": "বিপদ থেকে হেফাজতের দোয়া",
+        "en": "Dua for protection"
+      },
+      "when": {
+        "bn": "সকালে ও সন্ধ্যায় ৩ বার",
+        "en": "3 times, morning and evening"
+      },
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "pronunciation": {
+        "bn": "বিসমিল্লাহিল্লাযী লা ইয়াদুররু মা'আসমিহী শাইউন ফিল আরদি ওয়ালা ফিস সামা-ই, ওয়া হুয়াস সামী'উল আলীম।",
+        "en": "Bismillahil-ladhi la yadurru ma'as-mihi shay'un fil-ardi wa la fis-sama'i, wa huwas-sami'ul-'alim."
+      },
+      "meaning": {
+        "bn": "আল্লাহর নামে, যাঁর নামের সাথে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না। তিনি সর্বশ্রোতা, সর্বজ্ঞ।",
+        "en": "In the name of Allah, with whose name nothing on earth or in heaven can cause harm, and He is the All-Hearing, the All-Knowing."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ৫০৮৮; জামে আত-তিরমিযী, ৩৩৮৮",
+        "en": "Sunan Abu Dawud 5088; Jami at-Tirmidhi 3388"
+      }
+    },
+    {
+      "id": "subhanallah-wa-bihamdihi",
+      "category": "morningEvening",
+      "title": {
+        "bn": "সুবহানাল্লাহি ওয়া বিহামদিহী",
+        "en": "Glorifying Allah"
+      },
+      "when": {
+        "bn": "সকালে ও সন্ধ্যায় ১০০ বার",
+        "en": "100 times, morning and evening"
+      },
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "pronunciation": {
+        "bn": "সুবহানাল্লাহি ওয়া বিহামদিহী।",
+        "en": "Subhan-Allahi wa bihamdihi."
+      },
+      "meaning": {
+        "bn": "আল্লাহর পবিত্রতা ঘোষণা করছি তাঁর প্রশংসার সাথে।",
+        "en": "Glory be to Allah and praise be to Him."
+      },
+      "source": {
+        "bn": "সহীহ মুসলিম, ২৬৯২",
+        "en": "Sahih Muslim 2692"
+      }
+    },
+    {
+      "id": "after-adhan",
+      "category": "prayer",
+      "title": {
+        "bn": "আজানের পরের দোয়া",
+        "en": "Dua after the adhan"
+      },
+      "when": {
+        "bn": "আজান শেষ হলে",
+        "en": "After the adhan"
+      },
+      "arabic": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+      "pronunciation": {
+        "bn": "আল্লাহুম্মা রাব্বা হাযিহিদ দা'ওয়াতিত তা-ম্মাহ, ওয়াস সালাতিল কা-ইমাহ, আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদীলাহ, ওয়াব'আসহু মাকামাম মাহমূদানিল্লাযী ওয়া'আদতাহ।",
+        "en": "Allahumma rabba hadhihid-da'watit-tammah, was-salatil-qa'imah, ati Muhammadanil-wasilata wal-fadilah, wab'athhu maqamam mahmudanil-ladhi wa'adtah."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, এই পরিপূর্ণ আহ্বান ও প্রতিষ্ঠিত নামাজের রব, মুহাম্মাদ (সা.)-কে ওসিলা ও মর্যাদা দান করুন এবং তাঁকে সেই প্রশংসিত স্থানে পৌঁছে দিন, যার প্রতিশ্রুতি আপনি তাঁকে দিয়েছেন।",
+        "en": "O Allah, Lord of this perfect call and the prayer about to be established, grant Muhammad the Wasilah and excellence, and raise him to the praised station You have promised him."
+      },
+      "source": {
+        "bn": "সহীহ বুখারী, ৬১৪",
+        "en": "Sahih al-Bukhari 614"
+      }
+    },
+    {
+      "id": "after-salah",
+      "category": "prayer",
+      "title": {
+        "bn": "ফরজ নামাজের পর",
+        "en": "After the obligatory prayer"
+      },
+      "when": {
+        "bn": "সালাম ফেরানোর পর",
+        "en": "After the salam"
+      },
+      "arabic": "أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      "pronunciation": {
+        "bn": "আসতাগফিরুল্লাহ (৩ বার)। আল্লাহুম্মা আনতাস সালাম, ওয়া মিনকাস সালাম, তাবারাকতা ইয়া যাল জালালি ওয়াল ইকরাম।",
+        "en": "Astaghfirullah (3 times). Allahumma antas-salam wa minkas-salam, tabarakta ya dhal-jalali wal-ikram."
+      },
+      "meaning": {
+        "bn": "আমি আল্লাহর কাছে ক্ষমা চাই (৩ বার)। হে আল্লাহ, আপনিই শান্তি, আপনার কাছ থেকেই শান্তি। হে মহিমা ও সম্মানের অধিকারী, আপনি বরকতময়।",
+        "en": "I ask Allah for forgiveness (3 times). O Allah, You are Peace and from You comes peace. Blessed are You, Owner of majesty and honour."
+      },
+      "source": {
+        "bn": "সহীহ মুসলিম, ৫৯১",
+        "en": "Sahih Muslim 591"
+      }
+    },
+    {
+      "id": "enter-mosque",
+      "category": "prayer",
+      "title": {
+        "bn": "মসজিদে প্রবেশের দোয়া",
+        "en": "Entering the mosque"
+      },
+      "when": {
+        "bn": "মসজিদে ঢোকার সময়",
+        "en": "When entering"
+      },
+      "arabic": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "pronunciation": {
+        "bn": "আল্লাহুম্মাফতাহ লী আবওয়াবা রাহমাতিক।",
+        "en": "Allahummaf-tah li abwaba rahmatik."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, আমার জন্য আপনার রহমতের দরজাগুলো খুলে দিন।",
+        "en": "O Allah, open the gates of Your mercy for me."
+      },
+      "source": {
+        "bn": "সহীহ মুসলিম, ৭১৩",
+        "en": "Sahih Muslim 713"
+      }
+    },
+    {
+      "id": "before-eating",
+      "category": "daily",
+      "title": {
+        "bn": "খাওয়ার শুরুতে ভুলে গেলে",
+        "en": "If you forgot Bismillah before eating"
+      },
+      "when": {
+        "bn": "খাওয়ার মাঝে মনে পড়লে",
+        "en": "When you remember while eating"
+      },
+      "arabic": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+      "pronunciation": {
+        "bn": "বিসমিল্লাহি আওয়ালাহু ওয়া আখিরাহু।",
+        "en": "Bismillahi awwalahu wa akhirahu."
+      },
+      "meaning": {
+        "bn": "এর শুরু ও শেষ আল্লাহর নামে।",
+        "en": "In the name of Allah, at its beginning and its end."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ৩৭৬৭; জামে আত-তিরমিযী, ১৮৫৮",
+        "en": "Sunan Abu Dawud 3767; Jami at-Tirmidhi 1858"
+      }
+    },
+    {
+      "id": "after-eating",
+      "category": "daily",
+      "title": {
+        "bn": "খাওয়ার পরের দোয়া",
+        "en": "After eating"
+      },
+      "when": {
+        "bn": "খাওয়া শেষে",
+        "en": "After the meal"
+      },
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "pronunciation": {
+        "bn": "আলহামদু লিল্লাহিল্লাযী আত্বআমানী হাযা, ওয়া রাযাকানীহি মিন গাইরি হাওলিম মিন্নী ওয়ালা কুওয়াহ।",
+        "en": "Alhamdu lillahil-ladhi at'amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah."
+      },
+      "meaning": {
+        "bn": "সমস্ত প্রশংসা আল্লাহর, যিনি আমার কোনো শক্তি-সামর্থ্য ছাড়াই আমাকে এ খাবার খাইয়েছেন ও রিজিক দিয়েছেন।",
+        "en": "Praise be to Allah who fed me this and provided it for me without any power or strength from me."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ৪০২৩; জামে আত-তিরমিযী, ৩৪৫৮",
+        "en": "Sunan Abu Dawud 4023; Jami at-Tirmidhi 3458"
+      }
+    },
+    {
+      "id": "leaving-home",
+      "category": "daily",
+      "title": {
+        "bn": "ঘর থেকে বের হওয়ার দোয়া",
+        "en": "Leaving home"
+      },
+      "when": {
+        "bn": "বের হওয়ার সময়",
+        "en": "When going out"
+      },
+      "arabic": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "pronunciation": {
+        "bn": "বিসমিল্লাহি, তাওয়াক্কালতু আলাল্লাহ, লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ।",
+        "en": "Bismillah, tawakkaltu 'alallah, la hawla wa la quwwata illa billah."
+      },
+      "meaning": {
+        "bn": "আল্লাহর নামে, আল্লাহর উপর ভরসা করলাম। আল্লাহ ছাড়া কোনো শক্তি ও ক্ষমতা নেই।",
+        "en": "In the name of Allah, I rely on Allah. There is no power and no strength except with Allah."
+      },
+      "source": {
+        "bn": "সুনান আবু দাউদ, ৫০৯৫; জামে আত-তিরমিযী, ৩৪২৬",
+        "en": "Sunan Abu Dawud 5095; Jami at-Tirmidhi 3426"
+      }
+    },
+    {
+      "id": "before-sleep",
+      "category": "daily",
+      "title": {
+        "bn": "ঘুমানোর আগের দোয়া",
+        "en": "Before sleeping"
+      },
+      "when": {
+        "bn": "শোয়ার সময়",
+        "en": "When lying down"
+      },
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "pronunciation": {
+        "bn": "বিসমিকা আল্লাহুম্মা আমূতু ওয়া আহইয়া।",
+        "en": "Bismika Allahumma amutu wa ahya."
+      },
+      "meaning": {
+        "bn": "হে আল্লাহ, আপনার নামেই আমি মরি ও বাঁচি।",
+        "en": "In Your name, O Allah, I die and I live."
+      },
+      "source": {
+        "bn": "সহীহ বুখারী, ৬৩২৪",
+        "en": "Sahih al-Bukhari 6324"
+      }
+    },
+    {
+      "id": "waking-up",
+      "category": "daily",
+      "title": {
+        "bn": "ঘুম থেকে ওঠার দোয়া",
+        "en": "On waking up"
+      },
+      "when": {
+        "bn": "ঘুম ভাঙলে",
+        "en": "On waking"
+      },
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "pronunciation": {
+        "bn": "আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশূর।",
+        "en": "Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur."
+      },
+      "meaning": {
+        "bn": "সমস্ত প্রশংসা আল্লাহর, যিনি মৃত্যুর (ঘুমের) পর আমাদের জীবিত করেছেন এবং তাঁরই কাছে ফিরে যেতে হবে।",
+        "en": "Praise be to Allah who gave us life after causing us to die, and to Him is the return."
+      },
+      "source": {
+        "bn": "সহীহ বুখারী, ৬৩২৪",
+        "en": "Sahih al-Bukhari 6324"
+      }
+    }
+  ]
+}

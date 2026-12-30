@@ -1,0 +1,462 @@
+rules_version = '2';
+
+// The server side of Group Khatm (CLAUDE.md, section 7). Everything not
+// allowed here is denied. Jobs use the Admin SDK, which skips these rules:
+// they archive groups, block users and write config/flags.
+//
+// Changes that touch two documents (create, join, new invite code) must be
+// sent as one batch: each side checks the other with getAfter().
+//
+// Tests: firebase/test/ (run with the Firestore emulator, see its README).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ── Limits: keep equal to group_limits.dart (a Dart test checks) ──────
+    function maxGroupsPerUser() { return 10; }
+    function maxOwnedGroups() { return 5; }
+    function maxMembersLimit() { return 30; }
+    function minMembersLimit() { return 2; }
+    function maxGroupName() { return 60; }
+    function maxDisplayName() { return 40; }
+    function maxDeadlineDays() { return 120; }
+
+    // ── Helpers ───────────────────────────────────────────────────────────
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function before() { return resource.data; }
+    function after() { return request.resource.data; }
+    function onlyChanges(fields) {
+      return after().diff(before()).affectedKeys().hasOnly(fields);
+    }
+    function userPath(id) {
+      return /databases/$(database)/documents/users/$(id);
+    }
+    function groupPath(id) {
+      return /databases/$(database)/documents/groups/$(id);
+    }
+    function invitePath(code) {
+      return /databases/$(database)/documents/inviteCodes/$(code);
+    }
+
+    // The switches, mirrored from Remote Config. A missing document or
+    // field makes the rule fail, so the feature is off by default.
+    function flags() {
+      return get(/databases/$(database)/documents/config/flags).data;
+    }
+    function groupKhatmOn() {
+      let f = flags();
+      return f.feature_group_khatm == true && f.emergency_online_off == false;
+    }
+
+    // Signed in, not blocked, and the feature is on.
+    function mayTakePart() {
+      return signedIn()
+        && groupKhatmOn()
+        && get(userPath(uid())).data.blocked == false;
+    }
+
+    function isName(value, max) {
+      return value is string
+        && value.size() > 0
+        && value.size() <= max
+        && value == value.trim();
+    }
+
+    // ── users/{uid}: private to that user ─────────────────────────────────
+    match /users/{userId} {
+      function isSelf() { return signedIn() && uid() == userId; }
+
+      function validUser() {
+        return after().keys().hasOnly([
+            'displayName', 'provider', 'blocked', 'groupIds',
+            'ownedGroupIds', 'syncEnabled'])
+          && isName(after().displayName, maxDisplayName())
+          && after().provider in ['anonymous', 'google', 'apple']
+          && after().syncEnabled is bool
+          && after().groupIds is list
+          && after().groupIds.size() <= maxGroupsPerUser()
+          && after().ownedGroupIds is list
+          && after().ownedGroupIds.size() <= maxOwnedGroups();
+      }
+
+      // The lists must match the groups themselves, or the limits could be
+      // dodged. One group may be added and one removed per write.
+      function isMemberAfter(groupId) {
+        return existsAfter(groupPath(groupId))
+          && uid() in getAfter(groupPath(groupId)).data.members;
+      }
+      function ownsAfter(groupId) {
+        return existsAfter(groupPath(groupId))
+          && getAfter(groupPath(groupId)).data.ownerUid == uid();
+      }
+      function groupListOk() {
+        let added = after().groupIds.removeAll(before().groupIds);
+        let removed = before().groupIds.removeAll(after().groupIds);
+        return after().groupIds.toSet().size() == after().groupIds.size()
+          && (added.size() == 0
+            || (added.size() == 1 && isMemberAfter(added[0])))
+          && (removed.size() == 0
+            || (removed.size() == 1 && !isMemberAfter(removed[0])));
+      }
+      function ownedListOk() {
+        let added = after().ownedGroupIds.removeAll(before().ownedGroupIds);
+        let removed = before().ownedGroupIds.removeAll(after().ownedGroupIds);
+        return after().ownedGroupIds.toSet().size()
+            == after().ownedGroupIds.size()
+          && (added.size() == 0
+            || (added.size() == 1 && ownsAfter(added[0])))
+          && (removed.size() == 0
+            || (removed.size() == 1 && !ownsAfter(removed[0])));
+      }
+      // Tidying up after leaving works even when blocked or switched off.
+      function onlyLeavesGroups() {
+        return onlyChanges(['groupIds', 'ownedGroupIds'])
+          && before().groupIds.hasAll(after().groupIds)
+          && before().ownedGroupIds.hasAll(after().ownedGroupIds);
+      }
+
+      allow get: if isSelf();
+      allow create: if isSelf()
+        && groupKhatmOn()
+        && validUser()
+        && after().blocked == false
+        && after().groupIds == []
+        && after().ownedGroupIds == [];
+      allow update: if isSelf()
+        && validUser()
+        && after().blocked == before().blocked
+        && groupListOk()
+        && ownedListOk()
+        && (onlyLeavesGroups()
+          || (before().blocked == false && groupKhatmOn()));
+      // Leave every group first, so no name stays behind. A blocked user
+      // can't delete and start again; a job deletes those accounts.
+      allow delete: if isSelf()
+        && before().blocked == false
+        && before().groupIds == [];
+    }
+
+    // ── inviteCodes/{code}: only useful to someone who has the code ───────
+    match /inviteCodes/{code} {
+      allow get: if mayTakePart();
+      allow create: if mayTakePart()
+        && code.matches('^[A-Za-z0-9_-]{22}$')
+        && after().keys().hasOnly(['groupId'])
+        && getAfter(groupPath(after().groupId)).data.ownerUid == uid()
+        && getAfter(groupPath(after().groupId)).data.inviteCode == code;
+      // Replaced by a new code, or the group is being deleted.
+      allow delete: if signedIn()
+        && get(groupPath(before().groupId)).data.ownerUid == uid()
+        && (!existsAfter(groupPath(before().groupId))
+          || getAfter(groupPath(before().groupId)).data.inviteCode != code);
+    }
+
+    // ── groups/{groupId}: one document per group ──────────────────────────
+    match /groups/{groupId} {
+      function isOwner() { return before().ownerUid == uid(); }
+      function isMember() { return uid() in before().members; }
+      function isActive() { return before().status == 'active'; }
+
+      function validDeadline() {
+        return after().deadline is timestamp
+          && after().deadline > request.time
+          && after().deadline
+            <= request.time + duration.value(maxDeadlineDays(), 'd');
+      }
+      function validSettings() {
+        return isName(after().name, maxGroupName())
+          && after().splitMode in ['choose', 'even']
+          && after().maxMembers is int
+          && after().maxMembers >= minMembersLimit()
+          && after().maxMembers <= maxMembersLimit()
+          && after().maxMembers >= after().members.size();
+      }
+      function inviteIsLive(code) {
+        return getAfter(invitePath(code)).data.groupId == groupId;
+      }
+
+      // My own entry, under my current display name.
+      function validSelf(member) {
+        return member.keys().hasOnly(['name', 'joinedAt', 'invite'])
+          && member.name == getAfter(userPath(uid())).data.displayName
+          && member.joinedAt == request.time;
+      }
+
+      function creates() {
+        return after().keys().hasOnly([
+            'name', 'ownerUid', 'splitMode', 'deadline', 'maxMembers',
+            'status', 'round', 'inviteCode', 'members', 'juz', 'doneCount',
+            'lastJuz', 'createdAt'])
+          && validSettings()
+          && validDeadline()
+          && after().ownerUid == uid()
+          && after().members.keys().hasOnly([uid()])
+          && validSelf(after().members[uid()])
+          && after().members[uid()].invite == after().inviteCode
+          && after().status == 'active'
+          && after().round == 1
+          && after().juz == {}
+          && after().doneCount == 0
+          && after().lastJuz == ''
+          && after().createdAt == request.time
+          && inviteIsLive(after().inviteCode)
+          && groupId in getAfter(userPath(uid())).data.groupIds
+          && groupId in getAfter(userPath(uid())).data.ownedGroupIds;
+      }
+
+      // The current code must be in the new entry: knowing the group's id
+      // isn't enough, so a removed member can't come back.
+      function joins() {
+        return !isMember()
+          && before().status != 'archived'
+          && onlyChanges(['members'])
+          && after().members.diff(before().members).affectedKeys()
+            .hasOnly([uid()])
+          && after().members.size() <= before().maxMembers
+          && validSelf(after().members[uid()])
+          && after().members[uid()].invite == before().inviteCode
+          && groupId in getAfter(userPath(uid())).data.groupIds;
+      }
+
+      // ── One juz at a time; `lastJuz` names it ───────────────────────────
+      function oneJuzChanges() {
+        let n = after().lastJuz;
+        return n is string
+          && n.matches('^([1-9]|[12][0-9]|30)$')
+          && onlyChanges(['juz', 'doneCount', 'status', 'lastJuz'])
+          && after().juz.diff(before().juz).affectedKeys().hasOnly([n])
+          && after().juz != before().juz;
+      }
+      function countsUnchanged() {
+        return after().doneCount == before().doneCount
+          && after().status == before().status;
+      }
+      function validClaim(claim, status) {
+        return claim.keys().hasOnly(['uid', 'status', 'at'])
+          && claim.status == status
+          && claim.at == request.time;
+      }
+      // Nobody has it, or whoever claimed it has left the group.
+      function isFree(n) {
+        return !(n in before().juz)
+          || (before().juz[n].status == 'claimed'
+            && !(before().juz[n].uid in before().members));
+      }
+      function claims(n) {
+        return isFree(n)
+          && countsUnchanged()
+          && n in after().juz
+          && validClaim(after().juz[n], 'claimed')
+          && after().juz[n].uid == uid();
+      }
+      function releases(n) {
+        return countsUnchanged()
+          && !(n in after().juz)
+          && before().juz[n].status == 'claimed'
+          && (before().juz[n].uid == uid() || isOwner());
+      }
+      function reassigns(n) {
+        return isOwner()
+          && countsUnchanged()
+          && n in after().juz
+          && (!(n in before().juz) || before().juz[n].status == 'claimed')
+          && validClaim(after().juz[n], 'claimed')
+          && after().juz[n].uid in before().members;
+      }
+      // The 30th juz completes the khatm in the same write.
+      function finishes(n) {
+        return before().juz[n].uid == uid()
+          && before().juz[n].status == 'claimed'
+          && n in after().juz
+          && validClaim(after().juz[n], 'done')
+          && after().juz[n].uid == uid()
+          && after().doneCount == before().doneCount + 1
+          && after().status
+            == (after().doneCount == 30 ? 'completed' : 'active');
+      }
+      function undoesDone(n) {
+        return before().juz[n].uid == uid()
+          && before().juz[n].status == 'done'
+          && n in after().juz
+          && validClaim(after().juz[n], 'claimed')
+          && after().juz[n].uid == uid()
+          && after().doneCount == before().doneCount - 1
+          && after().status == 'active';
+      }
+      function changesOneJuz() {
+        let n = after().lastJuz;
+        return isActive()
+          && oneJuzChanges()
+          && (claims(n) || releases(n) || reassigns(n) || finishes(n)
+            || undoesDone(n));
+      }
+
+      // ── Even split: the owner shares out every unread juz ───────────────
+      // Rules have no loops and may evaluate only 1000 expressions, so this
+      // takes three writes: `lastJuz` '1-10', '11-20' and '21-30'.
+      // b, a: juz before and after; m: members; t: request time.
+      function splitJuzOk(b, a, m, t, n) {
+        return b.get([n, 'status'], '') == 'done'
+          ? a[n] == b[n]
+          : a[n] == {'uid': a[n].uid, 'status': 'claimed', 'at': t}
+            && a[n].uid in m;
+      }
+      function firstTenOk(b, a, m, t) {
+        return a.diff(b).affectedKeys().hasOnly([
+            '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
+          && splitJuzOk(b, a, m, t, '1') && splitJuzOk(b, a, m, t, '2')
+          && splitJuzOk(b, a, m, t, '3') && splitJuzOk(b, a, m, t, '4')
+          && splitJuzOk(b, a, m, t, '5') && splitJuzOk(b, a, m, t, '6')
+          && splitJuzOk(b, a, m, t, '7') && splitJuzOk(b, a, m, t, '8')
+          && splitJuzOk(b, a, m, t, '9') && splitJuzOk(b, a, m, t, '10');
+      }
+      function secondTenOk(b, a, m, t) {
+        return a.diff(b).affectedKeys().hasOnly([
+            '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'])
+          && splitJuzOk(b, a, m, t, '11') && splitJuzOk(b, a, m, t, '12')
+          && splitJuzOk(b, a, m, t, '13') && splitJuzOk(b, a, m, t, '14')
+          && splitJuzOk(b, a, m, t, '15') && splitJuzOk(b, a, m, t, '16')
+          && splitJuzOk(b, a, m, t, '17') && splitJuzOk(b, a, m, t, '18')
+          && splitJuzOk(b, a, m, t, '19') && splitJuzOk(b, a, m, t, '20');
+      }
+      function thirdTenOk(b, a, m, t) {
+        return a.diff(b).affectedKeys().hasOnly([
+            '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'])
+          && splitJuzOk(b, a, m, t, '21') && splitJuzOk(b, a, m, t, '22')
+          && splitJuzOk(b, a, m, t, '23') && splitJuzOk(b, a, m, t, '24')
+          && splitJuzOk(b, a, m, t, '25') && splitJuzOk(b, a, m, t, '26')
+          && splitJuzOk(b, a, m, t, '27') && splitJuzOk(b, a, m, t, '28')
+          && splitJuzOk(b, a, m, t, '29') && splitJuzOk(b, a, m, t, '30');
+      }
+      function splitsEvenly() {
+        let b = before().juz;
+        let a = after().juz;
+        let m = before().members;
+        let t = request.time;
+        let part = after().lastJuz;
+        return isOwner()
+          && isActive()
+          && onlyChanges(['juz', 'lastJuz'])
+          && (part == '1-10' ? firstTenOk(b, a, m, t)
+            : part == '11-20' ? secondTenOk(b, a, m, t)
+            : part == '21-30' && thirdTenOk(b, a, m, t));
+      }
+
+      // ── Members and owner ───────────────────────────────────────────────
+      function renamesSelf() {
+        return isMember()
+          && onlyChanges(['members'])
+          && after().members.diff(before().members).affectedKeys()
+            .hasOnly([uid()])
+          && uid() in after().members
+          && after().members[uid()].diff(before().members[uid()])
+            .affectedKeys().hasOnly(['name'])
+          && after().members[uid()].name
+            == getAfter(userPath(uid())).data.displayName;
+      }
+      // Juz they claimed but didn't read become free by themselves.
+      function removesOnly(memberId) {
+        return memberId in before().members
+          && !(memberId in after().members)
+          && after().members.diff(before().members).affectedKeys()
+            .hasOnly([memberId]);
+      }
+      // Always allowed, so nobody is ever stuck in a group. An owner names
+      // the next one in the same write.
+      function leaves() {
+        return removesOnly(uid())
+          && onlyChanges(['members', 'ownerUid'])
+          && (isOwner()
+            ? after().ownerUid in after().members
+            : after().ownerUid == before().ownerUid);
+      }
+      function newInvite() {
+        return after().inviteCode != before().inviteCode
+          && inviteIsLive(after().inviteCode)
+          && !existsAfter(invitePath(before().inviteCode));
+      }
+      function replacesInvite() {
+        return isOwner() && onlyChanges(['inviteCode']) && newInvite();
+      }
+      // Removing someone also replaces the code, or they could rejoin.
+      function removesMember() {
+        return isOwner()
+          && onlyChanges(['members', 'inviteCode'])
+          && uid() in after().members
+          && after().members.size() == before().members.size() - 1
+          && before().members.keys().hasAll(after().members.keys())
+          && after().members.diff(before().members).affectedKeys().size() == 1
+          && newInvite();
+      }
+      function changesSettings() {
+        return isOwner()
+          && onlyChanges(['name', 'splitMode', 'deadline', 'maxMembers'])
+          && validSettings()
+          && (after().deadline == before().deadline || validDeadline());
+      }
+      function handsOver() {
+        return isOwner()
+          && onlyChanges(['ownerUid'])
+          && after().ownerUid in before().members;
+      }
+      function startsRound() {
+        return isOwner()
+          && before().status == 'completed'
+          && onlyChanges([
+            'status', 'round', 'juz', 'doneCount', 'lastJuz', 'deadline'])
+          && after().status == 'active'
+          && after().round == before().round + 1
+          && after().juz == {}
+          && after().doneCount == 0
+          && after().lastJuz == ''
+          && validDeadline();
+      }
+
+      // Members only, and no other document is read: one group, one read.
+      allow get: if signedIn() && isMember();
+      allow create: if mayTakePart() && creates();
+      allow update: if signedIn()
+        && (leaves()
+          || (mayTakePart()
+            && (joins()
+              || (isMember()
+                && before().status != 'archived'
+                && (changesOneJuz() || splitsEvenly() || renamesSelf()
+                  || replacesInvite() || removesMember()
+                  || changesSettings() || handsOver() || startsRound())))));
+      allow delete: if signedIn()
+        && isOwner()
+        && !existsAfter(invitePath(before().inviteCode));
+    }
+
+    // ── reports/{id}: one per reporter and target, read by moderators ─────
+    match /reports/{reportId} {
+      function targetKey() {
+        return after().target.type == 'member'
+          ? after().target.uid
+          : 'group';
+      }
+      function validTarget() {
+        let t = after().target;
+        let group = get(groupPath(t.groupId)).data;
+        return uid() in group.members
+          && ((t.type == 'group' && t.keys().hasOnly(['type', 'groupId']))
+            || (t.type == 'member'
+              && t.keys().hasOnly(['type', 'groupId', 'uid'])
+              && t.uid in group.members
+              && t.uid != uid()));
+      }
+      allow create: if mayTakePart()
+        && after().keys().hasOnly([
+          'target', 'reason', 'reporterUid', 'createdAt', 'status'])
+        && after().reporterUid == uid()
+        && after().createdAt == request.time
+        && after().status == 'open'
+        && after().reason in ['name', 'behaviour', 'spam', 'other']
+        && validTarget()
+        && reportId
+          == uid() + '_' + after().target.groupId + '_' + targetKey();
+    }
+
+    // config/flags, admin/** and trackers: no access from the app (yet).
+  }
+}

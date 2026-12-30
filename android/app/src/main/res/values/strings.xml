@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_name">সেহরি-ইফতার কাউন্টডাউন</string>
+    <string name="widget_wide_name">নামাজের সময়</string>
+    <string name="widget_slim_name">পরবর্তী নামাজ</string>
+    <string name="widget_small_description">পরবর্তী নামাজ, রমজানে সেহরি বা ইফতারের বাকি সময়</string>
+    <string name="widget_wide_description">কাউন্টডাউন আর আজকের পাঁচ ওয়াক্তের সময়</string>
+    <string name="widget_slim_description">পরবর্তী নামাজ ও ইফতারের সময়</string>
+    <string name="widget_setup">সময় দেখতে অ্যাপ খুলুন</string>
+    <!-- Sample text for the widget picker only; the app sends the real text. -->
+    <string name="widget_sample_label">পরবর্তী: আসর</string>
+    <string name="widget_sample_event">আসর বিকাল ৩:৪৭</string>
+    <string name="widget_sample_time">বিকাল ৩:৪৭</string>
+    <string name="widget_sample_place">ঢাকা</string>
+    <string name="widget_sample_iftar">ইফতার</string>
+    <string name="widget_sample_iftar_time">৫:২৩</string>
+    <string name="widget_sample_prayer_0">ফজর</string>
+    <string name="widget_sample_prayer_time_0">৫:১৯</string>
+    <string name="widget_sample_prayer_1">যোহর</string>
+    <string name="widget_sample_prayer_time_1">১২:০২</string>
+    <string name="widget_sample_prayer_2">আসর</string>
+    <string name="widget_sample_prayer_time_2">৩:৪৭</string>
+    <string name="widget_sample_prayer_3">মাগরিব</string>
+    <string name="widget_sample_prayer_time_3">৫:২৩</string>
+    <string name="widget_sample_prayer_4">এশা</string>
+    <string name="widget_sample_prayer_time_4">৬:৪৪</string>
+</resources>

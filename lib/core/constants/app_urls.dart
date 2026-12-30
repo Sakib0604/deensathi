@@ -14,13 +14,17 @@ abstract final class AppUrls {
   // ── External links ────────────────────────────────────────────────────
   static const String tanzil = 'https://tanzil.net';
   static const String quranEnc = 'https://quranenc.com';
-  static const String privacyPolicy = 'https://deensathi.web.app/privacy';
+  static const String privacyPolicy =
+      'https://deen-sathi-35833.web.app/privacy';
   static const String accountDeletion =
-      'https://deensathi.web.app/delete-account';
+      'https://deen-sathi-35833.web.app/delete-account';
   static const String playStore =
       'https://play.google.com/store/apps/details?id=com.studio71.deensathi';
 
   // ── Invite links ──────────────────────────────────────────────────────
-  static const String webAppBase = 'https://deensathi.web.app';
-  static String groupInvite(String code) => '$webAppBase/join/$code';
+  // The Android manifest opens these hosts in the app (build.gradle.kts).
+  static const String stagingWebBase = 'https://deen-sathi-staging.web.app';
+  static const String prodWebBase = 'https://deen-sathi-35833.web.app';
+  static String groupInvite(String webBase, String code) =>
+      '$webBase/join/$code';
 }

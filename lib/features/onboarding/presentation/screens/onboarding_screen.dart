@@ -2,10 +2,10 @@ import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
+import 'package:deensathi/core/widgets/location/district_picker.dart';
+import 'package:deensathi/core/widgets/location/locate_me_section.dart';
 import 'package:deensathi/features/onboarding/presentation/controllers/onboarding_controller.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/language_step.dart';
-import 'package:deensathi/features/onboarding/presentation/widgets/locate_me_section.dart';
-import 'package:deensathi/features/onboarding/presentation/widgets/location_step.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/onboarding_header.dart';
 import 'package:deensathi/features/onboarding/presentation/widgets/reminders_step.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +69,7 @@ class _StepBody extends ConsumerWidget {
         onChoose: controller.chooseLanguage,
         onNext: controller.next,
       ),
-      OnboardingStep.location => LocationStep(
+      OnboardingStep.location => DistrictPicker(
         districts: ref.watch(onboardingDistrictsProvider),
         selectedId: state.districtId,
         onSearch: controller.search,

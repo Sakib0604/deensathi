@@ -10,9 +10,18 @@ enum FailureType {
   serverBusy,
   server,
   cancelled,
+
+  /// Someone else changed it first; showing the newest state is enough.
+  conflict,
+
+  /// The user already has as many as allowed.
+  limitReached,
   locationPermissionDenied,
   locationServiceDisabled,
-  unknown,
+  unknown;
+
+  /// The server answered and said no; trying the same again won't help.
+  bool get isRefusal => this == forbidden || this == unauthorized;
 }
 
 class AppFailure implements Exception {

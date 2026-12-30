@@ -143,11 +143,18 @@ class AppText extends StatelessWidget {
 /// Arabic text (Quran verses, duas). Always right-to-left in the Arabic font.
 /// The text passed in must come unchanged from the source data.
 class AppArabicText extends StatelessWidget {
-  const AppArabicText(this.text, {super.key, this.fontSize = 26, this.color});
+  const AppArabicText(
+    this.text, {
+    super.key,
+    this.fontSize = 26,
+    this.color,
+    this.align = TextAlign.right,
+  });
 
   final String text;
   final double fontSize;
   final Color? color;
+  final TextAlign align;
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +163,7 @@ class AppArabicText extends StatelessWidget {
       child: Text(
         text,
         locale: const Locale('ar'),
-        textAlign: TextAlign.right,
+        textAlign: align,
         style: AppTextStyles.arabic.copyWith(fontSize: fontSize, color: color),
       ),
     );

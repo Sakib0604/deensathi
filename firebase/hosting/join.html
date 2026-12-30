@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>গ্রুপ খতমে আমন্ত্রণ · Deen Sathi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/join.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>গ্রুপ খতমে আমন্ত্রণ</h1>
+  <p class="muted" lang="en">You're invited to read the Quran together</p>
+
+  <div class="card" id="invite" hidden>
+    <a class="button main" id="open" hidden>অ্যাপে খুলুন · <span lang="en">Open in the app</span></a>
+    <a class="button" id="store" rel="noreferrer">অ্যাপ নামান · <span lang="en">Get the app</span></a>
+    <p>অ্যাপ নামানোর পর এই লিংকে আবার চাপ দিন। অথবা “গ্রুপে যোগ দিন” পাতায় কোডটি পেস্ট করুন।<br>
+      <span class="muted" lang="en">After installing, tap this link again, or paste the code under “Join a group”.</span></p>
+    <p class="code" id="code"></p>
+    <button class="button" id="copy" type="button">কোড কপি করুন · <span lang="en">Copy code</span></button>
+    <p class="muted" id="copied" role="status"></p>
+  </div>
+
+  <div class="card" id="broken" hidden>
+    <p>লিংকটি ঠিক নেই। যিনি পাঠিয়েছেন, তাঁর কাছে নতুন লিংক চান।<br>
+      <span class="muted" lang="en">This link isn't complete. Ask the person who sent it for a new one.</span></p>
+  </div>
+  <noscript><div class="card">অ্যাপের “গ্রুপে যোগ দিন” পাতায় পুরো লিংকটি পেস্ট করুন।<br>
+    <span lang="en">Paste the whole link under “Join a group” in the app.</span></div></noscript>
+  <p><a href="/privacy">গোপনীয়তা নীতি · <span lang="en">Privacy policy</span></a></p>
+</main>
+</body>
+</html>

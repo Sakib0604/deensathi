@@ -1,5 +1,6 @@
 import 'package:deensathi/core/calendar/calendar_providers.dart';
 import 'package:deensathi/core/calendar/hijri_date.dart';
+import 'package:deensathi/core/calendar/last_ten_nights.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -24,6 +25,14 @@ class HomeData {
   final int? ramadanDay;
 
   bool get isRamadan => ramadanDay != null;
+
+  /// The night (21–30) Last 10 nights mode shows at [now], or null.
+  int? lastNightAt(DateTime now) => LastTenNights.tonight(
+    ramadanDay: ramadanDay,
+    now: now,
+    fajr: schedules.today.sehriEnd,
+    maghrib: schedules.today.iftar,
+  );
 }
 
 /// Screen logic for Home. Rebuilds when the day, district or calculation

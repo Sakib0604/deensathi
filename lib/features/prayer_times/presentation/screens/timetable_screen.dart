@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
@@ -10,7 +11,6 @@ import 'package:deensathi/features/prayer_times/presentation/widgets/ashra_tabs.
 import 'package:deensathi/features/prayer_times/presentation/widgets/timetable_table.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 /// 30-day Ramadan timetable for the chosen district.
 class TimetableScreen extends ConsumerWidget {
@@ -42,7 +42,7 @@ class TimetableScreen extends ConsumerWidget {
                     children: [
                       AppIconButton.back(
                         semanticLabel: l10n.back,
-                        onPressed: context.pop,
+                        onPressed: context.goBack,
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(

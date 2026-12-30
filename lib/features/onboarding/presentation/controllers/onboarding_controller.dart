@@ -1,5 +1,5 @@
-import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/location/district.dart';
+import 'package:deensathi/core/location/location_issue.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
@@ -7,14 +7,6 @@ import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum OnboardingStep { language, location, reminders }
-
-/// Why "use current location" didn't pick a district.
-enum LocationIssue {
-  permissionDenied,
-  serviceDisabled,
-  outsideBangladesh,
-  failed,
-}
 
 class OnboardingState {
   const OnboardingState({
@@ -122,12 +114,7 @@ class OnboardingController extends Notifier<OnboardingState> {
             : state.withLocationResult(districtId: district.id);
       },
       onErr: (failure) => state.withLocationResult(
-        issue: switch (failure.type) {
-          FailureType.locationPermissionDenied =>
-            LocationIssue.permissionDenied,
-          FailureType.locationServiceDisabled => LocationIssue.serviceDisabled,
-          _ => LocationIssue.failed,
-        },
+        issue: LocationIssue.fromFailure(failure.type),
       ),
     );
   }

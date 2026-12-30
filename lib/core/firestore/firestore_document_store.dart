@@ -1,0 +1,98 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:deensathi/core/error/app_failure.dart';
+import 'package:deensathi/core/firestore/document_store.dart';
+import 'package:deensathi/core/firestore/firebase_failure.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class FirestoreDocumentStore implements DocumentStore {
+  const FirestoreDocumentStore();
+
+  static const Duration _timeout = Duration(seconds: 15);
+
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+
+  @override
+  Future<Map<String, Object?>?> get(String path) async {
+    final ref = _db.doc(path);
+    try {
+      return _decode((await ref.get().timeout(_timeout)).data());
+    } on Object catch (e) {
+      final failure = firebaseFailure(e);
+      // Refused is an answer; anything else may still have a saved copy.
+      if (failure.type.isRefusal) throw failure;
+      try {
+        final saved = await ref.get(const GetOptions(source: Source.cache));
+        if (saved.exists) return _decode(saved.data());
+      } on Object {
+        // No copy on this phone: report the first problem.
+      }
+      throw failure;
+    }
+  }
+
+  @override
+  Stream<Map<String, Object?>?> watch(String path) => _db
+      .doc(path)
+      .snapshots()
+      .map((s) {
+        // Offline with no saved copy looks like a missing document.
+        if (!s.exists && s.metadata.isFromCache) {
+          throw const AppFailure(FailureType.noInternet);
+        }
+        return _decode(s.data());
+      })
+      .handleError((Object e) => throw firebaseFailure(e));
+
+  /// A transaction without reads: like a batch, but it needs the server.
+  @override
+  Future<void> commit(List<DocWrite> writes) async {
+    try {
+      await _db.runTransaction((t) async {
+        for (final w in writes) {
+          final ref = _db.doc(w.path);
+          switch (w) {
+            case DocCreate(:final data):
+              t.set(ref, _encodeMap(data));
+            case DocUpdate(:final changes):
+              t.update(ref, _encodeMap(changes));
+            case DocDelete():
+              t.delete(ref);
+          }
+        }
+      }, timeout: _timeout);
+    } on Object catch (e) {
+      throw firebaseFailure(e);
+    }
+  }
+
+  static Map<String, Object?> _encodeMap(Map<Object?, Object?> map) => {
+    for (final e in map.entries) '${e.key}': _encode(e.value),
+  };
+
+  static Object? _encode(Object? value) => switch (value) {
+    ServerTime() => FieldValue.serverTimestamp(),
+    RemoveField() => FieldValue.delete(),
+    Increment(:final by) => FieldValue.increment(by),
+    AddToList(:final value) => FieldValue.arrayUnion([value]),
+    RemoveFromList(:final value) => FieldValue.arrayRemove([value]),
+    final DateTime time => Timestamp.fromDate(time),
+    final Map<Object?, Object?> map => _encodeMap(map),
+    _ => value,
+  };
+
+  static Map<String, Object?>? _decode(Map<String, dynamic>? data) =>
+      data?.map((k, v) => MapEntry(k, _decodeValue(v)));
+
+  static Object? _decodeValue(Object? value) => switch (value) {
+    final Timestamp time => time.toDate(),
+    final Map<Object?, Object?> map => {
+      for (final e in map.entries) '${e.key}': _decodeValue(e.value),
+    },
+    final List<Object?> list => list.map(_decodeValue).toList(),
+    _ => value,
+  };
+}
+
+final documentStoreProvider = Provider<DocumentStore>(
+  (ref) => const FirestoreDocumentStore(),
+);

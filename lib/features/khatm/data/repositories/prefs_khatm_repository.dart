@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
+import 'package:deensathi/core/utils/date_key.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,11 +24,9 @@ class PrefsKhatmRepository implements KhatmRepository {
       final json = jsonDecode(raw) as Map<String, dynamic>;
       final log = <DateTime, int>{};
       for (final entry in json.entries) {
-        final date = DateTime.tryParse(entry.key);
+        final date = DateKey.parse(entry.key);
         final pages = entry.value;
-        if (date != null && pages is int && pages > 0) {
-          log[DateTime(date.year, date.month, date.day)] = pages;
-        }
+        if (date != null && pages is int && pages > 0) log[date] = pages;
       }
       return Ok(log);
     } on Object catch (e) {
@@ -38,15 +37,11 @@ class PrefsKhatmRepository implements KhatmRepository {
   @override
   Future<Result<void>> saveLog(Map<DateTime, int> log) async {
     try {
-      String key(DateTime d) =>
-          '${d.year.toString().padLeft(4, '0')}-'
-          '${d.month.toString().padLeft(2, '0')}-'
-          '${d.day.toString().padLeft(2, '0')}';
       await _prefs.setString(
         _log,
         jsonEncode({
           for (final entry in log.entries)
-            if (entry.value > 0) key(entry.key): entry.value,
+            if (entry.value > 0) DateKey.of(entry.key): entry.value,
         }),
       );
       return const Ok(null);

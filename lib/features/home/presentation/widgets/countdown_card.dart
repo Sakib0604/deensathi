@@ -20,10 +20,14 @@ class CountdownCard extends ConsumerWidget {
     super.key,
     required this.schedules,
     required this.isRamadan,
+    this.compact = false,
   });
 
   final DaySchedules schedules;
   final bool isRamadan;
+
+  /// Less padding, so today's prayers show on a short phone.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,7 +55,7 @@ class CountdownCard extends ConsumerWidget {
 
     return AppCard(
       tone: AppCardTone.primary,
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: EdgeInsets.all(compact ? AppSpacing.md : AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -66,12 +70,12 @@ class CountdownCard extends ConsumerWidget {
               Expanded(child: AppText(label, color: AppColors.onPrimaryMuted)),
             ],
           ),
-          const SizedBox(height: AppSpacing.sm),
+          SizedBox(height: compact ? AppSpacing.xxs : AppSpacing.sm),
           AppText.countdown(
             TimeFormat.countdown(target.difference(now), bangla: bangla),
             color: AppColors.onPrimary,
           ),
-          const SizedBox(height: AppSpacing.md),
+          SizedBox(height: compact ? AppSpacing.xs : AppSpacing.md),
           Row(
             children: [
               Expanded(

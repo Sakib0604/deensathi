@@ -1,6 +1,7 @@
 import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/location/geo_point.dart';
+import 'package:deensathi/core/location/location_issue.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';

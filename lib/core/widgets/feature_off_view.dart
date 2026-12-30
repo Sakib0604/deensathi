@@ -1,3 +1,4 @@
+import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
@@ -25,7 +26,7 @@ class FeatureOffView extends StatelessWidget {
               if (canGoBack)
                 AppIconButton.back(
                   semanticLabel: context.l10n.back,
-                  onPressed: context.pop,
+                  onPressed: context.goBack,
                 ),
               Expanded(
                 child: Center(

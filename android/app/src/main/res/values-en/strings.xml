@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_name">Sehri and Iftar countdown</string>
+    <string name="widget_wide_name">Prayer times</string>
+    <string name="widget_slim_name">Next prayer</string>
+    <string name="widget_small_description">Time left to the next prayer, or to Sehri end or Iftar in Ramadan</string>
+    <string name="widget_wide_description">Countdown with today\'s five prayer times</string>
+    <string name="widget_slim_description">The next prayer and Iftar time</string>
+    <string name="widget_setup">Open the app to see the times</string>
+    <!-- Sample text for the widget picker only; the app sends the real text. -->
+    <string name="widget_sample_label">Next: Asr</string>
+    <string name="widget_sample_event">Asr 3:47 PM</string>
+    <string name="widget_sample_time">3:47 PM</string>
+    <string name="widget_sample_place">Dhaka</string>
+    <string name="widget_sample_iftar">Iftar</string>
+    <string name="widget_sample_iftar_time">5:23</string>
+    <string name="widget_sample_prayer_0">Fajr</string>
+    <string name="widget_sample_prayer_time_0">5:19</string>
+    <string name="widget_sample_prayer_1">Dhuhr</string>
+    <string name="widget_sample_prayer_time_1">12:02</string>
+    <string name="widget_sample_prayer_2">Asr</string>
+    <string name="widget_sample_prayer_time_2">3:47</string>
+    <string name="widget_sample_prayer_3">Maghrib</string>
+    <string name="widget_sample_prayer_time_3">5:23</string>
+    <string name="widget_sample_prayer_4">Isha</string>
+    <string name="widget_sample_prayer_time_4">6:44</string>
+</resources>

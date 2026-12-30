@@ -28,6 +28,7 @@ void main() {
       expect(settings.districtId, isNull);
       expect(settings.hasOnboarded, isFalse);
       expect(settings.remindersEnabled, isFalse);
+      expect(settings.crashReports, isTrue);
     });
 
     test('saves and reads back every field', () async {
@@ -38,6 +39,7 @@ void main() {
           districtId: 'sylhet',
           remindersEnabled: true,
           hasOnboarded: true,
+          crashReports: false,
         ),
       );
       final settings = repository.read().getOrThrow();
@@ -45,6 +47,7 @@ void main() {
       expect(settings.districtId, 'sylhet');
       expect(settings.remindersEnabled, isTrue);
       expect(settings.hasOnboarded, isTrue);
+      expect(settings.crashReports, isFalse);
     });
   });
 

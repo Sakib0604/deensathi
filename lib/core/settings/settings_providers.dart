@@ -29,6 +29,12 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
   Future<void> setDistrict(String districtId) =>
       _update(state.copyWith(districtId: districtId));
 
+  Future<void> setRemindersEnabled({required bool enabled}) =>
+      _update(state.copyWith(remindersEnabled: enabled));
+
+  Future<void> setCrashReports({required bool enabled}) =>
+      _update(state.copyWith(crashReports: enabled));
+
   Future<void> completeOnboarding({required bool remindersEnabled}) => _update(
     state.copyWith(remindersEnabled: remindersEnabled, hasOnboarded: true),
   );

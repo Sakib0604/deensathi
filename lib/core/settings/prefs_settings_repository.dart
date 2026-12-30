@@ -14,11 +14,13 @@ class PrefsSettingsRepository implements SettingsRepository {
   static const String _district = 'settings.district';
   static const String _reminders = 'settings.reminders';
   static const String _onboarded = 'settings.onboarded';
+  static const String _crashReports = 'settings.crash_reports';
   static const Set<String> keys = {
     _language,
     _district,
     _reminders,
     _onboarded,
+    _crashReports,
   };
 
   @override
@@ -33,6 +35,7 @@ class PrefsSettingsRepository implements SettingsRepository {
           districtId: _prefs.getString(_district),
           remindersEnabled: _prefs.getBool(_reminders) ?? false,
           hasOnboarded: _prefs.getBool(_onboarded) ?? false,
+          crashReports: _prefs.getBool(_crashReports) ?? true,
         ),
       );
     } on Object catch (e) {
@@ -52,6 +55,7 @@ class PrefsSettingsRepository implements SettingsRepository {
       }
       await _prefs.setBool(_reminders, settings.remindersEnabled);
       await _prefs.setBool(_onboarded, settings.hasOnboarded);
+      await _prefs.setBool(_crashReports, settings.crashReports);
       return const Ok(null);
     } on Object catch (e) {
       return Err(AppFailure(FailureType.unknown, message: 'Settings save: $e'));

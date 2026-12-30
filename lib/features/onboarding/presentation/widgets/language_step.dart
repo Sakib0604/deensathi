@@ -3,7 +3,7 @@ import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
-import 'package:deensathi/features/onboarding/presentation/widgets/choice_row.dart';
+import 'package:deensathi/core/widgets/choice_row.dart';
 import 'package:flutter/material.dart';
 
 class LanguageStep extends StatelessWidget {

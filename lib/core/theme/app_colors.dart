@@ -13,6 +13,8 @@ abstract final class AppColors {
   static const Color onPrimaryMuted = Color(
     0xFFD4DAF0,
   ); // secondary text on cobalt
+  static const Color onPrimaryTrack = Color(0x2EFFFFFF); // bar track on cobalt
+  static const Color onPrimaryDivider = Color(0x33FFFFFF); // lines on cobalt
 
   // Accent (gold). Fills and icons only — for gold-toned TEXT use accentText.
   static const Color accent = Color(0xFFE0A231);

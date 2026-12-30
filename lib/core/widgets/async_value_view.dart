@@ -1,4 +1,5 @@
 import 'package:deensathi/core/error/app_failure.dart';
+import 'package:deensathi/core/l10n/failure_text.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
@@ -43,12 +44,7 @@ class AppErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final message = switch (failure?.type) {
-      FailureType.noInternet => l10n.errorNoInternet,
-      FailureType.timeout => l10n.errorTimeout,
-      FailureType.serverBusy => l10n.errorServerBusy,
-      _ => l10n.errorGeneric,
-    };
+    final message = l10n.failureText(failure?.type);
 
     return Center(
       child: Padding(
