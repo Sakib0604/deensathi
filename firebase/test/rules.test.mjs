@@ -735,6 +735,61 @@ test('the largest name reset fits: 10 groups of 30', async () => {
     ...audit(mod, 'blockUser', 'bela'));
 });
 
+// ── Feature switches ───────────────────────────────────────────────────────
+
+const request = (extra = {}) => set('admin/switches', {
+  values: { feature_group_khatm: { android: 20, web: 0 } },
+  state: 'queued', byUid: 'boss', at: serverTime, ...extra,
+});
+const asked = (who = boss, action = 'requestSwitches') =>
+  audit(who, action, 'switches');
+
+test('the owner queues and withdraws switches; the job does the rest', async () => {
+  await seed();
+  await denied(boss, request());
+  await denied(mod, request({ byUid: 'mod' }), ...asked(mod));
+  for (const bad of [
+    { state: 'published' }, { byUid: 'mod' }, { at: joined }, { values: {} },
+    { values: 'x' }, { note: 'x' },
+  ]) await denied(boss, request(bad), ...asked());
+  await ok(boss, request(), ...asked());
+  assert.equal((await read(boss, 'admin/switches')).state, 'queued');
+  for (const who of [mod, reviewer, 'bela', null])
+    assert.equal(await read(who, 'admin/switches'), 'denied');
+
+  const withdraw = update('admin/switches', { state: 'withdrawn' });
+  await denied(boss, withdraw);
+  await denied(boss, update('admin/switches', { state: 'published' }),
+    ...asked(boss, 'withdrawSwitches'));
+  await ok(boss, withdraw, ...asked(boss, 'withdrawSwitches'));
+  await denied(boss, withdraw, ...asked(boss, 'withdrawSwitches'));
+  await ok(boss, request(), ...asked());
+
+  await ok(admin, create('admin/switchesLive', { values: {} }));
+  assert.deepEqual(await read(boss, 'admin/switchesLive'), { values: {} });
+  assert.equal(await read(mod, 'admin/switchesLive'), 'denied');
+  await denied(boss, update('admin/switchesLive', { values: 'x' }));
+});
+
+test('the owner stops everything online at once', async () => {
+  await seed();
+  const online = (off, who = boss) => [
+    update('config/flags', { emergency_online_off: off }),
+    ...audit(who, off ? 'onlineOff' : 'onlineOn', 'online'),
+  ];
+  await denied(boss, online(true)[0]);
+  await denied(mod, ...online(true, mod));
+  await denied(boss, update('config/flags', { emergency_online_off: true }),
+    ...audit(boss, 'onlineOn', 'online'));
+  await denied(boss, update('config/flags',
+    { emergency_online_off: true, feature_group_khatm: false }),
+    ...audit(boss, 'onlineOff', 'online'));
+  await ok(boss, ...online(true));
+  await denied('bela', create('reports/bela_g1_chad', report()));
+  await ok(boss, ...online(false));
+  await ok('bela', create('reports/bela_g1_chad', report()));
+});
+
 // ── Keep last ──────────────────────────────────────────────────────────────
 
 test('refusals come from the rules, not from the 1000-expression limit', async () => {

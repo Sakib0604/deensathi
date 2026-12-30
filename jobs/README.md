@@ -1,0 +1,25 @@
+# Jobs
+
+Command-line jobs in Spring Boot, run by GitHub Actions. There is no server.
+
+| Job | Workflow | What it does |
+|---|---|---|
+| `publish-switches` | `publish-config.yml` | Checks what the owner queued in the admin panel, then updates Remote Config, `config/flags` and the audit log |
+
+## Set up once per project
+
+1. In Google Cloud, create a service account with only the roles
+   **Cloud Datastore User** and **Firebase Remote Config Admin**, and a JSON key.
+2. In GitHub, create the environments `staging` and `prod`, each with the
+   secret `FIREBASE_SERVICE_ACCOUNT` holding that project's key. Limit `prod`
+   to the `main` branch.
+
+Until then the nightly run only leaves a warning. Scheduled runs start once the
+workflow is on the repository's default branch.
+
+## Try it here
+
+Tests: `jobs/gradlew -p jobs test`; with the Firestore emulator:
+`firebase/test/run.sh`. To see what would be published, without changing
+anything, put the key in the variable `FIREBASE_SERVICE_ACCOUNT` and run
+`java -jar jobs/build/libs/deensathi-jobs.jar publish-switches --target=staging --dry-run`.

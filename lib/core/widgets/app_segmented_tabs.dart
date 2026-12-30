@@ -16,7 +16,9 @@ class AppSegmentedTabs extends StatelessWidget {
   final List<String> labels;
   final List<String>? subtitles;
   final int selected;
-  final ValueChanged<int> onSelect;
+
+  /// Null shows the choice but doesn't let anyone change it.
+  final ValueChanged<int>? onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class AppSegmentedTabs extends StatelessWidget {
                   borderRadius: AppRadius.inputAll,
                   child: InkWell(
                     borderRadius: AppRadius.inputAll,
-                    onTap: () => onSelect(i),
+                    onTap: onSelect == null ? null : () => onSelect!(i),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(
                         minHeight: AppSpacing.minTouchTarget,

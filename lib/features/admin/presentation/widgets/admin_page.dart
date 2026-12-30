@@ -10,8 +10,81 @@ import 'package:deensathi/features/admin/presentation/admin_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// A main page of the panel: a title, "Refresh", and a list of rows.
-class AdminListPage<T> extends ConsumerWidget {
+/// A main page of the panel: a title, "Refresh" and "Sign out" over a
+/// scrolling column, with optional buttons that stay at the bottom.
+class AdminPage extends ConsumerWidget {
+  const AdminPage({
+    super.key,
+    required this.title,
+    required this.onRefresh,
+    required this.children,
+    this.footer,
+  });
+
+  final String title;
+  final VoidCallback onRefresh;
+  final List<Widget> children;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isProd = ref.watch(appConfigProvider).isProd;
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSizes.columnMaxWidth),
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: AppText.headline(title)),
+                        if (!isProd)
+                          const AdminBadge(AdminText.staging, isWarning: true),
+                        const SizedBox(width: AppSpacing.xs),
+                        AppIconButton(
+                          icon: Icons.refresh_rounded,
+                          semanticLabel: AdminText.refresh,
+                          onPressed: onRefresh,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        AppIconButton(
+                          icon: Icons.logout_rounded,
+                          semanticLabel: AdminText.signOut,
+                          onPressed: () =>
+                              ref.read(staffAuthRepositoryProvider).signOut(),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    ...children,
+                  ],
+                ),
+              ),
+              if (footer case final footer?)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.xs,
+                    AppSpacing.lg,
+                    AppSpacing.lg,
+                  ),
+                  child: footer,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A main page that is a list of rows.
+class AdminListPage<T> extends StatelessWidget {
   const AdminListPage({
     super.key,
     required this.title,
@@ -28,54 +101,23 @@ class AdminListPage<T> extends ConsumerWidget {
   final Widget Function(T item) row;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isProd = ref.watch(appConfigProvider).isProd;
-    return SafeArea(
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.columnMaxWidth),
-          child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            children: [
-              Row(
-                children: [
-                  Expanded(child: AppText.headline(title)),
-                  if (!isProd)
-                    const AdminBadge(AdminText.staging, isWarning: true),
-                  const SizedBox(width: AppSpacing.xs),
-                  AppIconButton(
-                    icon: Icons.refresh_rounded,
-                    semanticLabel: AdminText.refresh,
-                    onPressed: onRefresh,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  AppIconButton(
-                    icon: Icons.logout_rounded,
-                    semanticLabel: AdminText.signOut,
-                    onPressed: () =>
-                        ref.read(staffAuthRepositoryProvider).signOut(),
-                  ),
-                ],
+  Widget build(BuildContext context) => AdminPage(
+    title: title,
+    onRefresh: onRefresh,
+    children: [
+      AsyncValueView(
+        value: value,
+        onRetry: onRefresh,
+        data: (items) => items.isEmpty
+            ? AppCard(child: AppText(empty))
+            : Column(
+                spacing: AppSpacing.sm,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [for (final item in items) row(item)],
               ),
-              const SizedBox(height: AppSpacing.md),
-              AsyncValueView(
-                value: value,
-                onRetry: onRefresh,
-                data: (items) => items.isEmpty
-                    ? AppCard(child: AppText(empty))
-                    : Column(
-                        spacing: AppSpacing.sm,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [for (final item in items) row(item)],
-                      ),
-              ),
-            ],
-          ),
-        ),
       ),
-    );
-  }
+    ],
+  );
 }
 
 /// A small word in a tinted pill.

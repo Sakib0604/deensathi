@@ -24,6 +24,8 @@ class AdminShell extends StatelessWidget {
     final pages = [
       (AdminPaths.reports, Icons.flag_outlined, AdminText.reports),
       (AdminPaths.blocked, Icons.block_rounded, AdminText.blocked),
+      if (staff.role?.canSwitchFeatures ?? false)
+        (AdminPaths.switches, Icons.toggle_on_outlined, AdminText.switches),
       if (staff.role?.canReadAudit ?? false)
         (AdminPaths.audit, Icons.history_rounded, AdminText.audit),
     ];
