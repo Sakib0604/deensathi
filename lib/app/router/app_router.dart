@@ -3,6 +3,7 @@ import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/features/duas/presentation/screens/dua_detail_screen.dart';
 import 'package:deensathi/features/duas/presentation/screens/duas_screen.dart';
+import 'package:deensathi/features/group_khatm/presentation/screens/account_screen.dart';
 import 'package:deensathi/features/group_khatm/presentation/screens/group_detail_screen.dart';
 import 'package:deensathi/features/group_khatm/presentation/screens/group_form_screen.dart';
 import 'package:deensathi/features/group_khatm/presentation/screens/group_join_screen.dart';
@@ -165,6 +166,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.settingsPrayer,
                 builder: (context, state) => const PrayerSettingsScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.settingsAccount,
+                builder: (context, state) => const AccountScreen(),
               ),
               GoRoute(
                 path: RoutePaths.settingsBattery,

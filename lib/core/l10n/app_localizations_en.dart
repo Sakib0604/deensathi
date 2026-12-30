@@ -1472,4 +1472,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupLinkCopied => 'Link copied';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountNone =>
+      'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you create or join a Group Khatm.';
+
+  @override
+  String accountGroups(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $shown groups',
+      one: 'In $shown group',
+      zero: 'In no group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountAbout =>
+      'This account is only for Group Khatm and belongs to this phone. It holds the name you chose and the groups you are in.';
+
+  @override
+  String get accountDelete => 'Delete account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteBody =>
+      'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.';
+
+  @override
+  String get accountDeleted => 'Account deleted';
+
+  @override
+  String get accountDeleteFailed =>
+      'Not everything was deleted. Check your internet and try again.';
+
+  @override
+  String get accountDeleteBlocked =>
+      'You are out of all groups. Your account was blocked, so write to us to delete the rest; the address is in the privacy policy.';
 }

@@ -19,6 +19,13 @@ class FakeAuthRepository implements AuthRepository {
     if (failure case final failure?) return Err(failure);
     return Ok(currentUid ??= 'me');
   }
+
+  @override
+  Future<Result<void>> deleteAccount() async {
+    if (failure case final failure?) return Err(failure);
+    currentUid = null;
+    return const Ok(null);
+  }
 }
 
 /// Documents in memory that really apply the writes, live. It has no

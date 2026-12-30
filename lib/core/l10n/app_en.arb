@@ -1072,5 +1072,25 @@
   "groupHideDone": "Name hidden, only on your phone.",
   "groupShow": "Show name",
   "groupCopyLink": "Copy invite link",
-  "groupLinkCopied": "Link copied"
+  "groupLinkCopied": "Link copied",
+  "accountTitle": "Account",
+  "accountNone": "You have no online account. Prayer times, the Quran and the tracker don't need one. One is made only when you create or join a Group Khatm.",
+  "accountGroups": "{count, plural, =0{In no group} =1{In {shown} group} other{In {shown} groups}}",
+  "@accountGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "accountAbout": "This account is only for Group Khatm and belongs to this phone. It holds the name you chose and the groups you are in.",
+  "accountDelete": "Delete account",
+  "accountDeleteTitle": "Delete your account?",
+  "accountDeleteBody": "You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. This can't be undone.\n\nThe tracker, bookmarks and settings on this phone stay.",
+  "accountDeleted": "Account deleted",
+  "accountDeleteFailed": "Not everything was deleted. Check your internet and try again.",
+  "accountDeleteBlocked": "You are out of all groups. Your account was blocked, so write to us to delete the rest; the address is in the privacy policy."
 }

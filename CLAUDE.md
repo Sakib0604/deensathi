@@ -331,12 +331,18 @@ launch the link waits for onboarding. The code field also accepts a whole link.
 Copy only: a share sheet needs a package. `firebase/hosting/` (section `hosting` in
 `firebase.json`, local preview: `firebase emulators:start --only hosting
 --project demo-deensathi`) has the page browsers show for a link, the privacy
-policy (**draft**: contact address and account deletion are marked `[[…]]`) and
+policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]`) and
 `assetlinks.json` (this Mac's debug key for staging only; add the Play signing
 fingerprint for prod).
 
-Still to do before switching Group Khatm on: finish the privacy policy, account
-deletion, deploy Hosting and the rules (neither is deployed), try it on
+Account (`/settings/account`, `AccountScreen`; works with the switch off):
+`AccountDeletionController` leaves every group (`deleteProfile`), deletes the
+profile, then the sign-in; repeating it after a failure finishes the rest. A
+blocked user only leaves the groups; a job must delete that profile. Data on
+the phone stays. Tracker sync must add its documents to `deleteProfile`.
+
+Still to do before switching Group Khatm on: a contact address on the web
+pages, deploy Hosting and the rules (neither is deployed), try it on
 staging. How writes work: create, join, new code and delete
 are batches; removing a member must also replace the invite code; an even
 split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
@@ -811,3 +817,4 @@ moderation for Group Khatm.
 | 2026-12-24 | Kotlin Gradle plugin 2.2.20 → 2.3.21: firebase_auth's Android library is built with Kotlin 2.4, which 2.2 can't read |
 | 2026-12-28 | Hiding a member is per phone and reversible, applies in every group and is never sent to the server |
 | 2026-12-28 | Invite links use each flavor's Firebase Hosting address and only fill in the code; the user still taps Join |
+| 2026-12-28 | Deleting the account keeps finished juz and reports with only the random id; if Firebase refuses to delete an old anonymous sign-in, the app signs out and an empty id stays |

@@ -7,6 +7,7 @@ import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/firestore/firestore_document_store.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_input.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_khatm.dart';
+import 'package:deensathi/features/group_khatm/presentation/controllers/account_deletion_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_account_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_actions_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_form_controller.dart';
@@ -61,6 +62,48 @@ void main() {
     await container.read(groupProvider('g').future);
     return container.read(groupActionsProvider('g').notifier);
   }
+
+  group('deleting the account', () {
+    test('leaves the groups, erases the profile, signs out', () async {
+      await inGroup(juz: {1: ('me', 'done')});
+      final deletion = container.read(accountDeletionProvider.notifier);
+      final first = deletion.run();
+      expect(await deletion.run(), isNull, reason: 'already running');
+      expect(await first, isA<Ok<void>>());
+      expect(auth.currentUid, isNull);
+      expect(store.docs.keys, isNot(contains('users/me')));
+      final group = store.docs['groups/g']!;
+      expect((group['members']! as Map).keys, ['bela']);
+      expect([group['ownerUid'], group['doneCount']], ['bela', 1]);
+      expect(await container.read(groupAccountProvider.future), isNull);
+      expect(container.read(accountDeletionProvider), isFalse);
+    });
+
+    test('a failure keeps the sign-in, and trying again finishes', () async {
+      await inGroup();
+      final deletion = container.read(accountDeletionProvider.notifier);
+      store.nextFailure = const AppFailure(FailureType.noInternet);
+      expect(_error(await deletion.run()), FailureType.noInternet);
+      expect(auth.currentUid, 'me');
+      expect(store.docs.keys, contains('users/me'));
+
+      auth.failure = const AppFailure(FailureType.noInternet);
+      expect(_error(await deletion.run()), FailureType.noInternet);
+      expect(store.docs.keys, isNot(contains('users/me')));
+      expect(container.read(hasAccountProvider), isTrue);
+
+      auth.failure = null;
+      expect(await deletion.run(), isA<Ok<void>>());
+      expect(container.read(hasAccountProvider), isFalse);
+    });
+
+    test('without an account there is nothing to do', () async {
+      start();
+      final deletion = container.read(accountDeletionProvider.notifier);
+      expect(await deletion.run(), isA<Ok<void>>());
+      expect(store.commits, 0);
+    });
+  });
 
   group('the account', () {
     test('looking around signs nobody in', () async {

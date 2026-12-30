@@ -10,8 +10,8 @@ body {
 main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
 h1 { font-size: 26px; line-height: 1.3; margin: 0 0 4px; }
 h2 { font-size: 18px; margin: 28px 0 6px; }
-p, ul { margin: 0 0 12px; }
-ul { padding-left: 22px; }
+p, ul, ol { margin: 0 0 12px; }
+ul, ol { padding-left: 22px; }
 a { color: var(--primary); }
 .muted { color: var(--muted); }
 .card {
@@ -31,5 +31,6 @@ a { color: var(--primary); }
 }
 .button.main { background: var(--primary); color: #fff; }
 .button:hover { border-color: var(--primary-dark); }
+.card h2 { margin-top: 0; }
 [hidden] { display: none; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }

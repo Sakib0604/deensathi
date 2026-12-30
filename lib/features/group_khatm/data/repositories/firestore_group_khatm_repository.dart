@@ -44,6 +44,32 @@ class FirestoreGroupKhatmRepository implements GroupKhatmRepository {
       });
 
   @override
+  Future<Result<void>> deleteProfile(String uid) => _run(() async {
+    final data = await _store.get(GroupWrites.user(uid));
+    if (data == null) return;
+    final profile = GroupDto.profile(uid, data);
+    for (final id in profile?.groupIds ?? const <String>[]) {
+      final group = await _groupOrNull(id);
+      final left = group == null
+          ? await forget(id, uid)
+          : await leave(group, uid);
+      left.getOrThrow();
+    }
+    await _store.commit(GroupWrites.deleteProfile(uid));
+  });
+
+  /// Null when the user is no longer in it or it is gone.
+  Future<GroupKhatm?> _groupOrNull(String id) async {
+    try {
+      final data = await _store.get(GroupWrites.group(id));
+      return data == null ? null : GroupDto.group(id, data);
+    } on AppFailure catch (e) {
+      if (e.type == FailureType.forbidden) return null;
+      rethrow;
+    }
+  }
+
+  @override
   Stream<Result<GroupKhatm>> watchGroup(String groupId) async* {
     try {
       await for (final data in _store.watch(GroupWrites.group(groupId))) {

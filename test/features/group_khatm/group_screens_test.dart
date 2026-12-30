@@ -588,6 +588,51 @@ void main() {
     expect(store.docs['users/me']!['groupIds'], ['fam']);
   });
 
+  testWidgets('delete the account from Settings, with the switch off', (
+    tester,
+  ) async {
+    final store = await _open(
+      tester,
+      RoutePaths.settings,
+      docs: _family(),
+      isOn: false,
+    );
+    await _tap(tester, find.text('অ্যাকাউন্ট'));
+    expect(find.text('রাফি'), findsOneWidget);
+    expect(find.text('১টি গ্রুপে আছেন'), findsOneWidget);
+
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+    await _tap(tester, find.text('বাতিল'));
+    expect(store.commits, 0);
+
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন').last);
+    expect(find.text('অ্যাকাউন্ট মুছে গেছে'), findsOneWidget);
+    expect(find.textContaining('কোনো অনলাইন অ্যাকাউন্ট নেই'), findsOneWidget);
+    expect(find.text('অ্যাকাউন্ট মুছুন'), findsNothing);
+    expect(store.docs.keys, isNot(contains('users/me')));
+  });
+
+  testWidgets('deleting while offline or blocked says what is left', (
+    tester,
+  ) async {
+    Future<void> delete() async {
+      await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+      await _tap(tester, find.text('অ্যাকাউন্ট মুছুন').last);
+    }
+
+    final docs = _family();
+    docs['users/me'] = userDoc('রাফি', blocked: true);
+    final store = await _open(tester, RoutePaths.settingsAccount, docs: docs);
+    store.nextFailure = const AppFailure(FailureType.noInternet);
+    await delete();
+    expect(find.textContaining('সবকিছু মোছা যায়নি'), findsOneWidget);
+    store.nextFailure = const AppFailure(FailureType.forbidden);
+    await delete();
+    expect(find.textContaining('অ্যাকাউন্টটি ব্লক করা'), findsOneWidget);
+    expect(find.text('অ্যাকাউন্ট মুছুন'), findsOneWidget);
+  });
+
   testWidgets('a blocked user has nothing to report with', (tester) async {
     final docs = _family();
     docs['users/me'] = userDoc('রাফি', groups: ['fam'], blocked: true);

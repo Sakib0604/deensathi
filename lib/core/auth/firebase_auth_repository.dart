@@ -22,4 +22,26 @@ class FirebaseAuthRepository implements AuthRepository {
       return Err(firebaseFailure(e));
     }
   }
+
+  @override
+  Future<Result<void>> deleteAccount() async {
+    try {
+      await FirebaseAuth.instance.currentUser?.delete();
+      return const Ok(null);
+    } on FirebaseAuthException catch (e) {
+      if (!_canOnlySignOut.contains(e.code)) return Err(firebaseFailure(e));
+      await FirebaseAuth.instance.signOut();
+      return const Ok(null);
+    } on Object catch (e) {
+      return Err(firebaseFailure(e));
+    }
+  }
+
+  /// Already deleted, or signed in too long ago. An anonymous user has no way
+  /// to sign in again, so an empty id without any data stays at Google.
+  static const _canOnlySignOut = {
+    'user-not-found',
+    'user-token-expired',
+    'requires-recent-login',
+  };
 }
