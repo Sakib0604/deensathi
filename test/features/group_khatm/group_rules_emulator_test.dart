@@ -232,6 +232,46 @@ void main() {
       expect((await _me('bela')).groupIds, isEmpty);
     });
 
+    test('deleting the account: every group, then the profile', () async {
+      final id = await _group();
+      final alone = (await _as(
+        'owner',
+      ).create(await _me('owner'), _settings())).getOrThrow();
+      _ok(await _as('owner').claim(await _see(id, 'owner'), 7, 'owner'));
+      _ok(await _as('owner').markDone(await _see(id, 'owner'), 7, 'owner'));
+
+      _ok(await _as('owner').deleteProfile('owner'));
+      expect((await _as('owner').profile('owner')).getOrThrow(), isNull);
+      final g = await _see(id, 'bela');
+      expect(g.ownerUid, 'bela');
+      expect(g.members.keys, isNot(contains('owner')));
+      expect(g.doneCount, 1);
+      const admin = EmulatorDocumentStore(null);
+      expect(await admin.get('groups/$alone'), isNull);
+      // Nothing left to do, and starting again is possible.
+      _ok(await _as('owner').deleteProfile('owner'));
+      _ok(await _as('owner').saveDisplayName('owner', 'Again'));
+    });
+
+    test('deleting: removed from a group, switched off, blocked', () async {
+      final id = await _group();
+      _ok(await _as('owner').removeMember(await _see(id, 'owner'), 'bela'));
+      const admin = EmulatorDocumentStore(null);
+      await admin.commit([
+        const DocUpdate('config/flags', {'feature_group_khatm': false}),
+        const DocUpdate('users/chad', {'blocked': true}),
+      ]);
+      _ok(await _as('bela').deleteProfile('bela'));
+      expect(await admin.get('users/bela'), isNull);
+
+      expect(
+        _error(await _as('chad').deleteProfile('chad')),
+        FailureType.forbidden,
+      );
+      expect((await _me('chad')).groupIds, isEmpty);
+      expect((await _see(id, 'owner')).members.keys, ['owner']);
+    });
+
     test('reports: a member, the group, once each', () async {
       final g = await _see(await _group(), 'bela');
       Future<Result<void>> report([String? uid]) => _as('bela').report(

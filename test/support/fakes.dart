@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deensathi/app/config/app_config.dart';
 import 'package:deensathi/core/calendar/calendar_providers.dart';
+import 'package:deensathi/core/constants/app_urls.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
@@ -18,6 +20,8 @@ import 'package:deensathi/core/settings/app_settings.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
+import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
+import 'package:deensathi/features/group_khatm/domain/repositories/hidden_members_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -251,9 +255,20 @@ Future<List<Override>> fixedDayOverrides(
   PushService push = const NoPushService(),
   CrashReporter crash = const NoCrashReporter(),
   bool remindersEnabled = false,
+  bool hasOnboarded = true,
 }) async {
   final districts = await loadBundledDistricts();
   return [
+    appConfigProvider.overrideWithValue(
+      const AppConfig(
+        flavor: AppFlavor.staging,
+        apiBaseUrl: AppUrls.stagingApiBase,
+        webBaseUrl: AppUrls.stagingWebBase,
+      ),
+    ),
+    hiddenMembersRepositoryProvider.overrideWithValue(
+      InMemoryHiddenMembersRepository(),
+    ),
     clockProvider.overrideWith((ref) => Stream.value(now)),
     todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
     districtsProvider.overrideWithValue(districts),
@@ -283,7 +298,7 @@ Future<List<Override>> fixedDayOverrides(
         AppSettings(
           languageCode: language,
           districtId: districtId,
-          hasOnboarded: true,
+          hasOnboarded: hasOnboarded,
           remindersEnabled: remindersEnabled,
         ),
       ),
@@ -304,6 +319,19 @@ class InMemoryReminderSettingsRepository implements ReminderSettingsRepository {
   @override
   Future<Result<void>> save(ReminderSettings next) async {
     settings = next;
+    return const Ok(null);
+  }
+}
+
+class InMemoryHiddenMembersRepository implements HiddenMembersRepository {
+  Set<String> uids = {};
+
+  @override
+  Result<Set<String>> read() => Ok(uids);
+
+  @override
+  Future<Result<void>> save(Set<String> next) async {
+    uids = next;
     return const Ok(null);
   }
 }

@@ -7,7 +7,10 @@ import 'package:deensathi/core/firestore/document_store.dart';
 /// Talks to the local Firestore emulator as [uid] (null = skip the rules,
 /// like the Admin SDK), so the app's writes meet the real security rules.
 class EmulatorDocumentStore implements DocumentStore {
-  const EmulatorDocumentStore(this.uid);
+  const EmulatorDocumentStore(this.uid) : role = null;
+
+  /// Signed in to the admin panel with Google.
+  const EmulatorDocumentStore.staff(this.uid, this.role);
 
   static final String? host = Platform.environment['FIRESTORE_EMULATOR_HOST'];
   static const String _project = 'demo-deensathi';
@@ -15,6 +18,7 @@ class EmulatorDocumentStore implements DocumentStore {
       'projects/$_project/databases/(default)/documents';
 
   final String? uid;
+  final String? role;
 
   static Future<void> clear() async {
     await _send('DELETE', 'emulator/v1/$_root', 'Bearer owner');
@@ -33,9 +37,10 @@ class EmulatorDocumentStore implements DocumentStore {
       'iat': now,
       'exp': now + 3600,
       'firebase': {
-        'sign_in_provider': 'anonymous',
+        'sign_in_provider': role == null ? 'anonymous' : 'google.com',
         'identities': const <String, Object?>{},
       },
+      'role': ?role,
     };
     // Unsigned: only the emulator accepts it.
     return 'Bearer ${part({'alg': 'none'})}.${part(claims)}.';
@@ -79,6 +84,50 @@ class EmulatorDocumentStore implements DocumentStore {
     if (status != 200) throw _failure(status, body);
     final doc = jsonDecode(body) as Map<String, dynamic>;
     return _decodeFields(doc['fields']);
+  }
+
+  @override
+  Future<List<StoredDoc>> list(
+    String collection, {
+    (String, Object)? where,
+    String? newestBy,
+    int limit = 100,
+  }) async {
+    final parts = collection.split('/');
+    final parent = [_root, ...parts.take(parts.length - 1)].join('/');
+    final (status, body) = await _send('POST', 'v1/$parent:runQuery', _auth, {
+      'structuredQuery': {
+        'from': [
+          {'collectionId': parts.last},
+        ],
+        if (where case (final field, final value))
+          'where': {
+            'fieldFilter': {
+              'field': {'fieldPath': field},
+              'op': 'EQUAL',
+              'value': _encode(value),
+            },
+          },
+        if (newestBy != null)
+          'orderBy': [
+            {
+              'field': {'fieldPath': newestBy},
+              'direction': 'DESCENDING',
+            },
+          ],
+        'limit': limit,
+      },
+    });
+    if (status != 200) throw _failure(status, body);
+    return [
+      for (final row in jsonDecode(body) as List<dynamic>)
+        if ((row as Map<String, dynamic>)['document']
+            case final Map<String, dynamic> doc)
+          (
+            id: (doc['name'] as String).split('/').last,
+            data: _decodeFields(doc['fields']),
+          ),
+    ];
   }
 
   @override

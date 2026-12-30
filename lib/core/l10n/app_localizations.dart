@@ -2063,7 +2063,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupJoinBody.
   ///
   /// In en, this message translates to:
-  /// **'Ask someone in the group for its invite code, then paste it here.'**
+  /// **'Ask someone in the group for its invite link or code, then paste it here.'**
   String get groupJoinBody;
 
   /// No description provided for @groupInviteCode.
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupInviteBody.
   ///
   /// In en, this message translates to:
-  /// **'Send this code to the people you want in the group. Anyone who has it can join.'**
+  /// **'Send the link to the people you want in the group. They can also type in the code. Anyone who has either can join.'**
   String get groupInviteBody;
 
   /// No description provided for @groupCopyCode.
@@ -2521,6 +2521,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The report wasn\'t sent. You may have reported this before; one report is enough.'**
   String get groupReportRefused;
+
+  /// No description provided for @groupHiddenMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden member'**
+  String get groupHiddenMember;
+
+  /// No description provided for @groupHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide name'**
+  String get groupHide;
+
+  /// No description provided for @groupHideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Name hidden, only on your phone.'**
+  String get groupHideDone;
+
+  /// No description provided for @groupShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show name'**
+  String get groupShow;
+
+  /// No description provided for @groupCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get groupCopyLink;
+
+  /// No description provided for @groupLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get groupLinkCopied;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
+  /// No description provided for @accountNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you create or join a Group Khatm.'**
+  String get accountNone;
+
+  /// No description provided for @accountGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{In no group} =1{In {shown} group} other{In {shown} groups}}'**
+  String accountGroups(int count, String shown);
+
+  /// No description provided for @accountAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is only for Group Khatm and belongs to this phone. It holds the name you chose and the groups you are in.'**
+  String get accountAbout;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get accountDeleted;
+
+  /// No description provided for @accountDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not everything was deleted. Check your internet and try again.'**
+  String get accountDeleteFailed;
+
+  /// No description provided for @accountDeleteBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are out of all groups. Your account was blocked, so write to us to delete the rest; the address is in the privacy policy.'**
+  String get accountDeleteBlocked;
 }
 
 class _AppLocalizationsDelegate

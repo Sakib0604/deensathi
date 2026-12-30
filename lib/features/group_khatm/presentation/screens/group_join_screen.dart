@@ -20,14 +20,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class GroupJoinScreen extends ConsumerStatefulWidget {
-  const GroupJoinScreen({super.key});
+  const GroupJoinScreen({super.key, this.code});
+
+  /// From an invite link. Only filled in: joining stays the user's choice.
+  final String? code;
 
   @override
   ConsumerState<GroupJoinScreen> createState() => _GroupJoinScreenState();
 }
 
 class _GroupJoinScreenState extends ConsumerState<GroupJoinScreen> {
-  final _code = TextEditingController();
+  late final _code = TextEditingController(text: widget.code);
   String? _error;
 
   @override
@@ -44,15 +47,15 @@ class _GroupJoinScreenState extends ConsumerState<GroupJoinScreen> {
       return;
     }
     setState(() {
-      _code.text = text;
+      _code.text = GroupInput.inviteCodeIn(text) ?? text;
       _error = null;
     });
   }
 
   Future<void> _join() async {
     // A mistyped code is refused before asking for a name.
-    final code = _code.text.trim();
-    if (!GroupInput.isInviteCode(code)) {
+    final code = GroupInput.inviteCodeIn(_code.text);
+    if (code == null) {
       setState(() => _error = context.l10n.groupCodeWrong);
       return;
     }

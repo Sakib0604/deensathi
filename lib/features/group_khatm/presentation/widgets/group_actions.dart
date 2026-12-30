@@ -1,5 +1,7 @@
+import 'package:deensathi/app/config/app_config.dart';
 import 'package:deensathi/app/router/back_navigation.dart';
 import 'package:deensathi/app/router/route_paths.dart';
+import 'package:deensathi/core/constants/app_urls.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
 import 'package:deensathi/core/platform/app_clipboard.dart';
@@ -7,6 +9,7 @@ import 'package:deensathi/core/widgets/app_sheet.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_khatm.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_actions_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_providers.dart';
+import 'package:deensathi/features/group_khatm/presentation/controllers/hidden_members_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_feedback.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_report_sheet.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_sheets.dart';
@@ -34,6 +37,9 @@ class GroupActions {
 
   GroupActionsController get _controller =>
       _ref.read(groupActionsProvider(_group.id).notifier);
+
+  HiddenMembersController get _hidden =>
+      _ref.read(hiddenMembersProvider.notifier);
 
   Future<void> openJuz(int number) async {
     final action = await showJuzSheet(_context, _group, number, _uid);
@@ -81,6 +87,10 @@ class GroupActions {
         );
       case MemberAction.report:
         await _report(member.name, memberUid: member.uid);
+      case MemberAction.hide:
+        await _do(() => _hidden.hide(member.uid), done: l10n.groupHideDone);
+      case MemberAction.show:
+        await _do(() => _hidden.show(member.uid));
     }
   }
 
@@ -90,10 +100,12 @@ class GroupActions {
     switch (action) {
       case null:
         break;
-      case InviteAction.copy:
-        final copied = await AppClipboard.copy(_group.inviteCode);
-        if (!_context.mounted) return;
-        _context.showMessage(copied ? l10n.groupCodeCopied : l10n.copyFailed);
+      case InviteAction.copyLink:
+        final base = _ref.read(appConfigProvider).webBaseUrl;
+        final link = AppUrls.groupInvite(base, _group.inviteCode);
+        await _copy(link, l10n.groupLinkCopied);
+      case InviteAction.copyCode:
+        await _copy(_group.inviteCode, l10n.groupCodeCopied);
       case InviteAction.replace:
         await _confirmAndDo(
           title: l10n.groupNewCode,
@@ -102,6 +114,12 @@ class GroupActions {
           run: _controller.replaceInvite,
         );
     }
+  }
+
+  Future<void> _copy(String text, String done) async {
+    final copied = await AppClipboard.copy(text);
+    if (!_context.mounted) return;
+    _context.showMessage(copied ? done : _context.l10n.copyFailed);
   }
 
   Future<void> openMenu() async {

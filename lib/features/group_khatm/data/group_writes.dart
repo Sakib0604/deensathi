@@ -24,6 +24,8 @@ abstract final class GroupWrites {
     }),
   ];
 
+  static List<DocWrite> deleteProfile(String uid) => [DocDelete(user(uid))];
+
   static List<DocWrite> renameUser(String uid, String name) => [
     DocUpdate(user(uid), {'displayName': name}),
   ];

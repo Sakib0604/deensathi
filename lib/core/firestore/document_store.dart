@@ -56,6 +56,8 @@ class RemoveFromList extends FieldChange {
   final String value;
 }
 
+typedef StoredDoc = ({String id, Map<String, Object?> data});
+
 /// The few Firestore operations repositories use, behind an interface so
 /// their writes can be tested against the security rules in the emulator.
 /// Methods throw an `AppFailure`; repositories turn it into a `Result`.
@@ -66,6 +68,16 @@ abstract interface class DocumentStore {
 
   /// The document now and after every change.
   Stream<Map<String, Object?>?> watch(String path);
+
+  /// Documents of a collection, from the server only. [where] keeps those
+  /// whose field equals the value; [newestBy] sorts by a time, newest first.
+  /// Using both would need an index in Firestore.
+  Future<List<StoredDoc>> list(
+    String collection, {
+    (String, Object)? where,
+    String? newestBy,
+    int limit = 100,
+  });
 
   /// All of [writes] or none. Fails at once when offline, instead of
   /// waiting in a queue and being refused later.

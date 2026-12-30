@@ -131,6 +131,18 @@ void main() {
       final codes = {for (var i = 0; i < 200; i++) GroupInput.newInviteCode()};
       expect(codes.length, 200);
       expect(codes.every(GroupInput.isInviteCode), isTrue);
+      final code = 'aB3_-' * 4 + 'xy';
+      const base = 'https://deen-sathi-35833.web.app';
+      for (final text in [
+        ' $code ',
+        '$base/join/$code',
+        'Join us: $base/join/$code?x=1 today',
+      ]) {
+        expect(GroupInput.inviteCodeIn(text), code, reason: text);
+      }
+      for (final text in ['', '$base/join/', '$base/join/${code}9', '$code!']) {
+        expect(GroupInput.inviteCodeIn(text), isNull, reason: text);
+      }
       expect(GroupInput.isInviteCode('short'), isFalse);
       expect(GroupInput.isInviteCode('${'a' * 21}/'), isFalse);
       expect(

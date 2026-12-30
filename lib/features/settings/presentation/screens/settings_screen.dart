@@ -73,13 +73,21 @@ class SettingsScreen extends ConsumerWidget {
         AppSectionLabel(l10n.settingsAppSection),
         AppCard(
           padding: EdgeInsets.zero,
-          child: AppNavRow(
-            label: l10n.settingsLanguage,
-            value: language == 'bn'
-                ? l10n.languageBangla
-                : l10n.languageEnglish,
-            isFirst: true,
-            onTap: () => _chooseLanguage(context, ref),
+          child: Column(
+            children: [
+              AppNavRow(
+                label: l10n.settingsLanguage,
+                value: language == 'bn'
+                    ? l10n.languageBangla
+                    : l10n.languageEnglish,
+                isFirst: true,
+                onTap: () => _chooseLanguage(context, ref),
+              ),
+              AppNavRow(
+                label: l10n.accountTitle,
+                onTap: () => context.push(RoutePaths.settingsAccount),
+              ),
+            ],
           ),
         ),
         if (ref.watch(crashReporterProvider).isSupported) ...[

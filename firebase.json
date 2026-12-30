@@ -36,12 +36,34 @@
   "remoteconfig": {
     "template": "firebase/remoteconfig.template.json"
   },
+  "hosting": {
+    "public": "firebase/hosting",
+    "cleanUrls": true,
+    "ignore": ["**/*.md"],
+    "rewrites": [{ "source": "/join/**", "destination": "/join.html" }],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          },
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" }
+        ]
+      }
+    ]
+  },
   "firestore": {
     "rules": "firebase/firestore.rules"
   },
   "emulators": {
     "firestore": {
       "port": 8181
+    },
+    "hosting": {
+      "port": 8096
     },
     "ui": {
       "enabled": false

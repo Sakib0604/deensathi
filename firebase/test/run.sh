@@ -7,4 +7,6 @@
 cd "$(dirname "$0")/../.." || exit 1
 exec ${FIREBASE:-firebase} emulators:exec --only firestore \
   --project demo-deensathi "$(command -v node) --test firebase/test/rules.test.mjs \
-  && $(command -v flutter) test test/features/group_khatm/group_rules_emulator_test.dart"
+  && $(command -v flutter) test --concurrency=1 \
+  test/features/group_khatm/group_rules_emulator_test.dart \
+  test/features/admin/moderation_rules_emulator_test.dart"

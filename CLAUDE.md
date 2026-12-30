@@ -319,10 +319,48 @@ newest group, then reported as `conflict`. Sign-in is anonymous
 Reporting (`showReportSheet`, one of four reasons, no free text): a member by
 tapping them, the group from its menu (not by its owner); blocked users can't,
 and a second report about the same thing is refused. Reports land in
-`reports/`; until the admin panel exists they can only be read in the Firebase
-console. Still to do before switching it on: hiding a member, invite links,
-the privacy policy. The rules
-aren't deployed. How writes work: create, join, new code and delete
+`reports/` and are handled in the admin panel. Hiding a member (from their sheet) is local: `hiddenMembersProvider`
+keeps their id in shared_preferences and `GroupKhatm.hiding` swaps the name for
+"লুকানো সদস্য" on the group screen; nothing is written to the server.
+
+Invite links: `https://<flavor's web.app host>/join/<code>` (`AppUrls.groupInvite`;
+host in `AppConfig.webBaseUrl` and `inviteHost` in `build.gradle.kts`). The app
+opens `/join/:code` with the code filled in and never joins by itself; on first
+launch the link waits for onboarding. The code field also accepts a whole link.
+Copy only: a share sheet needs a package. `firebase/hosting/` (section `hosting` in
+`firebase.json`, local preview: `firebase emulators:start --only hosting
+--project demo-deensathi`) has the page browsers show for a link, the privacy
+policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]`) and
+`assetlinks.json` (this Mac's debug key for staging only; add the Play signing
+fingerprint for prod).
+
+Account (`/settings/account`, `AccountScreen`; works with the switch off):
+`AccountDeletionController` leaves every group (`deleteProfile`), deletes the
+profile, then the sign-in; repeating it after a failure finishes the rest. A
+blocked user only leaves the groups; a job must delete that profile. Data on
+the phone stays. Tracker sync must add its documents to `deleteProfile`.
+
+Admin panel, part 1 (moderation; not deployed, never tried on a real Firebase
+project): a separate web build of this package, `flutter build web -t
+lib/main_admin_staging.dart` (or `_prod`), with its own startup and router in
+`lib/app/admin/` and `features/admin/`; nothing of it is in the app people
+install. English only, texts in `AdminText` (not in the ARB files). `StaffGate`
+asks for Google sign-in and the `role` claim, which only
+`tool/admin/set_role.py` can give (service account key kept outside the repo;
+`--prod` for prod). Pages: open reports (one card per person or group), one
+case (reset a name, block, reset the group name, delete the group, close the
+reports), blocked people, audit log (owner only, last 50). Moderators can't
+write names of their own, only the fixed ones in `NeutralNames`, repeated in
+the rules (a test compares them). Every action is one commit with an audit
+entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
+names it; the rules refuse the action otherwise. Lists are read once and on
+"Refresh", not live (free reads). Taking a role away works within an hour
+(the old sign-in token). Before use: turn on Google sign-in, deploy the rules,
+and host the panel on its own Hosting site (the current one serves invites).
+
+Still to do before switching Group Khatm on: a contact address on the web
+pages, deploy Hosting and the rules (neither is deployed), try it on
+staging. How writes work: create, join, new code and delete
 are batches; removing a member must also replace the invite code; an even
 split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
 whose taker has left counts as free. A refused write may report "maximum of
@@ -479,9 +517,12 @@ groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers,
                                 juz: {"1": {uid, status: claimed|done, at}, ...}, doneCount
 inviteCodes/{code}              groupId   (get by exact code only; listing denied)
 reports/{reportId}              target, reason, reporterUid, createdAt, status
-                                (id = reporter_group_target: one report each)
+                                (open | resolved | dismissed;
+                                id = reporter_group_target: one report each)
 config/flags                    online feature switches mirrored here so rules can read them
-admin/drafts, admin/pushQueue, admin/audit   staff only
+admin/audit/entries/{id}        action, targetId, actorUid, actorRole, at (never changed)
+admin/staff/marks/{uid}         auditId of that person's newest action
+admin/drafts, admin/pushQueue   staff only (not built yet)
 ```
 
 - **One group = one document** → opening a group costs one read.
@@ -794,3 +835,9 @@ moderation for Group Khatm.
 | 2026-12-24 | Rule tests use Node's test runner and the emulator's REST API (no npm packages) |
 | 2026-12-24 | firebase_auth 7.0.1 and cloud_firestore 7.1.0 pinned (last versions for Flutter 3.38.6); group changes never queue offline, so nobody thinks they hold a juz the server later refuses |
 | 2026-12-24 | Kotlin Gradle plugin 2.2.20 → 2.3.21: firebase_auth's Android library is built with Kotlin 2.4, which 2.2 can't read |
+| 2026-12-28 | Hiding a member is per phone and reversible, applies in every group and is never sent to the server |
+| 2026-12-28 | Invite links use each flavor's Firebase Hosting address and only fill in the code; the user still taps Join |
+| 2026-12-28 | Deleting the account keeps finished juz and reports with only the random id; if Firebase refuses to delete an old anonymous sign-in, the app signs out and an empty id stays |
+| 2026-12-30 | Admin panel = separate entry points in this package (shares theme, widgets and rules code), built moderation first; its own router and English-only texts |
+| 2026-12-30 | Moderation writes go straight to Firestore under the rules, not through a job: a report shouldn't wait for the nightly run; each action must carry an audit entry in the same commit |
+| 2026-12-30 | Moderators reset names to fixed texts instead of typing new ones; roles are set by a script run by the owner, not by a scheduled job |

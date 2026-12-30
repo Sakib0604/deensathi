@@ -398,6 +398,10 @@ void main() {
     );
     await _open(tester, RoutePaths.group('fam'), docs: _family());
     await _tap(tester, find.byTooltip('আমন্ত্রণ'));
+    await _tap(tester, find.text('আমন্ত্রণ লিংক কপি করুন'));
+    expect(copied, ['https://deen-sathi-staging.web.app/join/${'A' * 22}']);
+    copied.clear();
+    await _tap(tester, find.byTooltip('আমন্ত্রণ'));
     await _tap(tester, find.text('কোড কপি করুন'));
     expect(copied, ['A' * 22]);
     // Readable: not the colour of the bar behind it.
@@ -543,6 +547,90 @@ void main() {
     await _tap(tester, find.text('ভাইয়া'));
     expect(find.text('রিপোর্ট করুন'), findsOneWidget);
     expect(find.text('গ্রুপ থেকে বাদ দিন'), findsOneWidget);
+  });
+
+  testWidgets('hiding a member: everywhere, only here, and back', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final store = await _open(tester, RoutePaths.group('fam'), docs: _family());
+    expect(_juz('পারা ২১, আব্বু হাসান'), findsOneWidget);
+    await _tap(tester, find.text('আব্বু হাসান'));
+    await _tap(tester, find.text('নাম লুকান'));
+    expect(find.text('আব্বু হাসান'), findsNothing);
+    expect(store.commits, 0, reason: 'nothing goes to the server');
+    await _tap(tester, _juz('পারা ২১, লুকানো সদস্য'));
+    expect(find.textContaining('আব্বু'), findsNothing);
+    await tester.tapAt(const Offset(10, 10));
+    await _settle(tester);
+
+    await _tap(tester, find.text('লুকানো সদস্য'));
+    await _tap(tester, find.text('নাম দেখান'));
+    await _expectText(tester, 'আব্বু হাসান');
+    expect(find.text('লুকানো সদস্য'), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('an invite link fills in the code and waits for Join', (
+    tester,
+  ) async {
+    final docs = _family();
+    docs['users/me'] = userDoc('রাফি');
+    final store = await _open(
+      tester,
+      '${RoutePaths.invitePrefix}${'A' * 22}',
+      docs: docs,
+    );
+    expect(find.text('A' * 22), findsOneWidget);
+    expect(store.commits, 0, reason: 'opening a link joins nothing');
+    await _tap(tester, find.text('যোগ দিন'));
+    await _expectText(tester, 'আমাদের পরিবার');
+    expect(store.docs['users/me']!['groupIds'], ['fam']);
+  });
+
+  testWidgets('delete the account from Settings, with the switch off', (
+    tester,
+  ) async {
+    final store = await _open(
+      tester,
+      RoutePaths.settings,
+      docs: _family(),
+      isOn: false,
+    );
+    await _tap(tester, find.text('অ্যাকাউন্ট'));
+    expect(find.text('রাফি'), findsOneWidget);
+    expect(find.text('১টি গ্রুপে আছেন'), findsOneWidget);
+
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+    await _tap(tester, find.text('বাতিল'));
+    expect(store.commits, 0);
+
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+    await _tap(tester, find.text('অ্যাকাউন্ট মুছুন').last);
+    expect(find.text('অ্যাকাউন্ট মুছে গেছে'), findsOneWidget);
+    expect(find.textContaining('কোনো অনলাইন অ্যাকাউন্ট নেই'), findsOneWidget);
+    expect(find.text('অ্যাকাউন্ট মুছুন'), findsNothing);
+    expect(store.docs.keys, isNot(contains('users/me')));
+  });
+
+  testWidgets('deleting while offline or blocked says what is left', (
+    tester,
+  ) async {
+    Future<void> delete() async {
+      await _tap(tester, find.text('অ্যাকাউন্ট মুছুন'));
+      await _tap(tester, find.text('অ্যাকাউন্ট মুছুন').last);
+    }
+
+    final docs = _family();
+    docs['users/me'] = userDoc('রাফি', blocked: true);
+    final store = await _open(tester, RoutePaths.settingsAccount, docs: docs);
+    store.nextFailure = const AppFailure(FailureType.noInternet);
+    await delete();
+    expect(find.textContaining('সবকিছু মোছা যায়নি'), findsOneWidget);
+    store.nextFailure = const AppFailure(FailureType.forbidden);
+    await delete();
+    expect(find.textContaining('অ্যাকাউন্টটি ব্লক করা'), findsOneWidget);
+    expect(find.text('অ্যাকাউন্ট মুছুন'), findsOneWidget);
   });
 
   testWidgets('a blocked user has nothing to report with', (tester) async {

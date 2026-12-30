@@ -1167,7 +1167,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get groupJoinBody =>
-      'গ্রুপের কারও কাছ থেকে আমন্ত্রণ কোড নিয়ে এখানে পেস্ট করুন।';
+      'গ্রুপের কারও কাছ থেকে আমন্ত্রণ লিংক বা কোড নিয়ে এখানে পেস্ট করুন।';
 
   @override
   String get groupInviteCode => 'আমন্ত্রণ কোড';
@@ -1310,7 +1310,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get groupInviteBody =>
-      'যাদের গ্রুপে চান, তাদের এই কোড পাঠান। কোড থাকলে যে কেউ যোগ দিতে পারবে।';
+      'যাদের গ্রুপে চান, তাদের লিংকটি পাঠান। কোড লিখেও যোগ দেওয়া যায়। লিংক বা কোড থাকলে যে কেউ যোগ দিতে পারবে।';
 
   @override
   String get groupCopyCode => 'কোড কপি করুন';
@@ -1438,4 +1438,65 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get groupReportRefused =>
       'রিপোর্ট পাঠানো যায়নি। হয়তো আগেই রিপোর্ট করেছেন; একবারই যথেষ্ট।';
+
+  @override
+  String get groupHiddenMember => 'লুকানো সদস্য';
+
+  @override
+  String get groupHide => 'নাম লুকান';
+
+  @override
+  String get groupHideDone => 'নাম লুকানো হয়েছে, শুধু আপনার ফোনে।';
+
+  @override
+  String get groupShow => 'নাম দেখান';
+
+  @override
+  String get groupCopyLink => 'আমন্ত্রণ লিংক কপি করুন';
+
+  @override
+  String get groupLinkCopied => 'লিংক কপি হয়েছে';
+
+  @override
+  String get accountTitle => 'অ্যাকাউন্ট';
+
+  @override
+  String get accountNone =>
+      'আপনার কোনো অনলাইন অ্যাকাউন্ট নেই। নামাজের সময়, কুরআন ও ট্র্যাকার ব্যবহার করতে অ্যাকাউন্ট লাগে না। শুধু গ্রুপ খতম বানালে বা যোগ দিলে তৈরি হয়।';
+
+  @override
+  String accountGroups(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shownটি গ্রুপে আছেন',
+      zero: 'কোনো গ্রুপে নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accountAbout =>
+      'এই অ্যাকাউন্ট শুধু গ্রুপ খতমের জন্য, আর শুধু এই ফোনের। এতে আপনার দেওয়া নাম ও আপনি কোন কোন গ্রুপে আছেন, তা থাকে।';
+
+  @override
+  String get accountDelete => 'অ্যাকাউন্ট মুছুন';
+
+  @override
+  String get accountDeleteTitle => 'অ্যাকাউন্ট মুছে ফেলবেন?';
+
+  @override
+  String get accountDeleteBody =>
+      'আপনি সব গ্রুপ থেকে বের হয়ে যাবেন এবং আপনার নাম মুছে যাবে। আপনার পরিচালিত গ্রুপ সবচেয়ে পুরোনো সদস্যের কাছে যাবে; গ্রুপে শুধু আপনি থাকলে সেটি মুছে যাবে। আপনার শেষ করা পারা নাম ছাড়া গ্রুপে গোনা থাকবে। এটি আর ফেরানো যাবে না।\n\nএই ফোনের ট্র্যাকার, বুকমার্ক ও সেটিংস থাকবে।';
+
+  @override
+  String get accountDeleted => 'অ্যাকাউন্ট মুছে গেছে';
+
+  @override
+  String get accountDeleteFailed =>
+      'সবকিছু মোছা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get accountDeleteBlocked =>
+      'আপনি সব গ্রুপ থেকে বের হয়েছেন। অ্যাকাউন্টটি ব্লক করা, তাই বাকিটা মুছতে আমাদের লিখুন; ঠিকানা গোপনীয়তা নীতিতে আছে।';
 }

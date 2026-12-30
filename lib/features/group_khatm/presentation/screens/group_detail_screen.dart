@@ -12,6 +12,7 @@ import 'package:deensathi/features/group_khatm/domain/entities/group_khatm.dart'
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_account_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_actions_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_providers.dart';
+import 'package:deensathi/features/group_khatm/presentation/controllers/hidden_members_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_actions.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_card.dart';
 import 'package:deensathi/features/group_khatm/presentation/widgets/group_detail_cards.dart';
@@ -55,7 +56,10 @@ class GroupDetailScreen extends ConsumerWidget {
       );
     }
     return _Detail(
-      group: group,
+      group: group.hiding(
+        ref.watch(hiddenMembersProvider),
+        context.l10n.groupHiddenMember,
+      ),
       uid: me.uid,
       canReport: !me.isBlocked,
       isBusy: isBusy,
@@ -142,12 +146,7 @@ class _Detail extends ConsumerWidget {
             onDone: actions.markDone,
           ),
         AppSectionLabel(l10n.groupMembersTitle),
-        GroupMembersCard(
-          group: group,
-          uid: uid,
-          canReport: canReport,
-          onTap: actions.openMember,
-        ),
+        GroupMembersCard(group: group, uid: uid, onTap: actions.openMember),
       ],
     );
   }

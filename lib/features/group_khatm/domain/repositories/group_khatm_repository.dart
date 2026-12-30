@@ -14,6 +14,11 @@ abstract interface class GroupKhatmRepository {
   /// Creates the profile, or renames the user here and in every group.
   Future<Result<void>> saveDisplayName(String uid, String name);
 
+  /// Leaves every group as [leave] does, then deletes the profile. Safe to
+  /// repeat after a failure. `forbidden` for a blocked user, once they are
+  /// out of their groups: only a moderator deletes that profile.
+  Future<Result<void>> deleteProfile(String uid);
+
   /// The group now and after every change. `forbidden` when the user is no
   /// longer a member or the group is gone.
   Stream<Result<GroupKhatm>> watchGroup(String groupId);

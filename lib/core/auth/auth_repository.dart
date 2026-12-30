@@ -8,4 +8,8 @@ abstract interface class AuthRepository {
 
   /// The uid, creating an anonymous account the first time.
   Future<Result<String>> signIn();
+
+  /// Deletes the account for good; the next [signIn] makes a new one.
+  /// Delete its data first: nobody can reach it afterwards.
+  Future<Result<void>> deleteAccount();
 }

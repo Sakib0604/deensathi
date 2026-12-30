@@ -25,5 +25,13 @@ void main() {
       onboardingRedirect(hasOnboarded: true, location: RoutePaths.welcome),
       RoutePaths.home,
     );
+    expect(
+      onboardingRedirect(
+        hasOnboarded: true,
+        location: RoutePaths.welcome,
+        invite: '/join/abc',
+      ),
+      '/join/abc',
+    );
   });
 }

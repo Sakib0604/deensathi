@@ -25,6 +25,7 @@ abstract final class RoutePaths {
   static const String settings = '/settings';
   static const String settingsLocation = '/settings/location';
   static const String settingsPrayer = '/settings/prayer';
+  static const String settingsAccount = '/settings/account';
   static const String settingsBattery = '/settings/battery';
   static const String sources = '/sources';
   static const String tasbih = '/tasbih';
@@ -41,5 +42,7 @@ abstract final class RoutePaths {
   static const String groupSettingsPattern = '/groups/:id/settings';
   static String groupSettings(String id) => '/groups/$id/settings';
 
-  // Next: invite links, /join/<code>.
+  /// Invite links; `AppUrls.groupInvite` builds the full address.
+  static const String invitePrefix = '/join/';
+  static const String invitePattern = '/join/:code';
 }
