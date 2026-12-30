@@ -1,0 +1,105 @@
+import 'package:deensathi/app/config/app_config.dart';
+import 'package:deensathi/core/theme/app_colors.dart';
+import 'package:deensathi/core/theme/app_spacing.dart';
+import 'package:deensathi/core/widgets/app_button.dart';
+import 'package:deensathi/core/widgets/app_card.dart';
+import 'package:deensathi/core/widgets/app_text.dart';
+import 'package:deensathi/core/widgets/async_value_view.dart';
+import 'package:deensathi/features/admin/data/admin_providers.dart';
+import 'package:deensathi/features/admin/presentation/admin_text.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// A main page of the panel: a title, "Refresh", and a list of rows.
+class AdminListPage<T> extends ConsumerWidget {
+  const AdminListPage({
+    super.key,
+    required this.title,
+    required this.empty,
+    required this.value,
+    required this.onRefresh,
+    required this.row,
+  });
+
+  final String title;
+  final String empty;
+  final AsyncValue<List<T>> value;
+  final VoidCallback onRefresh;
+  final Widget Function(T item) row;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isProd = ref.watch(appConfigProvider).isProd;
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSizes.columnMaxWidth),
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            children: [
+              Row(
+                children: [
+                  Expanded(child: AppText.headline(title)),
+                  if (!isProd)
+                    const AdminBadge(AdminText.staging, isWarning: true),
+                  const SizedBox(width: AppSpacing.xs),
+                  AppIconButton(
+                    icon: Icons.refresh_rounded,
+                    semanticLabel: AdminText.refresh,
+                    onPressed: onRefresh,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  AppIconButton(
+                    icon: Icons.logout_rounded,
+                    semanticLabel: AdminText.signOut,
+                    onPressed: () =>
+                        ref.read(staffAuthRepositoryProvider).signOut(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AsyncValueView(
+                value: value,
+                onRetry: onRefresh,
+                data: (items) => items.isEmpty
+                    ? AppCard(child: AppText(empty))
+                    : Column(
+                        spacing: AppSpacing.sm,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [for (final item in items) row(item)],
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small word in a tinted pill.
+class AdminBadge extends StatelessWidget {
+  const AdminBadge(this.text, {super.key, this.isWarning = false});
+
+  final String text;
+  final bool isWarning;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: isWarning ? AppColors.accentSoft : AppColors.primarySoft,
+      borderRadius: AppRadius.inputAll,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xs,
+        vertical: AppSpacing.xxs,
+      ),
+      child: AppText.label(
+        text,
+        color: isWarning ? AppColors.onAccentSoft : AppColors.primary,
+      ),
+    ),
+  );
+}

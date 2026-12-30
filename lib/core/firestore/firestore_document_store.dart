@@ -43,6 +43,31 @@ class FirestoreDocumentStore implements DocumentStore {
       })
       .handleError((Object e) => throw firebaseFailure(e));
 
+  @override
+  Future<List<StoredDoc>> list(
+    String collection, {
+    (String, Object)? where,
+    String? newestBy,
+    int limit = 100,
+  }) async {
+    Query<Map<String, dynamic>> query = _db.collection(collection);
+    if (where case (final field, final value)) {
+      query = query.where(field, isEqualTo: value);
+    }
+    if (newestBy != null) query = query.orderBy(newestBy, descending: true);
+    try {
+      final result = await query
+          .limit(limit)
+          .get(const GetOptions(source: Source.server))
+          .timeout(_timeout);
+      return [
+        for (final d in result.docs) (id: d.id, data: _decode(d.data())!),
+      ];
+    } on Object catch (e) {
+      throw firebaseFailure(e);
+    }
+  }
+
   /// A transaction without reads: like a batch, but it needs the server.
   @override
   Future<void> commit(List<DocWrite> writes) async {

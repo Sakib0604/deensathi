@@ -25,6 +25,14 @@ class _FakeStore implements DocumentStore {
   }
 
   @override
+  Future<List<StoredDoc>> list(
+    String collection, {
+    (String, Object)? where,
+    String? newestBy,
+    int limit = 100,
+  }) => throw UnimplementedError();
+
+  @override
   Stream<Map<String, Object?>?> watch(String path) => Stream.value(docs[path]);
 
   @override

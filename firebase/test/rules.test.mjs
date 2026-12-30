@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import {
-  admin, clear, commit, create, del, increment, loadRules, read, remove,
-  serverTime, snapshot, update,
+  admin, clear, commit, create, del, increment, list, loadRules, read, remove,
+  serverTime, set, snapshot, staff, update,
 } from './emulator.mjs';
 
 const G = 'groups/g1';
@@ -558,6 +558,181 @@ test('false or malformed reports are refused', async () => {
   ]) await denied('bela', create(id, report(bad)));
   await denied('bela', create('reports/bela_g1_bela',
     report({ target: { type: 'member', groupId: 'g1', uid: 'bela' } })));
+});
+
+// ── Staff ──────────────────────────────────────────────────────────────────
+
+const mod = staff('mod', 'moderator');
+const boss = staff('boss', 'owner');
+const reviewer = staff('rev', 'reviewer');
+const NO_NAME = 'সদস্য';
+const NO_GROUP_NAME = 'গ্রুপ খতম';
+
+let entries = 0;
+/** The two writes every moderation action carries. */
+const audit = (who, action, targetId, extra = {}) => {
+  const id = `entry${++entries}`;
+  return [
+    create(`admin/audit/entries/${id}`, {
+      action, targetId, actorUid: who.id, actorRole: who.role, at: serverTime,
+      ...extra,
+    }),
+    set(`admin/staff/marks/${who.id}`, { auditId: id }),
+  ];
+};
+const nameless = [
+  update('users/bela', { displayName: NO_NAME }),
+  update(G, { 'members.bela.name': NO_NAME }),
+];
+
+test('staff read what moderation needs; nobody else does', async () => {
+  await seed();
+  await ok('bela', create('reports/bela_g1_chad', report()));
+  for (const who of [mod, boss]) {
+    assert.equal((await read(who, G)).name, 'Family');
+    assert.equal((await read(who, 'users/bela')).displayName, 'Bela');
+    assert.equal(await read(who, 'groups/gone'), null);
+    assert.deepEqual(
+      await list(who, 'reports', 'status', 'open'), ['bela_g1_chad']);
+    assert.deepEqual(await list(who, 'users', 'blocked', true), ['evan']);
+    // No browsing: only blocked people, and no list of groups.
+    assert.equal(await list(who, 'users'), 'denied');
+    assert.equal(await list(who, 'users', 'blocked', false), 'denied');
+    assert.equal(await list(who, 'groups'), 'denied');
+    assert.equal(await list(who, 'inviteCodes'), 'denied');
+  }
+  for (const who of [
+    reviewer, 'dina', staff('x', 'boss'), staff('x'),
+    staff('x', 'owner', 'anonymous'), staff('x', 'moderator', 'password'),
+  ]) {
+    assert.equal(await read(who, G), 'denied');
+    assert.equal(await read(who, 'users/bela'), 'denied');
+    assert.equal(await list(who, 'reports', 'status', 'open'), 'denied');
+    assert.equal(await list(who, 'users', 'blocked', true), 'denied');
+  }
+});
+
+test('a moderator resets a name, everywhere, with an audit entry', async () => {
+  await seed();
+  await denied(mod, ...nameless);
+  await denied(reviewer, ...nameless, ...audit(reviewer, 'resetUserName', 'bela'));
+  await denied('chad', ...nameless);
+  await ok(mod, ...nameless, ...audit(mod, 'resetUserName', 'bela'));
+  assert.equal((await read('chad', G)).members.bela.name, NO_NAME);
+  // The person may choose a proper name again.
+  await ok('bela',
+    update('users/bela', { displayName: 'Bela B' }),
+    update(G, { 'members.bela.name': 'Bela B' }));
+});
+
+test('an audit entry fits one action, one target, one time, one person', async () => {
+  await seed();
+  for (const entry of [
+    audit(mod, 'resetUserName', 'chad'),
+    audit(mod, 'unblockUser', 'bela'),
+    audit(mod, 'resetUserName', 'bela', { at: joined }),
+    audit(mod, 'resetUserName', 'bela', { actorUid: 'boss' }),
+    audit(mod, 'resetUserName', 'bela', { actorRole: 'owner' }),
+    audit(mod, 'resetUserName', 'bela', { note: 'x' }),
+    audit(boss, 'resetUserName', 'bela'),
+    audit(mod, 'resetUserName', 'bela').slice(0, 1),
+    audit(mod, 'resetUserName', 'bela').slice(1),
+  ]) await denied(mod, ...nameless, ...entry);
+
+  await ok(mod, ...nameless, ...audit(mod, 'resetUserName', 'bela'));
+  await setAdmin('users/bela', { displayName: 'Bad' });
+  // The entry just used covers nothing later.
+  await denied(mod, update('users/bela', { displayName: NO_NAME }));
+});
+
+test('moderators write neutral names only, and nothing else', async () => {
+  await seed();
+  const reset = () => audit(mod, 'resetUserName', 'bela');
+  await denied(mod, update('users/bela', { displayName: 'Rude' }), ...reset());
+  await denied(mod, update(G, { 'members.bela.name': 'Rude' }), ...reset());
+  await denied(mod, update(G, { 'members.chad.name': NO_NAME }), ...reset());
+  await denied(mod, update(G, { 'members.bela': remove }), ...reset());
+  await denied(mod, update('users/bela',
+    { displayName: NO_NAME, groupIds: [] }), ...reset());
+  const group = () => audit(mod, 'resetGroupName', 'g1');
+  await denied(mod, update(G, { name: 'Rude' }), ...group());
+  await denied(mod, update(G, { name: NO_GROUP_NAME, ownerUid: 'mod' }), ...group());
+  await denied(mod, update(G, { name: NO_GROUP_NAME }));
+  await ok(mod, update(G, { name: NO_GROUP_NAME }), ...group());
+});
+
+test('blocking takes the name; unblocking only lifts the block', async () => {
+  await seed();
+  const block = update('users/bela', { blocked: true, displayName: NO_NAME });
+  await denied(mod, block);
+  await denied(mod, update('users/bela', { blocked: true }),
+    ...audit(mod, 'blockUser', 'bela'));
+  await ok(mod, block, update(G, { 'members.bela.name': NO_NAME }),
+    ...audit(mod, 'blockUser', 'bela'));
+  await denied('bela', update('users/bela', { displayName: 'Bela' }));
+  await denied(mod, update('users/bela', { blocked: false, displayName: 'B' }),
+    ...audit(mod, 'unblockUser', 'bela'));
+  await ok(mod, update('users/bela', { blocked: false }),
+    ...audit(mod, 'unblockUser', 'bela'));
+  await ok('bela', update('users/bela', { displayName: 'Bela' }));
+});
+
+test('deleting a reported group takes its code along', async () => {
+  await seed();
+  const gone = [del(G), del(`inviteCodes/${CODE}`)];
+  await denied(mod, ...gone);
+  await denied(mod, gone[0], ...audit(mod, 'deleteGroup', 'g1'));
+  await denied(mod, gone[1], ...audit(mod, 'deleteGroup', 'g1'));
+  await denied(mod, ...gone, ...audit(mod, 'deleteGroup', 'g2'));
+  await ok(mod, ...gone, ...audit(mod, 'deleteGroup', 'g1'));
+  // Members can still tidy their own lists.
+  await ok('bela', update('users/bela', { groupIds: [] }));
+});
+
+test('closing the reports about one target', async () => {
+  await seed();
+  await ok('bela', create('reports/bela_g1_chad', report()));
+  await ok('owner', create('reports/owner_g1_chad', report({ reporterUid: 'owner' })));
+  await ok('bela', create('reports/bela_g1_group',
+    report({ target: { type: 'group', groupId: 'g1' } })));
+  const close = (id, status = 'resolved') => update(`reports/${id}`, { status });
+  const both = [close('bela_g1_chad'), close('owner_g1_chad')];
+  await denied(mod, ...both);
+  await denied(mod, ...both, ...audit(mod, 'dismissReports', 'g1_chad'));
+  await denied(mod, close('bela_g1_group'), ...audit(mod, 'resolveReports', 'g1_chad'));
+  await denied(mod, update('reports/bela_g1_chad', { status: 'resolved', reason: 'spam' }),
+    ...audit(mod, 'resolveReports', 'g1_chad'));
+  await ok(mod, ...both, ...audit(mod, 'resolveReports', 'g1_chad'));
+  await ok(mod, close('bela_g1_group', 'dismissed'),
+    ...audit(mod, 'dismissReports', 'g1_group'));
+  await denied(mod, close('bela_g1_chad', 'open'), ...audit(mod, 'resolveReports', 'g1_chad'));
+});
+
+test('the audit log is for the owner, and never changes', async () => {
+  await seed();
+  await ok(mod, ...nameless, ...audit(mod, 'resetUserName', 'bela'));
+  const id = `admin/audit/entries/entry${entries}`;
+  assert.equal((await read(boss, id)).action, 'resetUserName');
+  assert.equal((await list(boss, 'admin/audit/entries')).length, 1);
+  for (const who of [mod, reviewer, 'bela'])
+    assert.equal(await read(who, id), 'denied');
+  await denied(boss, update(id, { action: 'blockUser' }));
+  await denied(boss, del(id));
+  await denied(mod, set('admin/staff/marks/boss', { auditId: 'x' }));
+});
+
+test('the largest name reset fits: 10 groups of 30', async () => {
+  const members = {};
+  for (let i = 0; i < 29; i++)
+    members[`m${i}`] = { name: `M${i}`, joinedAt: joined, invite: CODE };
+  members.bela = { name: 'Bad', joinedAt: joined, invite: CODE };
+  const ids = Array.from({ length: 10 }, (_, i) => `big${i}`);
+  await ok(admin, create('config/flags', flags()),
+    create('users/bela', user('Bad', { groupIds: ids })),
+    ...ids.map((id) => create(`groups/${id}`, group({ members }))));
+  await ok(mod, update('users/bela', { blocked: true, displayName: NO_NAME }),
+    ...ids.map((id) => update(`groups/${id}`, { 'members.bela.name': NO_NAME })),
+    ...audit(mod, 'blockUser', 'bela'));
 });
 
 // ── Keep last ──────────────────────────────────────────────────────────────

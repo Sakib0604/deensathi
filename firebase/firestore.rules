@@ -54,6 +54,40 @@ service cloud.firestore {
         && get(userPath(uid())).data.blocked == false;
     }
 
+    // ── Staff: Google sign-in plus a role that only tool/admin/ can give ──
+    function role() { return request.auth.token.get('role', ''); }
+    function isStaff() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && role() in ['owner', 'reviewer', 'moderator'];
+    }
+    function moderates() {
+      return isStaff() && role() in ['owner', 'moderator'];
+    }
+    // What moderators may put in place of a bad name; nothing else.
+    // Keep equal to moderation.dart (a Dart test checks).
+    function neutralUserName() { return 'সদস্য'; }
+    function neutralGroupName() { return 'গ্রুপ খতম'; }
+
+    function auditPath(id) {
+      return /databases/$(database)/documents/admin/audit/entries/$(id);
+    }
+    function markPath(id) {
+      return /databases/$(database)/documents/admin/staff/marks/$(id);
+    }
+    // The audit entry of this very write: the moderator's mark names it, and
+    // its time is now. Entries never change, so an old one can't be reused.
+    function myAudit() {
+      return getAfter(auditPath(getAfter(markPath(uid())).data.auditId)).data;
+    }
+    function audited(actions, targetId) {
+      let entry = myAudit();
+      return entry.at == request.time
+        && entry.actorUid == uid()
+        && entry.action in actions
+        && entry.targetId == targetId;
+    }
+
     function isName(value, max) {
       return value is string
         && value.size() > 0
@@ -114,7 +148,25 @@ service cloud.firestore {
           && before().ownedGroupIds.hasAll(after().ownedGroupIds);
       }
 
-      allow get: if isSelf();
+      // Blocking also takes the name away; unblocking doesn't bring it back.
+      function moderatesUser() {
+        return moderates() && (
+          (onlyChanges(['displayName'])
+            && after().displayName == neutralUserName()
+            && audited(['resetUserName'], userId))
+          || (onlyChanges(['blocked', 'displayName'])
+            && after().blocked == true
+            && after().displayName == neutralUserName()
+            && audited(['blockUser'], userId))
+          || (onlyChanges(['blocked'])
+            && after().blocked == false
+            && audited(['unblockUser'], userId)));
+      }
+
+      allow get: if isSelf() || moderates();
+      // Only the blocked ones: nobody can list everyone.
+      allow list: if moderates() && resource.data.blocked == true;
+      allow update: if moderatesUser();
       allow create: if isSelf()
         && groupKhatmOn()
         && validUser()
@@ -148,6 +200,9 @@ service cloud.firestore {
         && get(groupPath(before().groupId)).data.ownerUid == uid()
         && (!existsAfter(groupPath(before().groupId))
           || getAfter(groupPath(before().groupId)).data.inviteCode != code);
+      allow delete: if moderates()
+        && !existsAfter(groupPath(before().groupId))
+        && audited(['deleteGroup'], before().groupId);
     }
 
     // ── groups/{groupId}: one document per group ──────────────────────────
@@ -411,8 +466,33 @@ service cloud.firestore {
           && validDeadline();
       }
 
-      // Members only, and no other document is read: one group, one read.
-      allow get: if signedIn() && isMember();
+      // ── Moderators: neutral names and deletion, nothing else ────────────
+      function resetsGroupName() {
+        return onlyChanges(['name'])
+          && after().name == neutralGroupName()
+          && audited(['resetGroupName'], groupId);
+      }
+      function resetsMemberName() {
+        let who = myAudit().targetId;
+        return onlyChanges(['members'])
+          && who in before().members
+          && who in after().members
+          && after().members.diff(before().members).affectedKeys()
+            .hasOnly([who])
+          && after().members[who].diff(before().members[who])
+            .affectedKeys().hasOnly(['name'])
+          && after().members[who].name == neutralUserName()
+          && audited(['resetUserName', 'blockUser'], who);
+      }
+
+      // Members, and moderators checking a report. No other document is
+      // read: one group, one read.
+      allow get: if moderates() || (signedIn() && isMember());
+      allow update: if moderates()
+        && (resetsGroupName() || resetsMemberName());
+      allow delete: if moderates()
+        && !existsAfter(invitePath(before().inviteCode))
+        && audited(['deleteGroup'], groupId);
       allow create: if mayTakePart() && creates();
       allow update: if signedIn()
         && (leaves()
@@ -455,8 +535,49 @@ service cloud.firestore {
         && validTarget()
         && reportId
           == uid() + '_' + after().target.groupId + '_' + targetKey();
+
+      // Closing: everything about one target at once, under one entry whose
+      // targetId is the report id without the reporter.
+      allow read: if moderates();
+      allow update: if moderates()
+        && onlyChanges(['status'])
+        && before().status == 'open'
+        && ((after().status == 'resolved'
+            && audited(['resolveReports'], reportTarget()))
+          || (after().status == 'dismissed'
+            && audited(['dismissReports'], reportTarget())));
+      function reportTarget() {
+        return before().target.groupId + '_'
+          + (before().target.type == 'member' ? before().target.uid : 'group');
+      }
     }
 
-    // config/flags, admin/** and trackers: no access from the app (yet).
+    // ── admin/audit: written with each action, never changed ──────────────
+    match /admin/audit/entries/{entryId} {
+      allow read: if isStaff() && role() == 'owner';
+      allow create: if moderates()
+        && after().keys().hasOnly([
+          'action', 'targetId', 'actorUid', 'actorRole', 'at'])
+        && after().action in [
+          'resetUserName', 'blockUser', 'unblockUser', 'resetGroupName',
+          'deleteGroup', 'resolveReports', 'dismissReports']
+        && after().targetId is string
+        && after().targetId.size() > 0
+        && after().targetId.size() <= 200
+        && after().actorUid == uid()
+        && after().actorRole == role()
+        && after().at == request.time
+        && getAfter(markPath(uid())).data.auditId == entryId;
+    }
+    // Points the rules above to a moderator's newest entry.
+    match /admin/staff/marks/{staffId} {
+      allow create, update: if moderates()
+        && staffId == uid()
+        && after().keys().hasOnly(['auditId'])
+        && after().auditId is string
+        && getAfter(auditPath(after().auditId)).data.at == request.time;
+    }
+
+    // config/flags, the rest of admin/** and trackers: no access (yet).
   }
 }

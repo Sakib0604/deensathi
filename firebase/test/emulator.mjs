@@ -16,18 +16,24 @@ const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 function headers(uid) {
   if (uid === null) return {};
   if (uid === admin) return { authorization: 'Bearer owner' };
+  const { id = uid, role, provider = 'anonymous' } = uid;
   const now = Math.floor(Date.now() / 1000);
   const claims = {
     iss: `https://securetoken.google.com/${project}`,
     aud: project,
-    sub: uid,
-    user_id: uid,
+    sub: id,
+    user_id: id,
     iat: now,
     exp: now + 3600,
-    firebase: { sign_in_provider: 'anonymous', identities: {} },
+    firebase: { sign_in_provider: provider, identities: {} },
+    ...(role && { role }),
   };
   return { authorization: `Bearer ${b64({ alg: 'none' })}.${b64(claims)}.` };
 }
+
+/** Someone signed in with Google, with a staff role (or a made-up one). */
+export const staff = (id, role, provider = 'google.com') =>
+  ({ id, role, provider });
 
 /** Skips the rules, like the Admin SDK. */
 export const admin = Symbol('admin');
@@ -91,6 +97,12 @@ export function create(path, data) {
   };
 }
 
+/** Creates or replaces the document. */
+export function set(path, data) {
+  const { currentDocument, ...write } = create(path, data);
+  return write;
+}
+
 /** Changes single fields; keys are dotted paths such as `juz.7`. */
 export function update(path, changes) {
   const updateTransforms = [];
@@ -146,6 +158,31 @@ export async function read(uid, path) {
   if (res.status === 404) return null;
   if (!res.ok) return outcome(res);
   return decodeFields((await res.json()).fields);
+}
+
+/** The ids in a collection, optionally only where `field` equals `value`. */
+export async function list(uid, path, field, value) {
+  const at = path.lastIndexOf('/');
+  const parent = at < 0 ? '' : `/${path.slice(0, at)}`;
+  const res = await fetch(`${base}${parent}:runQuery`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers(uid) },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: path.slice(at + 1) }],
+        ...(field && {
+          where: {
+            fieldFilter: {
+              field: { fieldPath: field }, op: 'EQUAL', value: encode(value),
+            },
+          },
+        }),
+      },
+    }),
+  });
+  if (!res.ok) return outcome(res);
+  return (await res.json()).filter((r) => r.document)
+    .map((r) => r.document.name.split('/').at(-1)).sort();
 }
 
 export async function clear() {
