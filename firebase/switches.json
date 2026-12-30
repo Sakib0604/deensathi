@@ -1,0 +1,11 @@
+{
+  "feature_khatm_planner": ["android", "web"],
+  "feature_tracker": ["android", "web"],
+  "feature_duas": ["android", "web"],
+  "feature_tasbih": ["android", "web"],
+  "feature_qibla": ["android", "web"],
+  "feature_last10_nights": ["android", "web"],
+  "feature_widget": ["android"],
+  "feature_group_khatm": ["android", "web"],
+  "banner_get_android_app": ["web"]
+}

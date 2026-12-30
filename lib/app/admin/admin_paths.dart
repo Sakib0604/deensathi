@@ -5,6 +5,7 @@ abstract final class AdminPaths {
   static const String reports = '/';
   static const String casePattern = '/reports/:groupId/:target';
   static const String blocked = '/blocked';
+  static const String switches = '/switches';
   static const String audit = '/audit';
 
   /// `:target` when the report is about the group itself.

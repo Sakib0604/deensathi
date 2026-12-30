@@ -25,7 +25,10 @@ class AuditScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppText(AdminText.action(entry.action), weight: FontWeight.w600),
-            AppText.caption(entry.targetId, color: AppColors.inkMuted),
+            AppText.caption(
+              entry.detail ?? entry.targetId,
+              color: AppColors.inkMuted,
+            ),
             AppText.caption(
               '${AdminText.actor(entry, me)} · ${AdminText.date(entry.at)}',
               color: AppColors.inkMuted,

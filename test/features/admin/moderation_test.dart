@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:deensathi/features/admin/data/moderation_dto.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_settings.dart';
@@ -62,7 +63,8 @@ void main() {
         "function neutralGroupName() { return '${NeutralNames.group}'; }",
       ),
     );
-    for (final action in ModerationAction.values) {
+    for (final action in AuditAction.values) {
+      if (action == AuditAction.publishSwitches) continue; // the job's
       expect(rules, contains("'${action.name}'"));
     }
   });

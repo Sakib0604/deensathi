@@ -6,10 +6,12 @@ import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/firestore/firestore_document_store.dart';
 import 'package:deensathi/features/admin/data/admin_providers.dart';
-import 'package:deensathi/features/admin/domain/entities/moderation.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
+import 'package:deensathi/features/admin/domain/entities/feature_switch.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/admin/domain/repositories/staff_auth_repository.dart';
 import 'package:deensathi/features/admin/presentation/admin_text.dart';
+import 'package:deensathi/features/admin/presentation/switches_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -181,7 +183,7 @@ void main() {
     expect(find.text(AdminText.groupGone), findsOneWidget);
     await _tap(tester, AdminText.audit);
     expect(
-      find.text(AdminText.action(ModerationAction.deleteGroup)),
+      find.text(AdminText.action(AuditAction.deleteGroup)),
       findsOneWidget,
     );
     expect(find.textContaining('You · '), findsOneWidget);
@@ -190,5 +192,85 @@ void main() {
     await auth.signOut();
     await tester.pumpAndSettle();
     expect(find.text(AdminText.signIn), findsOneWidget);
+  });
+
+  testWidgets('switches are for the owner only', (tester) async {
+    await _pump(tester, _staff(StaffRole.moderator));
+    expect(find.text(AdminText.switches), findsNothing);
+  });
+
+  testWidgets('the owner queues a change and withdraws it', (tester) async {
+    final (store, _) = await _pump(
+      tester,
+      _staff(StaffRole.owner),
+      size: const Size(1280, 2400),
+    );
+    await _tap(tester, AdminText.switches);
+    expect(find.text(SwitchesText.neverPublished), findsOneWidget);
+    expect(find.text(SwitchesText.stop), findsNothing);
+
+    await tester.tap(find.text('20%').first);
+    await tester.pumpAndSettle();
+    await _tap(tester, SwitchesText.queue(1));
+    expect(find.text('Group Khatm, Android app: Off → 20%'), findsOneWidget);
+    await _tap(tester, SwitchesText.queueAction);
+    final request = store.docs['admin/switches']!;
+    expect(request['state'], 'queued');
+    expect((request['values']! as Map)['feature_group_khatm'], {
+      'android': 20,
+      'web': 0,
+    });
+    expect(find.text(SwitchesText.queuedTitle), findsOneWidget);
+
+    // Waiting: nothing moves until it is withdrawn.
+    await tester.tap(find.text('50%').first);
+    await tester.pumpAndSettle();
+    expect(find.text(SwitchesText.queue(1)), findsNothing);
+    await _tap(tester, SwitchesText.withdraw);
+    expect(store.docs['admin/switches']!['state'], 'withdrawn');
+    expect(find.text(SwitchesText.queuedTitle), findsNothing);
+  });
+
+  testWidgets('stop everything online; the old values can come back', (
+    tester,
+  ) async {
+    final (store, _) = await _pump(
+      tester,
+      _staff(StaffRole.owner),
+      size: const Size(375, 2800),
+    );
+    final on = SwitchValues.builtIn();
+    store.docs.addAll({
+      'config/flags': {
+        'feature_group_khatm': true,
+        'emergency_online_off': false,
+      },
+      'admin/switchesLive': {
+        'values': on.set(FeatureSwitch.duas, SwitchPlatform.web, 0).toJson(),
+        'previous': on.toJson(),
+        'at': DateTime(2027),
+        'emergencyOff': false,
+      },
+      'admin/switches': {
+        'values': on.toJson(),
+        'state': 'refused',
+        'refusal': 'Because.',
+        'at': DateTime(2027),
+      },
+    });
+    await _tap(tester, AdminText.switches);
+    expect(find.text('Because.'), findsOneWidget);
+    await _tap(tester, SwitchesText.goBack);
+    expect(find.text(SwitchesText.queue(1)), findsOneWidget);
+    await _tap(tester, SwitchesText.discard);
+    expect(find.text(SwitchesText.queue(1)), findsNothing);
+
+    await _tap(tester, SwitchesText.stop);
+    expect(store.commits, 0);
+    await _tap(tester, SwitchesText.stop);
+    expect(store.docs['config/flags']!['emergency_online_off'], isTrue);
+    expect(find.text(SwitchesText.onlineStopped), findsOneWidget);
+    expect(find.text(SwitchesText.onlineBehind), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

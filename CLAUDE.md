@@ -358,6 +358,23 @@ names it; the rules refuse the action otherwise. Lists are read once and on
 (the old sign-in token). Before use: turn on Google sign-in, deploy the rules,
 and host the panel on its own Hosting site (the current one serves invites).
 
+Feature switches (panel page for the owner, `jobs/`, never run against a real
+Firebase project): the panel queues all switches as one request in
+`admin/switches` (percentage per platform); the job `publish-switches` checks
+it, updates Remote Config, mirrors `feature_group_khatm` (on if anyone has it)
+to `config/flags`, and writes `admin/switchesLive` (live and previous values)
+and an audit entry. A bad request is marked `refused` and the run fails, so
+GitHub emails. `firebase/switches.json` is the one list of switches (tests
+compare the panel with it, the job reads it): add a new feature there and in
+`FeatureSwitch`. Default values stay the app's; the job owns only the switch
+parameters, `emergency_online_off` and the conditions named `switch …`, so
+don't edit those by hand in the console. The report button is published equal
+to Group Khatm. "Stop everything online" writes
+`config/flags.emergency_online_off` straight from the panel: the rules obey at
+once, the app's screens follow at the next publishing. Workflow
+`publish-config.yml`: 8:37 PM daily for both projects, or by hand; set-up steps
+in `jobs/README.md`.
+
 Still to do before switching Group Khatm on: a contact address on the web
 pages, deploy Hosting and the rules (neither is deployed), try it on
 staging. How writes work: create, join, new code and delete
@@ -522,6 +539,9 @@ reports/{reportId}              target, reason, reporterUid, createdAt, status
 config/flags                    online feature switches mirrored here so rules can read them
 admin/audit/entries/{id}        action, targetId, actorUid, actorRole, at (never changed)
 admin/staff/marks/{uid}         auditId of that person's newest action
+admin/switches                  the owner's request: values, state (queued | published |
+                                refused | withdrawn), refusal, byUid, at
+admin/switchesLive              values, previous, at, emergencyOff (written by the job)
 admin/drafts, admin/pushQueue   staff only (not built yet)
 ```
 
@@ -841,3 +861,6 @@ moderation for Group Khatm.
 | 2026-12-30 | Admin panel = separate entry points in this package (shares theme, widgets and rules code), built moderation first; its own router and English-only texts |
 | 2026-12-30 | Moderation writes go straight to Firestore under the rules, not through a job: a report shouldn't wait for the nightly run; each action must carry an audit entry in the same commit |
 | 2026-12-30 | Moderators reset names to fixed texts instead of typing new ones; roles are set by a script run by the owner, not by a scheduled job |
+| 2026-12-30 | Feature switches: percentage per platform (Android, web) through Remote Config conditions on the app id; the server flag is on as soon as anyone has the feature |
+| 2026-12-30 | Emergency stop goes from the panel straight to `config/flags` (rules obey at once); "publish now" = running the workflow by hand on GitHub, so the panel never holds a GitHub token |
+| 2026-12-30 | Jobs live in `jobs/` (Spring Boot 4.2, Java 17, Gradle); plain REST calls with the JDK's HTTP client instead of Google's client libraries |

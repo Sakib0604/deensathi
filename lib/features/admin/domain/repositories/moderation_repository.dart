@@ -1,4 +1,5 @@
 import 'package:deensathi/core/error/result.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 

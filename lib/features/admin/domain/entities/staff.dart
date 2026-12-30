@@ -10,6 +10,7 @@ enum StaffRole {
 
   bool get canModerate => this == owner || this == moderator;
   bool get canReadAudit => this == owner;
+  bool get canSwitchFeatures => this == owner;
 }
 
 /// Whoever is signed in to the panel.

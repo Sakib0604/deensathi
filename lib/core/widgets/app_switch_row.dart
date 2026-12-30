@@ -18,14 +18,19 @@ class AppSwitchRow extends StatelessWidget {
   final String label;
   final String sub;
   final bool value;
-  final ValueChanged<bool> onChanged;
+
+  /// Null shows the switch but doesn't let anyone move it.
+  final ValueChanged<bool>? onChanged;
   final bool isFirst;
 
   @override
   Widget build(BuildContext context) {
     return MergeSemantics(
       child: InkWell(
-        onTap: () => onChanged(!value),
+        onTap: switch (onChanged) {
+          final onChanged? => () => onChanged(!value),
+          null => null,
+        },
         child: Container(
           constraints: const BoxConstraints(minHeight: AppSizes.listRowTall),
           padding: const EdgeInsets.symmetric(

@@ -1,3 +1,6 @@
+import 'package:deensathi/core/error/app_failure.dart';
+import 'package:deensathi/core/error/result.dart';
+import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_settings.dart';
@@ -24,6 +27,7 @@ abstract final class AdminText {
 
   static const reports = 'Reports';
   static const blocked = 'Blocked people';
+  static const switches = 'Switches';
   static const audit = 'Audit log';
   static const refresh = 'Refresh';
 
@@ -81,17 +85,32 @@ abstract final class AdminText {
   static const failed = "That didn't work. Refresh and try again.";
   static const offline = 'No connection. Nothing was changed.';
 
-  static String action(ModerationAction a) => switch (a) {
-    ModerationAction.resetUserName => 'Reset a name',
-    ModerationAction.blockUser => 'Blocked a person',
-    ModerationAction.unblockUser => 'Unblocked a person',
-    ModerationAction.resetGroupName => 'Reset a group name',
-    ModerationAction.deleteGroup => 'Deleted a group',
-    ModerationAction.resolveReports => 'Closed reports: dealt with',
-    ModerationAction.dismissReports => 'Closed reports: nothing wrong',
+  static String action(AuditAction a) => switch (a) {
+    AuditAction.resetUserName => 'Reset a name',
+    AuditAction.blockUser => 'Blocked a person',
+    AuditAction.unblockUser => 'Unblocked a person',
+    AuditAction.resetGroupName => 'Reset a group name',
+    AuditAction.deleteGroup => 'Deleted a group',
+    AuditAction.resolveReports => 'Closed reports: dealt with',
+    AuditAction.dismissReports => 'Closed reports: nothing wrong',
+    AuditAction.requestSwitches => 'Queued feature switches',
+    AuditAction.withdrawSwitches => 'Withdrew queued switches',
+    AuditAction.onlineOff => 'Turned everything online off',
+    AuditAction.onlineOn => 'Turned online features back on',
+    AuditAction.publishSwitches => 'Published feature switches',
   };
   static String actor(AuditEntry e, Staff? me) =>
-      e.actorUid == me?.uid ? 'You' : '${e.actorRole} ${e.actorUid}';
+      e.action == AuditAction.publishSwitches
+      ? 'Publishing job'
+      : e.actorUid == me?.uid
+      ? 'You'
+      : '${e.actorRole} ${e.actorUid}';
+
+  /// [done], or what went wrong.
+  static String outcome(Result<void> result, String done) => result.fold(
+    onOk: (_) => done,
+    onErr: (f) => f.type == FailureType.noInternet ? offline : failed,
+  );
 
   static String date(DateTime at) =>
       DateFormat('d MMM y, HH:mm', 'en').format(at.toLocal());

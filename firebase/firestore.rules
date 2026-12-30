@@ -64,6 +64,7 @@ service cloud.firestore {
     function moderates() {
       return isStaff() && role() in ['owner', 'moderator'];
     }
+    function isOwner() { return isStaff() && role() == 'owner'; }
     // What moderators may put in place of a bad name; nothing else.
     // Keep equal to moderation.dart (a Dart test checks).
     function neutralUserName() { return 'সদস্য'; }
@@ -554,13 +555,15 @@ service cloud.firestore {
 
     // ── admin/audit: written with each action, never changed ──────────────
     match /admin/audit/entries/{entryId} {
-      allow read: if isStaff() && role() == 'owner';
+      allow read: if isOwner();
       allow create: if moderates()
         && after().keys().hasOnly([
           'action', 'targetId', 'actorUid', 'actorRole', 'at'])
-        && after().action in [
+        && (after().action in [
           'resetUserName', 'blockUser', 'unblockUser', 'resetGroupName',
           'deleteGroup', 'resolveReports', 'dismissReports']
+          || (isOwner() && after().action in [
+            'requestSwitches', 'withdrawSwitches', 'onlineOff', 'onlineOn']))
         && after().targetId is string
         && after().targetId.size() > 0
         && after().targetId.size() <= 200
@@ -578,6 +581,46 @@ service cloud.firestore {
         && getAfter(auditPath(after().auditId)).data.at == request.time;
     }
 
-    // config/flags, the rest of admin/** and trackers: no access (yet).
+    // ── Feature switches: the owner asks, the publishing job decides ──────
+    // One request at a time. The job checks every value again (jobs/) before
+    // anything reaches the app, so the rules only check the shape.
+    match /admin/switches {
+      function asks() {
+        return after().keys().hasOnly(['values', 'state', 'byUid', 'at'])
+          && after().values is map
+          && after().values.size() > 0
+          && after().values.size() <= 20
+          && after().state == 'queued'
+          && after().byUid == uid()
+          && after().at == request.time
+          && audited(['requestSwitches'], 'switches');
+      }
+      function withdraws() {
+        return onlyChanges(['state'])
+          && before().state == 'queued'
+          && after().state == 'withdrawn'
+          && audited(['withdrawSwitches'], 'switches');
+      }
+      allow get: if isOwner();
+      allow create: if isOwner() && asks();
+      allow update: if isOwner() && (asks() || withdraws());
+    }
+    // What the job published last.
+    match /admin/switchesLive {
+      allow get: if isOwner();
+    }
+    // The job writes the flags. The one thing that can't wait for it is
+    // stopping every online feature: the rules above obey this at once.
+    match /config/flags {
+      allow get: if isOwner();
+      allow update: if isOwner()
+        && onlyChanges(['emergency_online_off'])
+        && after().emergency_online_off is bool
+        && audited(
+          [after().emergency_online_off ? 'onlineOff' : 'onlineOn'],
+          'online');
+    }
+
+    // The rest of admin/** and trackers: no access (yet).
   }
 }

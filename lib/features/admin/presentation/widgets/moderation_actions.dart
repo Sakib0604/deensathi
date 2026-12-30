@@ -1,4 +1,3 @@
-import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/widgets/app_message.dart';
 import 'package:deensathi/core/widgets/app_sheet.dart';
@@ -81,14 +80,7 @@ class ModerationActions {
         .run(action);
     if (result == null) return false;
     if (messenger.mounted) {
-      messenger.showMessage(
-        result.fold(
-          onOk: (_) => done,
-          onErr: (f) => f.type == FailureType.noInternet
-              ? AdminText.offline
-              : AdminText.failed,
-        ),
-      );
+      messenger.showMessage(AdminText.outcome(result, done));
     }
     return result is Ok;
   }

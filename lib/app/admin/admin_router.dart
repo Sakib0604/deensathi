@@ -4,6 +4,7 @@ import 'package:deensathi/features/admin/presentation/screens/audit_screen.dart'
 import 'package:deensathi/features/admin/presentation/screens/blocked_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/report_case_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/reports_screen.dart';
+import 'package:deensathi/features/admin/presentation/screens/switches_screen.dart';
 import 'package:deensathi/features/admin/presentation/widgets/staff_gate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -34,6 +35,10 @@ final adminRouterProvider = Provider<GoRouter>(
           GoRoute(
             path: AdminPaths.blocked,
             builder: (context, state) => const BlockedScreen(),
+          ),
+          GoRoute(
+            path: AdminPaths.switches,
+            builder: (context, state) => const SwitchesScreen(),
           ),
           GoRoute(
             path: AdminPaths.audit,
