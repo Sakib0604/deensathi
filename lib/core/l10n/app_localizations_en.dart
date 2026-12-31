@@ -1605,4 +1605,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moreFooterSync =>
       'Ad-free · nothing personal goes online unless you choose it';
+
+  @override
+  String get bannerAnnouncement => 'Announcement';
+
+  @override
+  String get bannerClose => 'Close';
+
+  @override
+  String get getAppTitle => 'Get the app for reminders';
+
+  @override
+  String get getAppBody =>
+      'The web version has no Sehri and Iftar reminders or home-screen widget; the Android app does.';
+
+  @override
+  String get getAppButton => 'Open Google Play';
 }

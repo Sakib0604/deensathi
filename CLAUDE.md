@@ -183,6 +183,15 @@ fast to Fajr on the 30th, Home shows a gold card with tonight's number
 (21–30), the odd nights and a button to the Laylatul Qadr dua (`/duas/:id`).
 The rule is `LastTenNights` in `core/calendar/`.
 
+Home banners (`features/banners/`, rules in `BannerRules`): the Remote
+Config `announcement_banner` (`{"bn": …, "en": …}`) as a gold notice in the
+app language; closing it hides that text only (a fingerprint is kept), so a
+new announcement shows again. On the web in an Android phone's browser
+(`InstallPlatform`, `core/platform/install/`, read from the browser's
+platform) and while `banner_get_android_app` is on, a "Get the app for
+reminders" card opens `AppUrls.playStore`; closed, it comes back after 14
+days. Both take no space when hidden. The iPhone install guide is not built.
+
 Back buttons use `context.goBack()` (`app/router/back_navigation.dart`), which
 goes Home when nothing is behind the screen (deep link, browser refresh).
 
@@ -950,3 +959,4 @@ moderation for Group Khatm.
 | 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |
 | 2026-12-31 | google_sign_in approved; only its Android part (`google_sign_in_android` 7.2.11, last for Flutter 3.38.6) is used, because the full package loads Google's script for every web visitor |
 | 2026-12-31 | Tracker sync: this phone's own changes win, tick by tick; switching it off deletes the online copy for all phones; an account that only syncs needs no name |
+| 2027-01-01 | Home banners: a closed announcement stays closed until its text changes; the web "Get the Android app" card shows only in Android browsers and returns 14 days after being closed |

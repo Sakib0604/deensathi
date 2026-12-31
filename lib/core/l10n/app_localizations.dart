@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2773,6 +2770,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad-free · nothing personal goes online unless you choose it'**
   String get moreFooterSync;
+
+  /// No description provided for @bannerAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement'**
+  String get bannerAnnouncement;
+
+  /// No description provided for @bannerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get bannerClose;
+
+  /// No description provided for @getAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app for reminders'**
+  String get getAppTitle;
+
+  /// No description provided for @getAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The web version has no Sehri and Iftar reminders or home-screen widget; the Android app does.'**
+  String get getAppBody;
+
+  /// No description provided for @getAppButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Play'**
+  String get getAppButton;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:deensathi/core/utils/clock_provider.dart';
 import 'package:deensathi/core/widgets/app_button.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/async_value_view.dart';
+import 'package:deensathi/features/banners/presentation/widgets/home_banners_view.dart';
 import 'package:deensathi/features/home/presentation/controllers/home_controller.dart';
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
@@ -82,6 +83,7 @@ class HomeScreen extends ConsumerWidget {
   List<Widget> _column(HomeData data, {required bool compact}) {
     final gap = SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md);
     return [
+      const HomeBannersView(),
       _LastNights(data: data),
       gap,
       _TodaysPrayers(data: data),
@@ -101,6 +103,7 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Countdown(data: data),
+              const HomeBannersView(),
               _LastNights(data: data),
               const SizedBox(height: AppSpacing.md),
               const KhatmHomeCard(),

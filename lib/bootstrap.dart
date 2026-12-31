@@ -10,6 +10,8 @@ import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/platform/crash/crash_reporting.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/features/banners/data/banner_providers.dart';
+import 'package:deensathi/features/banners/data/repositories/prefs_banner_repository.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/data/repositories/prefs_hidden_members_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
@@ -48,6 +50,7 @@ Future<void> bootstrap({
     cacheOptions: SharedPreferencesWithCacheOptions(
       allowList: {
         ...PrefsSettingsRepository.keys,
+        ...PrefsBannerRepository.keys,
         ...PrefsKhatmRepository.keys,
         ...PrefsQuranPrefsRepository.keys,
         ...PrefsPrayerUserSettingsRepository.keys,
@@ -86,6 +89,9 @@ Future<void> bootstrap({
           PrefsSettingsRepository(prefs),
         ),
         districtsProvider.overrideWithValue(districts),
+        bannerRepositoryProvider.overrideWithValue(
+          PrefsBannerRepository(prefs),
+        ),
         khatmRepositoryProvider.overrideWithValue(PrefsKhatmRepository(prefs)),
         tasbihRepositoryProvider.overrideWithValue(
           PrefsTasbihRepository(prefs),

@@ -1118,5 +1118,10 @@
   "trackerSyncStop": "Switch off",
   "trackerSyncFailed": "That didn't work. Check your internet and try again.",
   "trackerSyncedNote": "Synced with your account",
-  "moreFooterSync": "Ad-free · nothing personal goes online unless you choose it"
+  "moreFooterSync": "Ad-free · nothing personal goes online unless you choose it",
+  "bannerAnnouncement": "Announcement",
+  "bannerClose": "Close",
+  "getAppTitle": "Get the app for reminders",
+  "getAppBody": "The web version has no Sehri and Iftar reminders or home-screen widget; the Android app does.",
+  "getAppButton": "Open Google Play"
 }

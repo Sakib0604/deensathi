@@ -1587,4 +1587,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get moreFooterSync =>
       'বিজ্ঞাপনমুক্ত · আপনি না চাইলে কিছু অনলাইনে যায় না';
+
+  @override
+  String get bannerAnnouncement => 'ঘোষণা';
+
+  @override
+  String get bannerClose => 'বন্ধ করুন';
+
+  @override
+  String get getAppTitle => 'রিমাইন্ডারের জন্য অ্যাপটি নিন';
+
+  @override
+  String get getAppBody =>
+      'ওয়েবে সেহরি-ইফতারের রিমাইন্ডার আর হোম স্ক্রিন উইজেট নেই; অ্যান্ড্রয়েড অ্যাপে আছে।';
+
+  @override
+  String get getAppButton => 'Google Play-তে দেখুন';
 }

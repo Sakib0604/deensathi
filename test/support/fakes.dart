@@ -12,6 +12,7 @@ import 'package:deensathi/core/location/geo_point.dart';
 import 'package:deensathi/core/location/location_providers.dart';
 import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/platform/home_widget/home_widget_service.dart';
+import 'package:deensathi/core/platform/install/install_platform.dart';
 import 'package:deensathi/core/platform/links/link_opener.dart';
 import 'package:deensathi/core/platform/location/device_location_service.dart';
 import 'package:deensathi/core/platform/notification/notification_service.dart';
@@ -20,6 +21,9 @@ import 'package:deensathi/core/settings/app_settings.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
+import 'package:deensathi/features/banners/data/banner_providers.dart';
+import 'package:deensathi/features/banners/domain/entities/banner_rules.dart';
+import 'package:deensathi/features/banners/domain/repositories/banner_repository.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/domain/repositories/hidden_members_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
@@ -257,6 +261,8 @@ Future<List<Override>> fixedDayOverrides(
   CrashReporter crash = const NoCrashReporter(),
   bool remindersEnabled = false,
   bool hasOnboarded = true,
+  BannerRepository? banners,
+  InstallPlatform installPlatform = InstallPlatform.app,
 }) async {
   final districts = await loadBundledDistricts();
   return [
@@ -270,6 +276,10 @@ Future<List<Override>> fixedDayOverrides(
     hiddenMembersRepositoryProvider.overrideWithValue(
       InMemoryHiddenMembersRepository(),
     ),
+    bannerRepositoryProvider.overrideWithValue(
+      banners ?? InMemoryBannerRepository(),
+    ),
+    installPlatformProvider.overrideWithValue(installPlatform),
     clockProvider.overrideWith((ref) => Stream.value(now)),
     todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
     districtsProvider.overrideWithValue(districts),
@@ -447,5 +457,20 @@ class FakeLinkOpener implements LinkOpener {
   Future<bool> open(String url) async {
     opened.add(url);
     return succeeds;
+  }
+}
+
+class InMemoryBannerRepository implements BannerRepository {
+  InMemoryBannerRepository([this.dismissals = const BannerDismissals()]);
+
+  BannerDismissals dismissals;
+
+  @override
+  Result<BannerDismissals> read() => Ok(dismissals);
+
+  @override
+  Future<Result<void>> save(BannerDismissals next) async {
+    dismissals = next;
+    return const Ok(null);
   }
 }
