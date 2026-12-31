@@ -86,9 +86,9 @@
     },
     "announcement_banner": {
       "defaultValue": {
-        "value": ""
+        "value": "{}"
       },
-      "description": "Home banner: {\"bn\": \"...\", \"en\": \"...\"}. Empty = none. Bangla text required.",
+      "description": "Home banner: {\"bn\": \"...\", \"en\": \"...\", \"until\": \"2027-02-10\"}. {} = none. Bangla text required. Written by the job publish-banner.",
       "valueType": "JSON"
     },
     "emergency_online_off": {

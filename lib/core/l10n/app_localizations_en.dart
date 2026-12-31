@@ -1605,4 +1605,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moreFooterSync =>
       'Ad-free · nothing personal goes online unless you choose it';
+
+  @override
+  String get announcementClose => 'Hide this message';
 }

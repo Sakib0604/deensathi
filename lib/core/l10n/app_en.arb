@@ -1118,5 +1118,6 @@
   "trackerSyncStop": "Switch off",
   "trackerSyncFailed": "That didn't work. Check your internet and try again.",
   "trackerSyncedNote": "Synced with your account",
-  "moreFooterSync": "Ad-free · nothing personal goes online unless you choose it"
+  "moreFooterSync": "Ad-free · nothing personal goes online unless you choose it",
+  "announcementClose": "Hide this message"
 }

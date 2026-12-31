@@ -630,7 +630,8 @@ service cloud.firestore {
           || (isOwner() && after().action in [
             'requestSwitches', 'withdrawSwitches', 'onlineOff', 'onlineOn',
             'draftPrayerTimes', 'withdrawPrayerTimes',
-            'queueMessage', 'withdrawMessage']))
+            'queueMessage', 'withdrawMessage',
+            'requestBanner', 'withdrawBanner']))
         && after().targetId is string
         && after().targetId.size() > 0
         && after().targetId.size() <= 200
@@ -733,6 +734,34 @@ service cloud.firestore {
     }
     match /admin/prayerTimesLive {
       allow get: if reviews();
+    }
+
+    // ── The message on Home: the owner asks, the publishing job decides ───
+    // An empty Bangla text takes it away. Lengths are the panel's and the
+    // job's.
+    match /admin/banner {
+      function asks() {
+        return after().keys().hasOnly(['bn', 'en', 'until', 'state', 'byUid', 'at'])
+          && after().bn is string && after().bn.size() <= 200
+          && after().en is string && after().en.size() <= 200
+          && after().until is string && after().until.size() <= 10
+          && after().state == 'queued'
+          && after().byUid == uid()
+          && after().at == request.time
+          && audited(['requestBanner'], 'banner');
+      }
+      function withdraws() {
+        return onlyChanges(['state'])
+          && before().state == 'queued'
+          && after().state == 'withdrawn'
+          && audited(['withdrawBanner'], 'banner');
+      }
+      allow get: if isOwner();
+      allow create: if isOwner() && asks();
+      allow update: if isOwner() && (asks() || withdraws());
+    }
+    match /admin/bannerLive {
+      allow get: if isOwner();
     }
 
     // ── Messages to every phone: the owner queues, the job sends ──────────

@@ -19,11 +19,14 @@ enum AuditAction {
   rejectPrayerTimes,
   queueMessage,
   withdrawMessage,
+  requestBanner,
+  withdrawBanner,
 
   // Written by the jobs (`jobs/`), never by the panel.
   publishSwitches,
   publishPrayerTimes,
-  sendMessage;
+  sendMessage,
+  publishBanner;
 
   bool get isFromJob => index >= publishSwitches.index;
 }

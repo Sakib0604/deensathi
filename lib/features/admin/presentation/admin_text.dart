@@ -34,6 +34,7 @@ abstract final class AdminText {
   static const blocked = 'Blocked people';
   static const prayerTimes = 'Prayer times';
   static const messages = 'Messages';
+  static const banner = 'Banner';
   static const switches = 'Switches';
   static const audit = 'Audit log';
   static const refresh = 'Refresh';
@@ -128,9 +129,12 @@ abstract final class AdminText {
     AuditAction.rejectPrayerTimes => 'Rejected prayer times',
     AuditAction.queueMessage => 'Queued a message',
     AuditAction.withdrawMessage => 'Withdrew a message',
+    AuditAction.requestBanner => 'Queued a message for Home',
+    AuditAction.withdrawBanner => 'Withdrew a message for Home',
     AuditAction.publishSwitches => 'Published feature switches',
     AuditAction.publishPrayerTimes => 'Published prayer times',
     AuditAction.sendMessage => 'Sent a message',
+    AuditAction.publishBanner => 'Published the message on Home',
   };
   static String actor(AuditEntry e, Staff? me) => e.action.isFromJob
       ? 'Job'

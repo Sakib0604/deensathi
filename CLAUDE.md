@@ -438,6 +438,16 @@ and a message older than two days is refused. It never retries: it marks the
 message `sending` first, and a run that finds that mark reports it instead. Not
 built: Khatm reminders and "group completed" messages.
 
+Banner (panel page for the owner, job `publish-banner`; not tried on staging
+yet, its rules aren't deployed): one short message on everybody's Home, Bangla
+(required) and English, at most 200 characters, for 1, 3 or 7 more days or
+until taken away. The request is `admin/banner`; an empty Bangla text takes the
+message away. The job writes `announcement_banner` (`{"bn","en","until"}`,
+`{}` = none; don't edit it by hand in the console). `until` is the last day it
+is shown, by the phone's date. Each person can close it
+(`AnnouncementController`, prefs `home.closed_announcement`); a different text
+shows again.
+
 Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 `docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
 `asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
@@ -633,6 +643,9 @@ admin/prayerTimes               the draft: values {offsets, ramadanStart}, draft
                                 (draft | approved | rejected | withdrawn | publishing |
                                 published | refused), refusal, byUid, at, reviewedBy, reviewedAt
 admin/prayerTimesLive           values, previous, at (written by the job)
+admin/banner                    the message for Home: bn, en, until ("yyyy-MM-dd" or ""), state
+                                (as admin/switches), refusal, byUid, at
+admin/bannerLive                bn, en, until, at (written by the job)
 admin/pushQueue                 the message: texts {bn, en: {title, body}}, route, state
                                 (queued | sending | sent | withdrawn | failed), problem, byUid, at
 ```
@@ -964,4 +977,5 @@ moderation for Group Khatm.
 | 2026-12-31 | Tracker sync: this phone's own changes win, tick by tick; switching it off deletes the online copy for all phones; an account that only syncs needs no name |
 | 2026-12-31 | firebase_app_check 0.5.1 pinned (last for Flutter 3.38.6); Android first, monitor only; the web needs a reCAPTCHA key and Google's script, decided separately |
 | 2026-12-31 | The Play upload key stays on the owner's computer, outside the repository; releases are built there with a script, not in CI |
+| 2026-12-31 | Home banner: published by the nightly job like the switches, ends by itself after its last day, and people can close it (remembered on the device only) |
 | 2026-12-31 | Bundled fonts: only the weights the type scale uses (about 1.2 MB) |

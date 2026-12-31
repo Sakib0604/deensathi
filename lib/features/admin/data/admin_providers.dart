@@ -1,9 +1,11 @@
 import 'package:deensathi/core/firestore/firestore_document_store.dart';
 import 'package:deensathi/features/admin/data/repositories/firebase_staff_auth_repository.dart';
+import 'package:deensathi/features/admin/data/repositories/firestore_banner_repository.dart';
 import 'package:deensathi/features/admin/data/repositories/firestore_moderation_repository.dart';
 import 'package:deensathi/features/admin/data/repositories/firestore_prayer_draft_repository.dart';
 import 'package:deensathi/features/admin/data/repositories/firestore_push_repository.dart';
 import 'package:deensathi/features/admin/data/repositories/firestore_switches_repository.dart';
+import 'package:deensathi/features/admin/domain/repositories/banner_repository.dart';
 import 'package:deensathi/features/admin/domain/repositories/moderation_repository.dart';
 import 'package:deensathi/features/admin/domain/repositories/prayer_draft_repository.dart';
 import 'package:deensathi/features/admin/domain/repositories/push_repository.dart';
@@ -32,6 +34,10 @@ final prayerDraftRepositoryProvider = Provider<PrayerDraftRepository>(
 
 final pushRepositoryProvider = Provider<PushRepository>(
   (ref) => FirestorePushRepository(ref.watch(documentStoreProvider)),
+);
+
+final bannerRepositoryProvider = Provider<BannerRepository>(
+  (ref) => FirestoreBannerRepository(ref.watch(documentStoreProvider)),
 );
 
 /// The app's own prayer-time calculation. Set in `bootstrapAdmin()`, because

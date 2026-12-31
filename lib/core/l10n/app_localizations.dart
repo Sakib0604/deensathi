@@ -2773,6 +2773,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad-free · nothing personal goes online unless you choose it'**
   String get moreFooterSync;
+
+  /// No description provided for @announcementClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this message'**
+  String get announcementClose;
 }
 
 class _AppLocalizationsDelegate

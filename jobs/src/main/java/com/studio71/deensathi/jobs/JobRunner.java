@@ -1,5 +1,6 @@
 package com.studio71.deensathi.jobs;
 
+import com.studio71.deensathi.jobs.banner.PublishBanner;
 import com.studio71.deensathi.jobs.google.Firestore;
 import com.studio71.deensathi.jobs.google.GoogleHttp;
 import com.studio71.deensathi.jobs.google.Messaging;
@@ -48,9 +49,10 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
             switch (names.size() == 1 ? names.get(0) : "") {
                 case "publish-switches" -> publishSwitches(target(args), dryRun);
                 case "publish-prayer-times" -> publishPrayerTimes(target(args), dryRun);
+                case "publish-banner" -> publishBanner(target(args), dryRun);
                 case "send-push" -> sendPush(target(args), dryRun);
                 default -> throw new JobFailure(
-                        "Unknown job. Known: publish-switches, publish-prayer-times, send-push");
+                        "Unknown job. Known: publish-switches, publish-prayer-times, publish-banner, send-push");
             }
         } catch (JobFailure e) {
             log.error(e.getMessage());
@@ -89,6 +91,12 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
     private void sendPush(JobsProperties.Target target, boolean dryRun) {
         var project = connect(target);
         new SendPush(project.firestore(), project.messaging(), new PushCheck(json), Instant::now).run(dryRun);
+    }
+
+    private void publishBanner(JobsProperties.Target target, boolean dryRun) {
+        var project = connect(target);
+        var today = LocalDate.now(ZoneId.of("Asia/Dhaka"));
+        new PublishBanner(project.firestore(), project.remoteConfig(), json, today).run(dryRun);
     }
 
     private void publishPrayerTimes(JobsProperties.Target target, boolean dryRun) {

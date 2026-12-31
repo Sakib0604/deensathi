@@ -1,5 +1,5 @@
 # Publishes what was approved or queued in the admin panel (jobs/): prayer
-# times and feature switches.
+# times, feature switches and the message on Home.
 # Each GitHub environment (staging, prod) needs the secret
 # FIREBASE_SERVICE_ACCOUNT: a key with only the roles in jobs/README.md.
 name: Publish config
@@ -74,3 +74,9 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: java -jar jobs/build/libs/deensathi-jobs.jar publish-switches "--target=$TARGET" $DRY_RUN
+      - name: Publish the message on Home
+        if: ${{ !cancelled() && steps.key.outputs.ready }}
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: java -jar jobs/build/libs/deensathi-jobs.jar publish-banner "--target=$TARGET" $DRY_RUN

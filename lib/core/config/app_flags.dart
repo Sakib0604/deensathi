@@ -31,10 +31,18 @@ abstract final class FlagKeys {
 
 /// A message shown at the top of Home, in both languages.
 class Announcement {
-  const Announcement({required this.bn, required this.en});
+  const Announcement({required this.bn, required this.en, this.until});
 
   final String bn;
   final String en;
+
+  /// The last day it is shown; null until it is taken away.
+  final DateTime? until;
+
+  /// Tells one message from the next, to remember which one was closed.
+  String get id => '$bn\n$en';
+
+  bool isShownOn(DateTime today) => until == null || !today.isAfter(until!);
 }
 
 /// Every switch and remote value the app uses, already validated. Built from
@@ -114,7 +122,7 @@ class AppFlags {
     FlagKeys.googleSignIn: 'false',
     FlagKeys.reportButton: 'false',
     FlagKeys.getAndroidAppBanner: 'true',
-    FlagKeys.announcementBanner: '',
+    FlagKeys.announcementBanner: '{}',
     FlagKeys.emergencyOnlineOff: 'false',
     FlagKeys.hijriOffsetBd: '$defaultHijriOffsetBd',
     FlagKeys.ramadanStartBd: '',
@@ -202,8 +210,16 @@ class AppFlags {
     final json = _jsonObject(raw);
     final bn = json?['bn'];
     final en = json?['en'];
+    final lastDay = json?['until'] ?? '';
     if (bn is! String || en is! String || bn.trim().isEmpty) return null;
-    return Announcement(bn: bn.trim(), en: en.trim().isEmpty ? bn : en.trim());
+    final until = lastDay is String ? _date(lastDay) : null;
+    // Better no message than one that never ends by mistake.
+    if (lastDay != '' && until == null) return null;
+    return Announcement(
+      bn: bn.trim(),
+      en: en.trim().isEmpty ? bn.trim() : en.trim(),
+      until: until,
+    );
   }
 
   /// `{"dhaka": {"fajr": -1, "maghrib": 2}, ...}`. A district with any

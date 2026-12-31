@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:deensathi/core/config/app_flags.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -98,6 +99,24 @@ void main() {
       _flags({FlagKeys.announcementBanner: 'not json'}).announcement,
       isNull,
     );
+  });
+
+  test('an announcement ends after its last day', () {
+    Announcement? until(Object? day) => _flags({
+      FlagKeys.announcementBanner: jsonEncode({
+        'bn': 'ক',
+        'en': '',
+        'until': day,
+      }),
+    }).announcement;
+    final a = until('2027-01-03')!;
+    expect(a.isShownOn(DateTime(2027, 1, 3)), isTrue);
+    expect(a.isShownOn(DateTime(2027, 1, 4)), isFalse);
+    expect(until('')!.isShownOn(DateTime(2030)), isTrue);
+    for (final odd in ['2027-02-31', 'soon', 5]) {
+      expect(until(odd), isNull, reason: '$odd');
+    }
+    expect(_flags({FlagKeys.announcementBanner: '{}'}).announcement, isNull);
   });
 
   group('district offsets', () {

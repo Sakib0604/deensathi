@@ -445,5 +445,6 @@
   "trackerSyncStop": "বন্ধ করুন",
   "trackerSyncFailed": "কাজটি হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
   "trackerSyncedNote": "আপনার অ্যাকাউন্টে সিঙ্ক হয়",
-  "moreFooterSync": "বিজ্ঞাপনমুক্ত · আপনি না চাইলে কিছু অনলাইনে যায় না"
+  "moreFooterSync": "বিজ্ঞাপনমুক্ত · আপনি না চাইলে কিছু অনলাইনে যায় না",
+  "announcementClose": "ঘোষণা সরান"
 }

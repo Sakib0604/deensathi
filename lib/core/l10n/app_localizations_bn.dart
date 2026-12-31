@@ -1587,4 +1587,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get moreFooterSync =>
       'বিজ্ঞাপনমুক্ত · আপনি না চাইলে কিছু অনলাইনে যায় না';
+
+  @override
+  String get announcementClose => 'ঘোষণা সরান';
 }

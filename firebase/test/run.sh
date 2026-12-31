@@ -13,4 +13,5 @@ exec ${FIREBASE:-firebase} emulators:exec --only firestore \
   test/features/admin/moderation_rules_emulator_test.dart \
   test/features/admin/prayer_draft_rules_emulator_test.dart \
   test/features/admin/push_rules_emulator_test.dart \
+  test/features/admin/banner_rules_emulator_test.dart \
   && jobs/gradlew -p jobs --console=plain test"

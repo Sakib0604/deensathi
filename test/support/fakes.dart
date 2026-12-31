@@ -22,6 +22,8 @@ import 'package:deensathi/core/settings/settings_repository.dart';
 import 'package:deensathi/core/utils/clock_provider.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/domain/repositories/hidden_members_repository.dart';
+import 'package:deensathi/features/home/data/home_providers.dart';
+import 'package:deensathi/features/home/domain/repositories/closed_announcement_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/domain/repositories/khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -270,6 +272,9 @@ Future<List<Override>> fixedDayOverrides(
     hiddenMembersRepositoryProvider.overrideWithValue(
       InMemoryHiddenMembersRepository(),
     ),
+    closedAnnouncementRepositoryProvider.overrideWithValue(
+      InMemoryClosedAnnouncementRepository(),
+    ),
     clockProvider.overrideWith((ref) => Stream.value(now)),
     todayProvider.overrideWithValue(DateTime(now.year, now.month, now.day)),
     districtsProvider.overrideWithValue(districts),
@@ -333,6 +338,20 @@ class InMemoryHiddenMembersRepository implements HiddenMembersRepository {
   @override
   Future<Result<void>> save(Set<String> next) async {
     uids = next;
+    return const Ok(null);
+  }
+}
+
+class InMemoryClosedAnnouncementRepository
+    implements ClosedAnnouncementRepository {
+  String? saved;
+
+  @override
+  Result<String?> read() => Ok(saved);
+
+  @override
+  Future<Result<void>> save(String id) async {
+    saved = id;
     return const Ok(null);
   }
 }

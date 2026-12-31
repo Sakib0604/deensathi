@@ -905,6 +905,49 @@ test('a message is withdrawn or replaced only before sending', async () => {
   await ok(boss, ...queueing());
 });
 
+// ── The message on Home ────────────────────────────────────────────────────
+
+const BN = 'admin/banner';
+const bannering = (extra = {}, who = boss) => [
+  set(BN, {
+    bn: 'ঈদ মোবারক', en: '', until: '2027-01-03', state: 'queued', byUid: who.id,
+    at: serverTime, ...extra,
+  }),
+  ...audit(who, 'requestBanner', 'banner'),
+];
+
+test('only the owner asks for a message on Home, in the right shape', async () => {
+  await denied(boss, bannering()[0]);
+  for (const who of [mod, reviewer]) await denied(who, ...bannering({}, who));
+  for (const bad of [
+    { bn: 'আ'.repeat(201) }, { en: 'x'.repeat(201) }, { bn: 1 }, { until: 3 },
+    { until: '2027-01-03T00' }, { state: 'published' }, { byUid: 'mod' },
+    { at: joined }, { more: 1 }, { en: remove },
+  ]) await denied(boss, ...bannering(bad));
+  await ok(boss, ...bannering({ bn: 'আ'.repeat(200), until: '' }));
+  await ok(boss, ...bannering({ bn: '', until: '' })); // takes it away
+  assert.equal(await commit(admin, set('admin/bannerLive', { bn: 'x' })), 'ok');
+  for (const path of [BN, 'admin/bannerLive']) {
+    assert.notEqual(await read(boss, path), 'denied');
+    for (const who of [mod, reviewer, 'bela', null]) {
+      assert.equal(await read(who, path), 'denied');
+    }
+  }
+  await denied(boss, set('admin/bannerLive', { bn: 'y' }));
+});
+
+test('it is withdrawn only before publishing starts', async () => {
+  const withdraw = [
+    update(BN, { state: 'withdrawn' }), ...audit(boss, 'withdrawBanner', 'banner')];
+  await ok(boss, ...bannering());
+  await denied(boss, withdraw[0]);
+  await ok(boss, ...withdraw);
+  await ok(boss, ...bannering());
+  await setAdmin(BN, { state: 'publishing' });
+  await denied(boss, ...withdraw);
+  await ok(boss, ...bannering());
+});
+
 // ── Tracker sync ───────────────────────────────────────────────────────────
 
 const syncOn = { syncEnabled: true, syncStartedAt: serverTime };

@@ -4,6 +4,7 @@ import 'package:deensathi/features/admin/domain/entities/staff.dart';
 import 'package:deensathi/features/admin/domain/entities/subject.dart';
 import 'package:deensathi/features/admin/presentation/controllers/staff_controller.dart';
 import 'package:deensathi/features/admin/presentation/screens/audit_screen.dart';
+import 'package:deensathi/features/admin/presentation/screens/banner_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/district_times_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/prayer_times_screen.dart';
 import 'package:deensathi/features/admin/presentation/screens/push_screen.dart';
@@ -82,6 +83,10 @@ final adminRouterProvider = Provider<GoRouter>(
           GoRoute(
             path: AdminPaths.messages,
             builder: (context, state) => const PushMessagesScreen(),
+          ),
+          GoRoute(
+            path: AdminPaths.banner,
+            builder: (context, state) => const BannerScreen(),
           ),
           GoRoute(
             path: AdminPaths.switches,

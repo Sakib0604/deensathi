@@ -3,6 +3,9 @@ import 'package:deensathi/core/config/app_flags.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/config/remote_config_source.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
+import 'package:deensathi/features/home/data/home_providers.dart';
+import 'package:deensathi/features/home/presentation/controllers/announcement_controller.dart';
+import 'package:deensathi/features/home/presentation/widgets/announcement_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_layout.dart';
@@ -93,6 +96,60 @@ void main() {
       await _pump(tester, night22, remote: {FlagKeys.duas: 'false'});
       expect(find.byType(LastNightsCard), findsOneWidget);
       expect(find.text('লাইলাতুল কদরের দোয়া'), findsNothing);
+    });
+  });
+
+  group('Announcement', () {
+    const banner = {
+      FlagKeys.announcementBanner:
+          '{"bn":"ঈদ মোবারক","en":"Eid Mubarak","until":"2027-02-20"}',
+    };
+
+    testWidgets('shown until its last day, on every layout', (tester) async {
+      for (final size in const [Size(375, 667), Size(800, 1100)]) {
+        await _pump(
+          tester,
+          DateTime(2027, 2, 20, 9),
+          remote: banner,
+          size: size,
+        );
+        expect(find.text('ঈদ মোবারক'), findsOneWidget, reason: '$size');
+        await tester.pumpWidget(const SizedBox());
+      }
+      await _pump(tester, DateTime(2027, 2, 21, 9), remote: banner);
+      expect(find.text('ঈদ মোবারক'), findsNothing);
+    });
+
+    testWidgets('closing hides this one and is remembered', (tester) async {
+      await _pump(tester, DateTime(2027, 2, 20, 9), remote: banner);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(AnnouncementCard)),
+      );
+      await tester.tap(find.byTooltip('ঘোষণা সরান'));
+      await _settle(tester);
+      expect(find.text('ঈদ মোবারক'), findsNothing);
+      container.invalidate(announcementProvider);
+      await _settle(tester);
+      expect(find.text('ঈদ মোবারক'), findsNothing);
+      // Another message shows again.
+      await container.read(closedAnnouncementRepositoryProvider).save('old');
+      container.invalidate(announcementProvider);
+      await _settle(tester);
+      expect(find.text('ঈদ মোবারক'), findsOneWidget);
+    });
+
+    testWidgets('the longest text fits at 200% on a small phone', (
+      tester,
+    ) async {
+      final text = 'রমজান মোবারক ' * 15;
+      await _pump(
+        tester,
+        DateTime(2027, 2, 20, 9),
+        remote: {FlagKeys.announcementBanner: '{"bn":"$text","en":""}'},
+        size: const Size(360, 640),
+        textScale: 2,
+      );
+      expect(tester.takeException(), isNull);
     });
   });
 
