@@ -334,8 +334,8 @@ policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]
 `assetlinks.json` (this Mac's debug key for staging only; add the Play signing
 fingerprint for prod).
 
-Google sign-in and tracker sync (built, never tried on a real Firebase project;
-switches `feature_google_sign_in` and `feature_tracker_sync`, both off):
+Google sign-in and tracker sync (built; on in staging, off in prod; switches
+`feature_google_sign_in` and `feature_tracker_sync`):
 `AuthRepository.signInWithGoogle` links Google to the anonymous account (same
 uid). If that Google account already has an account from another phone, this
 phone moves to it, after deleting its own empty profile; while it is still in
@@ -441,10 +441,12 @@ Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 `docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
 `asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
 jobs run from a computer: switches, Group Khatm, reports and blocking, prayer
-times with a second person's approval, and messages to one phone (OnePlus,
-Android 11) with the app open and closed. Not tried yet: the workflows on
-GitHub (no key there), Hosting and invite links that open the app, and other
-phones. Prod has no database, sign-in or rules yet.
+times with a second person's approval, messages to one phone (OnePlus, Android
+11) with the app open and closed, and Google sign-in and tracker sync both ways
+between that phone and Chrome. Not tried yet: switching sync off or deleting an
+account that syncs, the workflows on GitHub (no key there), Hosting and invite
+links that open the app, and other phones. Prod has no database, sign-in or
+rules yet.
 
 Still to do before switching Group Khatm on in prod: a contact address on the
 web pages, deploy Hosting, set up prod like staging. How writes work: create,
