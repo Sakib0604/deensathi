@@ -1,0 +1,61 @@
+# Fails, so GitHub emails the owner, when Firestore gets close to its free
+# daily limit. Needs the secret FIREBASE_SERVICE_ACCOUNT (jobs/README.md).
+name: Check usage
+
+on:
+  schedule:
+    - cron: "45 7 * * *" # 1:45 PM in Bangladesh, just before the daily reset
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Firebase project
+        type: choice
+        options: [staging, prod]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  check-usage:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(github.event_name == 'schedule' && '["staging","prod"]' || format('["{0}"]', inputs.target)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ matrix.target }}
+    concurrency:
+      group: check-usage-${{ matrix.target }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Is the key set up?
+        id: ready
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No FIREBASE_SERVICE_ACCOUNT for $TARGET; the usage wasn't checked."
+            [ "$GITHUB_EVENT_NAME" = schedule ]
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.ready.outputs.ready
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        if: steps.ready.outputs.ready
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build
+        if: steps.ready.outputs.ready
+        run: jobs/gradlew -p jobs --console=plain bootJar
+      - name: Check
+        if: steps.ready.outputs.ready
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: java -jar jobs/build/libs/deensathi-jobs.jar check-usage "--target=$TARGET"

@@ -1,6 +1,8 @@
 package com.studio71.deensathi.jobs.google;
 
 import com.studio71.deensathi.jobs.JobFailure;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -11,7 +13,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.ObjectNode;
 
-/** Firestore over REST: read a document, and write several or none. */
+/** Firestore over REST: single documents, all-or-nothing writes, and whole collections. */
 public class Firestore {
     private static final JsonNodeFactory nodes = JsonNodeFactory.instance;
 
@@ -72,6 +74,67 @@ public class Firestore {
         }
         answer.orFail("Writing to Firestore");
         return true;
+    }
+
+    /** A document as Google sends it, so nothing about its values is lost. */
+    public record Raw(String path, JsonNode fields) {}
+
+    /** How many documents a collection has; costs one read per thousand. */
+    public long count(String collection) {
+        var slash = collection.lastIndexOf('/');
+        var parent = slash < 0 ? "" : "/" + collection.substring(0, slash);
+        var query = nodes.objectNode();
+        var inner = query.putObject("structuredAggregationQuery");
+        inner.putObject("structuredQuery").putArray("from").addObject()
+                .put("collectionId", collection.substring(slash + 1));
+        inner.putArray("aggregations").addObject().put("alias", "n").putObject("count");
+        var body = http.send("POST", base + parent + ":runAggregationQuery", headers, query)
+                .orFail("Counting " + collection);
+        var n = body.path(0).at("/result/aggregateFields/n/integerValue").asString("");
+        if (n.isEmpty()) throw new JobFailure("Counting " + collection + " gave no number");
+        return Long.parseLong(n);
+    }
+
+    /** Every document of a collection, without what lies below them. */
+    public List<Raw> all(String collection) {
+        var found = new ArrayList<Raw>();
+        var token = "";
+        do {
+            var url = base + "/" + collection + "?pageSize=300"
+                    + (token.isEmpty() ? "" : "&pageToken=" + URLEncoder.encode(token, StandardCharsets.UTF_8));
+            var page = http.send("GET", url, headers, null).orFail("Reading " + collection);
+            for (var doc : page.path("documents")) {
+                var name = doc.path("name").asString();
+                found.add(new Raw(name.substring(root.length() + 1), doc.path("fields")));
+            }
+            token = page.path("nextPageToken").asString("");
+        } while (!token.isEmpty());
+        return found;
+    }
+
+    /** Writes only those that don't exist (at most 500); returns how many. */
+    public int addMissing(List<Raw> docs) {
+        var body = nodes.objectNode();
+        var writes = body.putArray("writes");
+        for (var doc : docs) {
+            var write = writes.addObject();
+            var fields = doc.fields().isObject() ? doc.fields() : nodes.objectNode();
+            write.putObject("update").put("name", root + "/" + doc.path()).set("fields", fields);
+            write.putObject("currentDocument").put("exists", false);
+        }
+        var answer = http.send("POST", base + ":batchWrite", headers, body).orFail("Writing to Firestore");
+        var statuses = answer.path("status");
+        if (statuses.size() != docs.size()) throw new JobFailure("Firestore didn't say what it wrote");
+        var written = 0;
+        for (var i = 0; i < docs.size(); i++) {
+            switch (statuses.path(i).path("code").asInt(0)) {
+                case 0 -> written++;
+                case 6, 9 -> {} // it exists
+                default -> throw new JobFailure("Writing " + docs.get(i).path() + " failed: "
+                        + statuses.path(i).path("message").asString());
+            }
+        }
+        return written;
     }
 
     private static ObjectNode encodeAll(Map<?, ?> map) {

@@ -1,0 +1,82 @@
+# Keeps an encrypted copy of the online data for 14 days (jobs/README.md).
+# Each GitHub environment needs the secret FIREBASE_SERVICE_ACCOUNT and the
+# variable BACKUP_PUBLIC_KEY. Only the owner's private key opens the files.
+name: Backup
+
+on:
+  schedule:
+    - cron: "37 14 * * *" # 8:37 PM in Bangladesh, after Isha
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Firebase project
+        type: choice
+        options: [staging, prod]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(github.event_name == 'schedule' && '["staging","prod"]' || format('["{0}"]', inputs.target)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ matrix.target }}
+    concurrency:
+      group: backup-${{ matrix.target }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      # Files of a public repository can be downloaded by anyone with a GitHub
+      # account. They are encrypted, but people's data doesn't belong there.
+      - name: Can it run?
+        id: ready
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BACKUP_PUBLIC_KEY: ${{ vars.BACKUP_PUBLIC_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          if [ -z "$KEY" ] || [ -z "$BACKUP_PUBLIC_KEY" ]; then
+            problem="FIREBASE_SERVICE_ACCOUNT or BACKUP_PUBLIC_KEY is missing for $TARGET"
+          elif [ "$visibility" != private ]; then
+            problem="this repository is $visibility, not private"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::warning::No backup: $problem."
+          # Asked by hand: fail, so nobody thinks it worked.
+          [ "$GITHUB_EVENT_NAME" = schedule ]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: steps.ready.outputs.ready
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        if: steps.ready.outputs.ready
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build
+        if: steps.ready.outputs.ready
+        run: jobs/gradlew -p jobs --console=plain bootJar
+      - name: Back up
+        if: steps.ready.outputs.ready
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BACKUP_PUBLIC_KEY: ${{ vars.BACKUP_PUBLIC_KEY }}
+        run: java -jar jobs/build/libs/deensathi-jobs.jar back-up "--target=$TARGET" "--file=$RUNNER_TEMP/deensathi-$TARGET.backup"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.ready.outputs.ready
+        with:
+          name: deensathi-${{ matrix.target }}
+          path: ${{ runner.temp }}/deensathi-${{ matrix.target }}.backup
+          if-no-files-found: error
+          compression-level: 0
+          # The privacy policy says how long deleted data stays here.
+          retention-days: 14

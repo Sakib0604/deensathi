@@ -1,9 +1,11 @@
 package com.studio71.deensathi.jobs;
 
+import com.studio71.deensathi.jobs.backup.Backup;
 import com.studio71.deensathi.jobs.banner.PublishBanner;
 import com.studio71.deensathi.jobs.google.Firestore;
 import com.studio71.deensathi.jobs.google.GoogleHttp;
 import com.studio71.deensathi.jobs.google.Messaging;
+import com.studio71.deensathi.jobs.google.Monitoring;
 import com.studio71.deensathi.jobs.google.RemoteConfig;
 import com.studio71.deensathi.jobs.google.ServiceAccount;
 import com.studio71.deensathi.jobs.prayer.PublishPrayerTimes;
@@ -12,6 +14,11 @@ import com.studio71.deensathi.jobs.push.SendPush;
 import com.studio71.deensathi.jobs.switches.PublishSwitches;
 import com.studio71.deensathi.jobs.switches.SwitchCatalog;
 import com.studio71.deensathi.jobs.switches.SwitchTemplate;
+import com.studio71.deensathi.jobs.usage.CheckUsage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -50,9 +57,13 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
                 case "publish-switches" -> publishSwitches(target(args), dryRun);
                 case "publish-prayer-times" -> publishPrayerTimes(target(args), dryRun);
                 case "publish-banner" -> publishBanner(target(args), dryRun);
+                case "back-up" -> backUp(target(args), file(args), dryRun);
+                case "restore-backup" -> restoreBackup(target(args), file(args), dryRun);
+                case "check-usage" -> checkUsage(target(args));
                 case "send-push" -> sendPush(target(args), dryRun);
                 default -> throw new JobFailure(
-                        "Unknown job. Known: publish-switches, publish-prayer-times, publish-banner, send-push");
+                        "Unknown job. Known: publish-switches, publish-prayer-times, publish-banner, send-push,"
+                                + " back-up, restore-backup, check-usage");
             }
         } catch (JobFailure e) {
             log.error(e.getMessage());
@@ -69,13 +80,25 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
         return target;
     }
 
-    private record Project(Firestore firestore, RemoteConfig remoteConfig, Messaging messaging) {}
+    private Path file(ApplicationArguments args) {
+        var names = args.getOptionValues("file");
+        if (names == null || names.size() != 1 || names.get(0).isBlank()) {
+            throw new JobFailure("Say which file: --file=...");
+        }
+        return Path.of(names.get(0));
+    }
+
+    private static String variable(String name) {
+        var value = System.getenv(name);
+        if (value == null || value.isBlank()) throw new JobFailure(name + " is not set");
+        return value;
+    }
+
+    private record Project(
+            Firestore firestore, RemoteConfig remoteConfig, Messaging messaging, Monitoring monitoring) {}
 
     private Project connect(JobsProperties.Target target) {
-        var key = System.getenv(KEY_VARIABLE);
-        if (key == null || key.isBlank()) {
-            throw new JobFailure(KEY_VARIABLE + " is not set");
-        }
+        var key = variable(KEY_VARIABLE);
         var http = new GoogleHttp(json);
         var account = ServiceAccount.parse(key, json);
         if (!account.projectId().equals(target.projectId())) {
@@ -85,7 +108,37 @@ class JobRunner implements ApplicationRunner, ExitCodeGenerator {
         return new Project(
                 Firestore.live(http, target.projectId(), token),
                 new RemoteConfig(http, RemoteConfig.LIVE, target.projectId(), token),
-                new Messaging(http, Messaging.LIVE, target.projectId(), token));
+                new Messaging(http, Messaging.LIVE, target.projectId(), token),
+                new Monitoring(http, Monitoring.LIVE, target.projectId(), token));
+    }
+
+    private void backUp(JobsProperties.Target target, Path file, boolean dryRun) {
+        var publicKey = variable("BACKUP_PUBLIC_KEY");
+        var bytes = new Backup(connect(target).firestore(), json, target.projectId()).save(publicKey, Instant.now());
+        if (dryRun) return;
+        try {
+            Files.write(file, bytes, StandardOpenOption.CREATE_NEW);
+        } catch (IOException e) {
+            throw new JobFailure("Can't write " + file + " (is it there already?)");
+        }
+    }
+
+    /** Only by hand, on the owner's computer: the private key is nowhere else. */
+    private void restoreBackup(JobsProperties.Target target, Path file, boolean dryRun) {
+        var keyFile = Path.of(variable("BACKUP_PRIVATE_KEY_FILE"));
+        byte[] bytes;
+        String privateKey;
+        try {
+            bytes = Files.readAllBytes(file);
+            privateKey = Files.readString(keyFile);
+        } catch (IOException e) {
+            throw new JobFailure("Can't read the backup or the private key file");
+        }
+        new Backup(connect(target).firestore(), json, target.projectId()).restore(bytes, privateKey, dryRun);
+    }
+
+    private void checkUsage(JobsProperties.Target target) {
+        new CheckUsage(connect(target).monitoring(), Instant.now()).run();
     }
 
     private void sendPush(JobsProperties.Target target, boolean dryRun) {

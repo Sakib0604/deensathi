@@ -19,7 +19,8 @@ public record ServiceAccount(String projectId, String email, PrivateKey key, Jso
     private static final String TOKEN_URL = "https://oauth2.googleapis.com/token";
     private static final String SCOPES = "https://www.googleapis.com/auth/datastore"
             + " https://www.googleapis.com/auth/firebase.remoteconfig"
-            + " https://www.googleapis.com/auth/firebase.messaging";
+            + " https://www.googleapis.com/auth/firebase.messaging"
+            + " https://www.googleapis.com/auth/monitoring.read";
 
     public static ServiceAccount parse(String text, JsonMapper json) {
         try {

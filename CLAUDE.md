@@ -462,6 +462,16 @@ Home card can be closed, More keeps the row. `web/icons/*.svg` is the source of
 the web icons (**provisional**, ours; the PNGs were made from it with `sips`).
 **The Android launcher icon is still Flutter's logo: replace it before release.**
 
+Backup and free-limit alert (`jobs/`, workflows `backup.yml`, `check-usage.yml`;
+tested with the emulator only, never run on GitHub): `back-up` writes all online
+data except the trackers into one file that only the owner's private key opens
+(public key in the GitHub variable `BACKUP_PUBLIC_KEY`), kept 14 days, and stops
+above 15,000 documents. **It refuses to run while the repository is public.**
+`restore-backup`, by hand, only adds what is missing. A new top-level collection
+must be added to `Backup.COLLECTIONS`. `check-usage` fails at 60% of a free
+daily limit (Google bills some reads its numbers leave out). Set-up steps in
+`jobs/README.md`.
+
 Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 `docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
 `asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
@@ -821,7 +831,7 @@ location, empty) · Widgets (Android 2×2, 4×2, 4×1; iOS small/medium/lock scr
   minimum data, deleted with the account.
 - Moon-watcher classifier reads untrusted news text: only fixed outputs
   accepted, two sources must agree, veto window.
-- Service account (Remote Config, Firestore and Cloud Messaging only) lives in GitHub encrypted
+- Service account (Remote Config, Firestore, Cloud Messaging and reading usage only) lives in GitHub encrypted
   secrets. Play App Signing; upload key only in CI secrets; pinned action versions.
 - Before launch: OWASP Mobile Top 10 review, rules audit, App Check enforcing.
 
@@ -993,4 +1003,5 @@ moderation for Group Khatm.
 | 2026-12-31 | The Play upload key stays on the owner's computer, outside the repository; releases are built there with a script, not in CI |
 | 2026-12-31 | Home banner: published by the nightly job like the switches, ends by itself after its last day, and people can close it (remembered on the device only) |
 | 2026-12-31 | Web offline copy is a small service worker of our own instead of Workbox: no npm packages, about 150 lines, tested with Node |
+| 2026-12-31 | Backups: encrypted for a key only the owner has, without trackers, 14 days, only from a private repository; restoring never overwrites |
 | 2026-12-31 | Bundled fonts: only the weights the type scale uses (about 1.2 MB) |
