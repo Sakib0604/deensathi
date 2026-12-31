@@ -25,4 +25,12 @@ enum HomeLayout {
         ? compact
         : phone;
   }
+
+  /// Whether the date and countdown stay in place while the rest of the
+  /// column scrolls. In a low window or with large text they would leave too
+  /// little room below, so there they scroll away with the rest.
+  bool keepsCountdown(Size window, {double textScale = 1}) =>
+      this != wide &&
+      window.height >=
+          AppBreakpoints.fixedCountdownHeight * math.max(1, textScale);
 }

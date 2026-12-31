@@ -35,6 +35,9 @@ abstract final class AppBreakpoints {
 
   /// Phones shorter than this (iPhone SE) get the compact Home.
   static const double compactHeight = 700;
+
+  /// From this height (at normal text size) Home keeps its countdown fixed.
+  static const double fixedCountdownHeight = 600;
 }
 
 /// Fixed component sizes from the designs.

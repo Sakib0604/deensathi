@@ -25,10 +25,10 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeControllerProvider);
     final window = MediaQuery.sizeOf(context);
-    final layout = HomeLayout.of(
-      window,
-      textScale: MediaQuery.textScalerOf(context).scale(1),
-    );
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final layout = HomeLayout.of(window, textScale: textScale);
+    final compact = layout == HomeLayout.compact;
+    final fixed = layout.keepsCountdown(window, textScale: textScale);
     final padding = AppSpacing.screen(window.width);
 
     return Scaffold(
@@ -44,11 +44,33 @@ class HomeScreen extends ConsumerWidget {
                     ? AppSizes.contentMaxWidth
                     : AppSizes.columnMaxWidth,
               ),
-              child: ListView(
-                padding: EdgeInsets.all(padding),
-                children: layout == HomeLayout.wide
-                    ? _wide(data)
-                    : _column(data, compact: layout == HomeLayout.compact),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (fixed)
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        padding,
+                        padding,
+                        padding,
+                        0,
+                      ),
+                      child: _Top(data: data, compact: compact),
+                    ),
+                  Expanded(
+                    child: ListView(
+                      padding: fixed
+                          ? EdgeInsets.fromLTRB(padding, 0, padding, padding)
+                          : EdgeInsets.all(padding),
+                      children: layout == HomeLayout.wide
+                          ? _wide(data)
+                          : [
+                              if (!fixed) _Top(data: data, compact: compact),
+                              ..._column(data, compact: compact),
+                            ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -60,9 +82,6 @@ class HomeScreen extends ConsumerWidget {
   List<Widget> _column(HomeData data, {required bool compact}) {
     final gap = SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md);
     return [
-      HomeHeader(data: data, compact: compact),
-      gap,
-      _Countdown(data: data, compact: compact),
       _LastNights(data: data),
       gap,
       _TodaysPrayers(data: data),
@@ -93,6 +112,24 @@ class HomeScreen extends ConsumerWidget {
       ],
     ),
   ];
+}
+
+/// The date and the countdown: the part of a phone's Home that stays in place.
+class _Top extends StatelessWidget {
+  const _Top({required this.data, required this.compact});
+
+  final HomeData data;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      HomeHeader(data: data, compact: compact),
+      SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md),
+      _Countdown(data: data, compact: compact),
+    ],
+  );
 }
 
 class _Countdown extends StatelessWidget {
