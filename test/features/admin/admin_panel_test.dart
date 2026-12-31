@@ -27,6 +27,26 @@ void main() {
     expect(find.text(AdminText.reports), findsWidgets);
   });
 
+  for (final role in StaffRole.values) {
+    testWidgets('a ${role.name} sees whose account it is, on a phone too', (
+      tester,
+    ) async {
+      final (_, auth) = await pumpAdmin(
+        tester,
+        staffMember(role),
+        size: const Size(375, 667),
+      );
+      final account = find.text(
+        AdminText.signedInAs('helper@example.com', role),
+      );
+      expect(account, findsOneWidget);
+      await auth.signOut();
+      await tester.pumpAndSettle();
+      expect(account, findsNothing);
+      expect(find.text(AdminText.signIn), findsOneWidget);
+    });
+  }
+
   testWidgets('moderators have no prayer times', (tester) async {
     await pumpAdmin(tester, staffMember(StaffRole.moderator));
     expect(find.text(AdminText.prayerTimes), findsNothing);

@@ -18,6 +18,13 @@ abstract final class AdminText {
   static const signIn = 'Sign in with Google';
   static const signInFailed = "Couldn't sign in. Allow pop-ups and try again.";
   static const signOut = 'Sign out';
+  static String signedInAs(String account, StaffRole role) =>
+      'Signed in as $account · ${roleName(role)}';
+  static String roleName(StaffRole role) => switch (role) {
+    StaffRole.owner => 'Owner',
+    StaffRole.reviewer => 'Reviewer',
+    StaffRole.moderator => 'Moderator',
+  };
   static const noRoleTitle = 'No access yet';
   static String noRoleBody(String account) =>
       '$account has no role. Ask the owner to add you, then check again.';

@@ -352,7 +352,8 @@ case (reset a name, block, reset the group name, delete the group, close the
 reports), users, audit log (owner only, last 50). Users: find one person or
 group by invite link or id, and everyone blocked; each has a page (`/users/:uid`,
 `/users/groups/:id`) that reports and the audit log also lead to. Names can't be
-searched and there is no list of all users: the rules allow that to nobody. Moderators can't
+searched and there is no list of all users: the rules allow that to nobody. Every main
+page shows the signed-in account and its role under the title. Moderators can't
 write names of their own, only the fixed ones in `NeutralNames`, repeated in
 the rules (a test compares them). Every action is one commit with an audit
 entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
