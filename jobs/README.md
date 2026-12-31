@@ -10,6 +10,8 @@ Command-line jobs in Spring Boot, run by GitHub Actions. There is no server.
 
 ## Set up once per project
 
+Step by step for staging: [docs/staging-setup.md](../docs/staging-setup.md).
+
 1. In Google Cloud, create a service account with only the roles
    **Cloud Datastore User**, **Firebase Remote Config Admin** and **Firebase
    Cloud Messaging API Admin**, and a JSON key.
