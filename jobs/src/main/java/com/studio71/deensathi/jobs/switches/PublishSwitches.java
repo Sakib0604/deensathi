@@ -21,14 +21,16 @@ import org.slf4j.LoggerFactory;
  * app shows), {@code config/flags} (what the database rules allow), what is
  * live now, and an audit entry.
  *
- * <p>Safe to run again at any point: if it stops after Remote Config, the
- * request is still queued and the next run finishes the rest.
+ * <p>The request is marked "publishing" before anything reaches the app, so
+ * nobody can withdraw what the app already has. Safe to run again at any
+ * point: the next run finishes what is left.
  */
 public class PublishSwitches {
     private static final Logger log = LoggerFactory.getLogger(PublishSwitches.class);
     private static final String REQUEST = "admin/switches";
     private static final String LIVE = "admin/switchesLive";
     private static final String FLAGS = "config/flags";
+    private static final List<Object> WAITING = List.of("queued", "publishing");
     private static final int ATTEMPTS = 3;
 
     private final Firestore firestore;
@@ -54,7 +56,7 @@ public class PublishSwitches {
     }
 
     private boolean attempt(boolean dryRun) {
-        var request = firestore.get(REQUEST).filter(d -> "queued".equals(d.data().get("state")));
+        var request = firestore.get(REQUEST).filter(d -> WAITING.contains(d.data().get("state")));
         var live = firestore.get(LIVE);
         var flags = firestore.get(FLAGS);
         var emergencyOff = flags.map(d -> d.data().get(SwitchTemplate.EMERGENCY)).orElse(false).equals(true);
@@ -80,6 +82,12 @@ public class PublishSwitches {
         var before = current.content().deepCopy();
         before.remove("version");
         if (dryRun) return true;
+        if (request.isPresent() && "queued".equals(request.get().data().get("state"))) {
+            // Then start over with the marked request.
+            return firestore.commit(
+                            List.of(new Write(REQUEST, Map.of("state", "publishing"), request.get().version())))
+                    && attempt(false);
+        }
         if (!next.equals(before) && !remoteConfig.publish(next, current.etag())) return false;
         if (!firestore.commit(writes(request, live, flags, values, emergencyOff, changes))) return false;
         log.info("Published");

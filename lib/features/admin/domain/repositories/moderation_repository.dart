@@ -2,6 +2,7 @@ import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
+import 'package:deensathi/features/admin/domain/entities/subject.dart';
 
 /// Reports and what can be done about them. Every change is written together
 /// with an audit entry in the name of `by`; the rules refuse it otherwise.
@@ -12,6 +13,10 @@ abstract interface class ModerationRepository {
   Future<Result<ModeratedGroup?>> group(String id);
   Future<Result<ModeratedUser?>> user(String uid);
   Future<Result<List<ModeratedUser>>> blockedUsers();
+
+  /// The group behind an invite, or the person or group with this id. Null
+  /// when there is none.
+  Future<Result<Subject?>> find(LookupInput input);
 
   /// Here and in every group. They may choose another name afterwards.
   Future<Result<void>> resetUserName(Staff by, String uid);

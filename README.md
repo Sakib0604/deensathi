@@ -24,6 +24,10 @@ If a web build shows a blank page after adding a plugin package, the web
 plugin registrant is stale: run `flutter clean` (or delete
 `.dart_tool/flutter_build`) and build again.
 
+## Try the admin panel on staging
+
+[docs/staging-setup.md](docs/staging-setup.md)
+
 ## Branches
 
 `main` (releases) ← `dev` (integration) ← `feat/…`, `fix/…`, `chore/…`.

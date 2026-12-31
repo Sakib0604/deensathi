@@ -56,11 +56,7 @@ class HomeController extends AsyncNotifier<HomeData> {
         today: todayResult.getOrThrow(),
         tomorrow: tomorrowResult.getOrThrow(),
       ),
-      // In Ramadan the date follows the (possibly announced) Ramadan start,
-      // so the header and the countdown always agree.
-      hijri: ramadanDay == null
-          ? hijri
-          : HijriDate(ramadan.hijriYear, HijriDate.ramadan, ramadanDay),
+      hijri: hijri,
       date: today,
       district: district,
       ramadanDay: ramadanDay,

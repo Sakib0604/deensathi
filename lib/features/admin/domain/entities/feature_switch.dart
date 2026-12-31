@@ -90,7 +90,7 @@ class SwitchValues {
   };
 }
 
-enum RequestState { queued, published, refused, withdrawn }
+enum RequestState { queued, publishing, published, refused, withdrawn }
 
 /// The owner's latest wish.
 class SwitchRequest {

@@ -64,7 +64,7 @@ void main() {
       ),
     );
     for (final action in AuditAction.values) {
-      if (action == AuditAction.publishSwitches) continue; // the job's
+      if (action.isFromJob) continue;
       expect(rules, contains("'${action.name}'"));
     }
   });

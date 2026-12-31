@@ -4,16 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.studio71.deensathi.jobs.JobFailure;
+import com.studio71.deensathi.jobs.google.EmulatorFirestore;
+import com.studio71.deensathi.jobs.google.FakeRemoteConfig;
 import com.studio71.deensathi.jobs.google.Firestore;
-import com.studio71.deensathi.jobs.google.Firestore.Doc;
-import com.studio71.deensathi.jobs.google.Firestore.Write;
-import com.studio71.deensathi.jobs.google.GoogleHttp;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,10 +17,8 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 /** The whole job, with the Firestore emulator (firebase/test/run.sh). */
 @EnabledIfEnvironmentVariable(named = "FIRESTORE_EMULATOR_HOST", matches = ".+")
 class PublishSwitchesEmulatorTest {
-    private static final String PROJECT = "demo-deensathi";
-    private final String host = System.getenv("FIRESTORE_EMULATOR_HOST");
-    private final Firestore firestore =
-            Firestore.emulator(new GoogleHttp(SwitchTemplateTest.json), host, PROJECT);
+    private final EmulatorFirestore db = new EmulatorFirestore(SwitchTemplateTest.json);
+    private final Firestore firestore = db.firestore;
     private final FakeRemoteConfig remote = new FakeRemoteConfig(SwitchTemplateTest.json);
     private final PublishSwitches job = new PublishSwitches(
             firestore,
@@ -36,9 +28,7 @@ class PublishSwitchesEmulatorTest {
 
     @BeforeEach
     void clear() throws Exception {
-        var url = "http://" + host + "/emulator/v1/projects/" + PROJECT + "/databases/(default)/documents";
-        HttpClient.newHttpClient()
-                .send(HttpRequest.newBuilder(URI.create(url)).DELETE().build(), HttpResponse.BodyHandlers.discarding());
+        db.clear();
     }
 
     @AfterEach
@@ -47,8 +37,7 @@ class PublishSwitchesEmulatorTest {
     }
 
     private void write(String path, Map<String, Object> fields) {
-        var version = firestore.get(path).map(Doc::version).orElse(null);
-        assertThat(firestore.commit(List.of(new Write(path, fields, version)))).isTrue();
+        db.write(path, fields);
     }
 
     private void queue(Object values) {
@@ -56,7 +45,7 @@ class PublishSwitchesEmulatorTest {
     }
 
     private Object field(String path, String name) {
-        return firestore.get(path).orElseThrow().data().get(name);
+        return db.field(path, name);
     }
 
     private String defaultOf(String key) {
@@ -127,12 +116,20 @@ class PublishSwitchesEmulatorTest {
     }
 
     @Test
-    void aRequestWithdrawnWhilePublishingIsTakenBack() {
+    void aWithdrawalWinsOnlyBeforePublishingStarts() {
         queue(SwitchTemplateTest.values(Map.of()));
         remote.meanwhile = () -> write("admin/switches", Map.of("state", "withdrawn"));
         job.run(false);
         assertThat(field("admin/switches", "state")).isEqualTo("withdrawn");
+        assertThat(remote.version).isEqualTo(1);
         assertThat(firestore.get("config/flags")).isEmpty();
+
+        // Once it goes to the app, the rules allow no withdrawing any more.
+        queue(SwitchTemplateTest.values(Map.of()));
+        remote.beforePublishing =
+                () -> assertThat(field("admin/switches", "state")).isEqualTo("publishing");
+        job.run(false);
+        assertThat(field("admin/switches", "state")).isEqualTo("published");
     }
 
     @Test
@@ -148,11 +145,14 @@ class PublishSwitchesEmulatorTest {
     }
 
     @Test
-    void whenGoogleRefusesNothingIsWritten() {
+    void whenGoogleRefusesTheNextRunFinishes() {
         queue(SwitchTemplateTest.values(Map.of()));
         remote.refuses = true;
         assertThatThrownBy(() -> job.run(false)).hasMessageContaining("bad condition");
-        assertThat(field("admin/switches", "state")).isEqualTo("queued");
+        assertThat(field("admin/switches", "state")).isEqualTo("publishing");
         assertThat(firestore.get("config/flags")).isEmpty();
+        remote.refuses = false;
+        job.run(false); // finishes it
+        assertThat(field("admin/switches", "state")).isEqualTo("published");
     }
 }

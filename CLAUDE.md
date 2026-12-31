@@ -349,7 +349,11 @@ asks for Google sign-in and the `role` claim, which only
 `tool/admin/set_role.py` can give (service account key kept outside the repo;
 `--prod` for prod). Pages: open reports (one card per person or group), one
 case (reset a name, block, reset the group name, delete the group, close the
-reports), blocked people, audit log (owner only, last 50). Moderators can't
+reports), users, audit log (owner only, last 50). Users: find one person or
+group by invite link or id, and everyone blocked; each has a page (`/users/:uid`,
+`/users/groups/:id`) that reports and the audit log also lead to. Names can't be
+searched and there is no list of all users: the rules allow that to nobody. Every main
+page shows the signed-in account and its role under the title. Moderators can't
 write names of their own, only the fixed ones in `NeutralNames`, repeated in
 the rules (a test compares them). Every action is one commit with an audit
 entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
@@ -374,6 +378,39 @@ to Group Khatm. "Stop everything online" writes
 once, the app's screens follow at the next publishing. Workflow
 `publish-config.yml`: 8:37 PM daily for both projects, or by hand; set-up steps
 in `jobs/README.md`.
+
+Prayer-time editor (panel page for owner and reviewers, job
+`publish-prayer-times`; never run against a real Firebase project): one draft
+at a time in `admin/prayerTimes` with minute offsets per district (±5) and
+1 Ramadan (calculated, or a day around the tabular date: Feb 7–9 in 2027). The
+district page shows calculated, live and new times for any day, in Bangladesh
+time. Draft → approved by **somebody else** (reviewer or second owner; the
+rules and the job both check) → `publishing` → `published`. The audit entry of
+an approval names the draft's id, so a draft replaced meanwhile can't be
+approved unseen. The job checks everything again, writes `district_offsets`
+and `ramadan_start_bd` (don't edit those by hand in the console) and keeps the
+previous values in `admin/prayerTimesLive`; bringing them back is a new draft
+that needs approval too. Both jobs mark a request `publishing` before the app
+gets anything; from then on it can't be withdrawn. Not built: comparing with
+the official table by itself (the tables are still missing) and publishing to
+10% first. `HijriCalendar`
+(`core/calendar/`) is the one rule for Hijri dates and Ramadan days: an
+announced start also moves the days before and after it (a day late gives
+Sha'ban 30 days), until the end of that Hijri year. To correct a later month
+with `hijri_offset_bd`, set 1 Ramadan back to "calculated" once Ramadan is over.
+
+Messages (panel page for the owner, job `send-push`; never run against a real
+Firebase project): one at a time in `admin/pushQueue`, a Bangla and/or English
+text and one of the screens in `firebase/push_screens.json` (tests compare it
+with `PushScreen` and the app's router). Each text goes to its language topic
+(`lang-bn`, `lang-en`): by country or district isn't possible, and there is no
+"send to my own phone", because the app never gives its token to us; try a
+message in the staging project first. Workflow `send-push.yml` runs at 4:40 PM
+or by hand. The job sends only from 9 AM to 5:30 PM Bangladesh time (GitHub
+may start late; the message then stays queued), phones that are offline until
+7 PM never get it, and a message older than two days is refused. It never
+retries: it marks the message `sending` first, and a run that finds that mark
+reports it instead. Not built: Khatm reminders and "group completed" messages.
 
 Still to do before switching Group Khatm on: a contact address on the web
 pages, deploy Hosting and the rules (neither is deployed), try it on
@@ -539,10 +576,15 @@ reports/{reportId}              target, reason, reporterUid, createdAt, status
 config/flags                    online feature switches mirrored here so rules can read them
 admin/audit/entries/{id}        action, targetId, actorUid, actorRole, at (never changed)
 admin/staff/marks/{uid}         auditId of that person's newest action
-admin/switches                  the owner's request: values, state (queued | published |
-                                refused | withdrawn), refusal, byUid, at
+admin/switches                  the owner's request: values, state (queued | publishing |
+                                published | refused | withdrawn), refusal, byUid, at
 admin/switchesLive              values, previous, at, emergencyOff (written by the job)
-admin/drafts, admin/pushQueue   staff only (not built yet)
+admin/prayerTimes               the draft: values {offsets, ramadanStart}, draftId, state
+                                (draft | approved | rejected | withdrawn | publishing |
+                                published | refused), refusal, byUid, at, reviewedBy, reviewedAt
+admin/prayerTimesLive           values, previous, at (written by the job)
+admin/pushQueue                 the message: texts {bn, en: {title, body}}, route, state
+                                (queued | sending | sent | withdrawn | failed), problem, byUid, at
 ```
 
 - **One group = one document** → opening a group costs one read.
@@ -702,7 +744,7 @@ location, empty) · Widgets (Android 2×2, 4×2, 4×1; iOS small/medium/lock scr
   minimum data, deleted with the account.
 - Moon-watcher classifier reads untrusted news text: only fixed outputs
   accepted, two sources must agree, veto window.
-- Service account (Remote Config + Firestore only) lives in GitHub encrypted
+- Service account (Remote Config, Firestore and Cloud Messaging only) lives in GitHub encrypted
   secrets. Play App Signing; upload key only in CI secrets; pinned action versions.
 - Before launch: OWASP Mobile Top 10 review, rules audit, App Check enforcing.
 
@@ -864,3 +906,7 @@ moderation for Group Khatm.
 | 2026-12-30 | Feature switches: percentage per platform (Android, web) through Remote Config conditions on the app id; the server flag is on as soon as anyone has the feature |
 | 2026-12-30 | Emergency stop goes from the panel straight to `config/flags` (rules obey at once); "publish now" = running the workflow by hand on GitHub, so the panel never holds a GitHub token |
 | 2026-12-30 | Jobs live in `jobs/` (Spring Boot 4.2, Java 17, Gradle); plain REST calls with the JDK's HTTP client instead of Google's client libraries |
+| 2026-12-30 | Prayer-time drafts are approved by a different person than the author, so one owner alone can't publish: a second person needs the owner or reviewer role |
+| 2026-12-30 | Jobs mark a request `publishing` before changing Remote Config, so a withdrawal can't leave the app with values nobody recorded |
+| 2026-12-30 | Messages are sent at most once: a run that stops midway is reported, not repeated; the job itself refuses to send outside 9 AM–5:30 PM Bangladesh time |
+| 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |

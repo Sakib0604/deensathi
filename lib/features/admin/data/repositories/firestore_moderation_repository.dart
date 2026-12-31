@@ -7,6 +7,7 @@ import 'package:deensathi/features/admin/data/moderation_dto.dart';
 import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
+import 'package:deensathi/features/admin/domain/entities/subject.dart';
 import 'package:deensathi/features/admin/domain/repositories/moderation_repository.dart';
 
 class FirestoreModerationRepository implements ModerationRepository {
@@ -39,6 +40,22 @@ class FirestoreModerationRepository implements ModerationRepository {
   Future<Result<List<ModeratedUser>>> blockedUsers() => _run(() async {
     final docs = await _store.list('users', where: ('blocked', true));
     return [for (final d in docs) ?ModerationDto.user(d.id, d.data)];
+  });
+
+  @override
+  Future<Result<Subject?>> find(LookupInput input) => _run(() async {
+    if (input.inviteCode case final code?) {
+      final invite = await _store.get('inviteCodes/$code');
+      final groupId = invite?['groupId'];
+      return groupId is String ? GroupSubject(groupId) : null;
+    }
+    final id = input.id!;
+    final [person, group] = await Future.wait([
+      _store.get(_user(id)),
+      _store.get(_group(id)),
+    ]);
+    if (person != null) return PersonSubject(id);
+    return group == null ? null : GroupSubject(id);
   });
 
   @override

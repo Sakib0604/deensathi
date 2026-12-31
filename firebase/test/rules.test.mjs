@@ -592,6 +592,7 @@ test('staff read what moderation needs; nobody else does', async () => {
     assert.equal((await read(who, G)).name, 'Family');
     assert.equal((await read(who, 'users/bela')).displayName, 'Bela');
     assert.equal(await read(who, 'groups/gone'), null);
+    assert.equal((await read(who, `inviteCodes/${CODE}`)).groupId, 'g1');
     assert.deepEqual(
       await list(who, 'reports', 'status', 'open'), ['bela_g1_chad']);
     assert.deepEqual(await list(who, 'users', 'blocked', true), ['evan']);
@@ -601,6 +602,7 @@ test('staff read what moderation needs; nobody else does', async () => {
     assert.equal(await list(who, 'groups'), 'denied');
     assert.equal(await list(who, 'inviteCodes'), 'denied');
   }
+  assert.equal(await read(reviewer, `inviteCodes/${CODE}`), 'denied');
   for (const who of [
     reviewer, 'dina', staff('x', 'boss'), staff('x'),
     staff('x', 'owner', 'anonymous'), staff('x', 'moderator', 'password'),
@@ -788,6 +790,119 @@ test('the owner stops everything online at once', async () => {
   await denied('bela', create('reports/bela_g1_chad', report()));
   await ok(boss, ...online(false));
   await ok('bela', create('reports/bela_g1_chad', report()));
+});
+
+// ── Prayer times ───────────────────────────────────────────────────────────
+
+const PT = 'admin/prayerTimes';
+const D1 = 'draft-one-0123456789', D2 = 'draft-two-0123456789';
+const boss2 = staff('boss2', 'owner');
+const drafting = (id = D1, extra = {}, who = boss) => [
+  set(PT, {
+    values: { offsets: { dhaka: { fajr: -1 } }, ramadanStart: '2027-02-09' },
+    draftId: id, state: 'draft', byUid: who.id, at: serverTime, ...extra,
+  }),
+  ...audit(who, 'draftPrayerTimes', id),
+];
+const deciding = (who, state, id = D1, extra = {}) => [
+  update(PT, { state, reviewedBy: who.id, reviewedAt: serverTime, ...extra }),
+  ...audit(who, state === 'approved' ? 'approvePrayerTimes' : 'rejectPrayerTimes', id),
+];
+
+test('only the owner drafts prayer times', async () => {
+  await denied(boss, drafting()[0]);
+  for (const who of [mod, reviewer]) await denied(who, ...drafting(D1, {}, who));
+  for (const bad of [
+    { state: 'approved' }, { byUid: 'mod' }, { at: joined }, { values: 'x' },
+    { values: { offsets: {}, ramadanStart: '', more: 1 } }, { draftId: 'short' },
+    { reviewedBy: 'rev' },
+  ]) await denied(boss, ...drafting(D1, bad));
+  await ok(boss, ...drafting());
+  await denied(boss, ...drafting(D1)); // a new draft needs a new id
+  await ok(boss, ...drafting(D2));
+  for (const who of [boss, reviewer]) assert.equal((await read(who, PT)).state, 'draft');
+  for (const who of [mod, 'bela', null]) assert.equal(await read(who, PT), 'denied');
+});
+
+test('nobody approves their own draft; a reviewer or second owner does', async () => {
+  await ok(boss, ...drafting());
+  await denied(boss, ...deciding(boss, 'approved'));
+  await denied(boss, ...deciding(boss, 'rejected'));
+  await denied(mod, ...deciding(mod, 'approved'));
+  await denied(reviewer, deciding(reviewer, 'approved')[0]);
+  await denied(reviewer, ...deciding(reviewer, 'approved', D1, { reviewedBy: 'boss2' }));
+  await denied(reviewer, ...deciding(reviewer, 'published'));
+  await denied(reviewer, ...deciding(reviewer, 'approved', D1,
+    { 'values.offsets.dhaka.fajr': 5 }));
+  await ok(reviewer, ...deciding(reviewer, 'approved'));
+  await denied(reviewer, ...deciding(reviewer, 'rejected')); // decided already
+  await ok(boss, ...drafting(D2));
+  assert.equal((await read(boss, PT)).reviewedBy, undefined);
+  await ok(boss2, ...deciding(boss2, 'rejected', D2));
+});
+
+test('a draft replaced meanwhile is not approved unseen', async () => {
+  await ok(boss, ...drafting(D1));
+  await ok(boss, ...drafting(D2));
+  await denied(reviewer, ...deciding(reviewer, 'approved', D1));
+  await ok(reviewer, ...deciding(reviewer, 'approved', D2));
+});
+
+test('the owner withdraws until the job takes over', async () => {
+  const withdraw = (who = boss) => [
+    update(PT, { state: 'withdrawn' }), ...audit(who, 'withdrawPrayerTimes', D1)];
+  await ok(boss, ...drafting());
+  await denied(reviewer, ...withdraw(reviewer));
+  await ok(reviewer, ...deciding(reviewer, 'approved'));
+  await ok(boss, ...withdraw());
+  await denied(reviewer, ...deciding(reviewer, 'approved'));
+  await setAdmin(PT, { state: 'publishing' });
+  await denied(boss, ...withdraw());
+  await ok(admin, create('admin/prayerTimesLive', { at: joined }));
+  assert.notEqual(await read(reviewer, 'admin/prayerTimesLive'), 'denied');
+  await denied(boss, update('admin/prayerTimesLive', { at: serverTime }));
+});
+
+// ── Messages ───────────────────────────────────────────────────────────────
+
+const PQ = 'admin/pushQueue';
+const queueing = (extra = {}, who = boss) => [
+  set(PQ, {
+    texts: { bn: { title: 'শিরোনাম', body: 'লেখা' }, en: { title: 'T', body: 'B' } },
+    route: '/timetable', state: 'queued', byUid: who.id, at: serverTime, ...extra,
+  }),
+  ...audit(who, 'queueMessage', 'push'),
+];
+
+test('only the owner queues messages, in the right shape', async () => {
+  await denied(boss, queueing()[0]);
+  for (const who of [mod, reviewer]) await denied(who, ...queueing({}, who));
+  const en = (title, body) => ({ texts: { en: { title, body } } });
+  for (const bad of [
+    { state: 'sent' }, { byUid: 'mod' }, { at: joined }, { texts: {} },
+    { texts: 'x' }, { texts: { fr: { title: 'T', body: 'B' } } }, { more: 1 },
+    en('', 'B'), en('T', ''), en('x'.repeat(101), 'B'), en('T', 'x'.repeat(401)),
+    en(1, 'B'), { texts: { en: { title: 'T' } } }, { route: 1 },
+  ]) await denied(boss, ...queueing(bad));
+  await ok(boss, ...queueing(en('x'.repeat(100), 'x'.repeat(400))));
+  assert.equal((await read(boss, PQ)).state, 'queued');
+  for (const who of [mod, reviewer, 'bela', null]) {
+    assert.equal(await read(who, PQ), 'denied');
+  }
+});
+
+test('a message is withdrawn or replaced only before sending', async () => {
+  const withdraw = [
+    update(PQ, { state: 'withdrawn' }), ...audit(boss, 'withdrawMessage', 'push')];
+  await ok(boss, ...queueing());
+  await ok(boss, ...withdraw);
+  await ok(boss, ...queueing());
+  await setAdmin(PQ, { state: 'sending' });
+  await denied(boss, ...withdraw);
+  await denied(boss, ...queueing());
+  await setAdmin(PQ, { state: 'sent' });
+  await denied(boss, ...withdraw);
+  await ok(boss, ...queueing());
 });
 
 // ── Keep last ──────────────────────────────────────────────────────────────

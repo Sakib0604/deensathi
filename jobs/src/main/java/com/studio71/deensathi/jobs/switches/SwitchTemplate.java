@@ -1,12 +1,9 @@
 package com.studio71.deensathi.jobs.switches;
 
-import com.studio71.deensathi.jobs.JobFailure;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import com.studio71.deensathi.jobs.google.ConfigParameters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.springframework.core.io.ClassPathResource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -29,18 +26,14 @@ public class SwitchTemplate {
 
     private final SwitchCatalog catalog;
     private final Map<String, String> appIds;
-    private final JsonNode builtIn;
+    private final ConfigParameters parameters;
     private final JsonMapper json;
 
     public SwitchTemplate(SwitchCatalog catalog, Map<String, String> appIds, JsonMapper json) {
         this.catalog = catalog;
         this.appIds = appIds;
         this.json = json;
-        try (var in = new ClassPathResource("remoteconfig.template.json").getInputStream()) {
-            this.builtIn = json.readTree(in).path("parameters");
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        this.parameters = new ConfigParameters(json);
     }
 
     /**
@@ -51,9 +44,7 @@ public class SwitchTemplate {
         var next = live.deepCopy();
         next.remove("version"); // Google's own note about the last publishing
         if (values != null) applySwitches(next, values);
-        var emergency = parameter(next, EMERGENCY);
-        emergency.remove("conditionalValues");
-        emergency.putObject("defaultValue").put("value", Boolean.toString(emergencyOff));
+        parameters.setForAll(next, EMERGENCY, Boolean.toString(emergencyOff));
         return next;
     }
 
@@ -78,7 +69,7 @@ public class SwitchTemplate {
 
     private void write(
             ObjectNode template, String key, String seed, Map<String, Integer> percents, List<ObjectNode> gradual) {
-        var parameter = parameter(template, key);
+        var parameter = parameters.in(template, key);
         var conditional = parameter.putObject("conditionalValues");
         percents.forEach((platform, percent) -> {
             if (percent > 0 && percent < 100) {
@@ -88,19 +79,6 @@ public class SwitchTemplate {
             }
             conditional.putObject(OURS + platform).put("value", Boolean.toString(percent == 100));
         });
-    }
-
-    private ObjectNode parameter(ObjectNode template, String key) {
-        for (var group : template.path("parameterGroups")) {
-            if (group.path("parameters").has(key)) {
-                throw new JobFailure(key + " was moved into a group in the Firebase console; move it out first");
-            }
-        }
-        var parameters = template.path("parameters") instanceof ObjectNode p ? p : template.putObject("parameters");
-        if (!(parameters.path(key) instanceof ObjectNode)) {
-            parameters.set(key, builtIn.path(key).deepCopy());
-        }
-        return (ObjectNode) parameters.path(key);
     }
 
     private String isPlatform(String platform) {
