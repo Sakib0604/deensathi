@@ -1,11 +1,14 @@
 import 'package:deensathi/app/router/route_paths.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/l10n/l10n_extension.dart';
+import 'package:deensathi/core/platform/web_app/web_app.dart';
 import 'package:deensathi/core/theme/app_colors.dart';
 import 'package:deensathi/core/theme/app_spacing.dart';
 import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_nav_row.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
+import 'package:deensathi/features/home/presentation/controllers/install_hint_controller.dart';
+import 'package:deensathi/features/home/presentation/install_hint_actions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +22,7 @@ class MoreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final flags = ref.watch(featureFlagsProvider);
+    final hint = ref.watch(activeInstallHintProvider);
     final padding = AppSpacing.screen(MediaQuery.sizeOf(context).width);
     final tiles = <_Tile>[
       if (flags.qibla)
@@ -82,21 +86,33 @@ class MoreScreen extends ConsumerWidget {
                   padding: EdgeInsets.zero,
                   child: Column(
                     children: [
+                      if (hint != null)
+                        AppNavRow(
+                          label: switch (hint) {
+                            InstallHint.androidApp => l10n.androidAppTitle,
+                            InstallHint.homeScreen => l10n.homeScreenTitle,
+                          },
+                          isFirst: true,
+                          onTap: () => openInstallHint(context, ref, hint),
+                        ),
                       if (flags.groupKhatm)
                         AppNavRow(
                           label: l10n.moreGroupKhatm,
-                          isFirst: true,
+                          isFirst: hint == null,
                           onTap: () => context.push(RoutePaths.groups),
                         ),
                       if (flags.googleSignIn)
                         AppNavRow(
                           label: l10n.moreAccount,
-                          isFirst: !flags.groupKhatm,
+                          isFirst: hint == null && !flags.groupKhatm,
                           onTap: () => context.push(RoutePaths.settingsAccount),
                         ),
                       AppNavRow(
                         label: l10n.moreSources,
-                        isFirst: !flags.groupKhatm && !flags.googleSignIn,
+                        isFirst:
+                            hint == null &&
+                            !flags.groupKhatm &&
+                            !flags.googleSignIn,
                         onTap: () => context.push(RoutePaths.sources),
                       ),
                     ],

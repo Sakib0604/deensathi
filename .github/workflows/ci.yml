@@ -28,6 +28,8 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Tests
         run: flutter test
+      - name: The web app's offline copy
+        run: node --test tool/web/sw.test.mjs
       - name: Quran data matches its sources
         run: |
           if [ -d tool/quran/sources ]; then

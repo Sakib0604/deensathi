@@ -1608,4 +1608,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get announcementClose => 'Hide this message';
+
+  @override
+  String get androidAppTitle => 'Get the Android app';
+
+  @override
+  String get androidAppBody =>
+      'Only the app has Sehri, Iftar and prayer reminders.';
+
+  @override
+  String get homeScreenTitle => 'Add to your home screen';
+
+  @override
+  String get homeScreenBody => 'Opens like an app and keeps your records safe.';
+
+  @override
+  String get installGuideIntro =>
+      'To use Deen Sathi like an app on an iPhone or iPad, do this once.';
+
+  @override
+  String get installGuideShare =>
+      'Tap the browser\'s Share button (a square with an arrow pointing up). If you don\'t see it, open the ••• menu first.';
+
+  @override
+  String get installGuideAdd =>
+      'Scroll down and choose \"Add to Home Screen\".';
+
+  @override
+  String get installGuideConfirm => 'Tap \"Add\".';
+
+  @override
+  String get installGuideOpen =>
+      'From now on, open it with the new icon on your home screen.';
+
+  @override
+  String get installGuideNote =>
+      'The first time you open the new icon, choose your language and district again. Ticks and bookmarks made in the browser don\'t move there, so it\'s best to add it early. The web version has no reminders.';
 }

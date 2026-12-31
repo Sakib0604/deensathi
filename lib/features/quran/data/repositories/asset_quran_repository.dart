@@ -8,7 +8,10 @@ import 'package:deensathi/features/quran/domain/repositories/quran_repository.da
 /// Reads the split JSON under `assets/quran/` (see tool/quran/build_quran.py).
 /// [loadString] is injected so tests read files from disk.
 class AssetQuranRepository implements QuranRepository {
-  AssetQuranRepository({required this.loadString});
+  AssetQuranRepository({
+    required this.loadString,
+    this.unreadable = FailureType.unknown,
+  });
 
   static const String root = 'assets/quran';
 
@@ -16,6 +19,9 @@ class AssetQuranRepository implements QuranRepository {
   static const int pageCount = 604;
 
   final Future<String> Function(String path) loadString;
+
+  /// What a file that can't be read means here.
+  final FailureType unreadable;
   QuranIndex? _index;
 
   static String _file(int id) => '${id.toString().padLeft(3, '0')}.json';
@@ -69,7 +75,7 @@ class AssetQuranRepository implements QuranRepository {
       _index = index;
       return Ok(index);
     } on Object catch (e) {
-      return Err(AppFailure(FailureType.unknown, message: 'Quran index: $e'));
+      return Err(AppFailure(unreadable, message: 'Quran index: $e'));
     }
   }
 
@@ -121,7 +127,7 @@ class AssetQuranRepository implements QuranRepository {
         ),
       );
     } on Object catch (e) {
-      return Err(AppFailure(FailureType.unknown, message: 'Surah $id: $e'));
+      return Err(AppFailure(unreadable, message: 'Surah $id: $e'));
     }
   }
 
@@ -155,7 +161,7 @@ class AssetQuranRepository implements QuranRepository {
       );
       return Ok((notes as List).cast<String>());
     } on Object catch (e) {
-      return Err(AppFailure(FailureType.unknown, message: 'Footnotes $id: $e'));
+      return Err(AppFailure(unreadable, message: 'Footnotes $id: $e'));
     }
   }
 }

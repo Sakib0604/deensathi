@@ -384,9 +384,8 @@ compares them). Every action is one commit with an audit entry in
 the rules refuse the action otherwise. Lists are read once and on "Refresh",
 not live (free reads). Taking a role away works within an hour (the old sign-in
 token). Before use in prod: turn on Google sign-in, deploy the rules, and host
-the panel on its own Hosting site (the current one serves invites). Leave
-Flutter's service worker out of that build: it reloads the panel's windows
-after the first load, which probably blanked the Google sign-in window once.
+the panel on its own Hosting site (the current one serves invites). Never
+give the panel an offline copy (`tool/web/`): it must always be the newest version.
 
 Feature switches (panel page for the owner, `jobs/`; tried on staging): the
 panel queues all switches as one request in `admin/switches` (percentage per
@@ -447,6 +446,21 @@ message away. The job writes `announcement_banner` (`{"bn","en","until"}`,
 is shown, by the phone's date. Each person can close it
 (`AnnouncementController`, prefs `home.closed_announcement`); a different text
 shows again.
+
+Web app (PWA; built, tried in Chrome on this Mac only, not hosted yet):
+`tool/release/build_web.sh staging|prod [base path]` makes `build/web-app-<flavor>/`
+for any static host. `web/flutter_bootstrap.js` leaves out Flutter's own service
+worker (it reloads open windows). Ours is `tool/web/sw.js`, plain JavaScript,
+added by `finish_build.py`: core files at once (5 MB), the Arabic Quran and the
+Zakaria translation quietly after the first visit (not with the browser's data
+saver), everything else when first used, Google's versioned Firebase files too.
+Every file is checked against its checksum, so two versions never mix; a new
+version starts after all windows of the app are closed. In a browser
+`installHintProvider` (`core/platform/web_app/`) suggests the Android app
+(switch `banner_get_android_app`) or, on an iPhone, the guide `/install`; the
+Home card can be closed, More keeps the row. `web/icons/*.svg` is the source of
+the web icons (**provisional**, ours; the PNGs were made from it with `sips`).
+**The Android launcher icon is still Flutter's logo: replace it before release.**
 
 Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 `docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
@@ -978,4 +992,5 @@ moderation for Group Khatm.
 | 2026-12-31 | firebase_app_check 0.5.1 pinned (last for Flutter 3.38.6); Android first, monitor only; the web needs a reCAPTCHA key and Google's script, decided separately |
 | 2026-12-31 | The Play upload key stays on the owner's computer, outside the repository; releases are built there with a script, not in CI |
 | 2026-12-31 | Home banner: published by the nightly job like the switches, ends by itself after its last day, and people can close it (remembered on the device only) |
+| 2026-12-31 | Web offline copy is a small service worker of our own instead of Workbox: no npm packages, about 150 lines, tested with Node |
 | 2026-12-31 | Bundled fonts: only the weights the type scale uses (about 1.2 MB) |

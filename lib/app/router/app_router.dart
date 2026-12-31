@@ -19,6 +19,7 @@ import 'package:deensathi/features/quran/presentation/controllers/quran_controll
 import 'package:deensathi/features/quran/presentation/screens/quran_screen.dart';
 import 'package:deensathi/features/quran/presentation/screens/surah_reader_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/battery_help_screen.dart';
+import 'package:deensathi/features/settings/presentation/screens/install_guide_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/location_settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/prayer_settings_screen.dart';
 import 'package:deensathi/features/settings/presentation/screens/settings_screen.dart';
@@ -174,6 +175,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.settingsBattery,
                 builder: (context, state) => const BatteryHelpScreen(),
+              ),
+              GoRoute(
+                path: RoutePaths.install,
+                builder: (context, state) => const InstallGuideScreen(),
               ),
               GoRoute(
                 path: RoutePaths.sources,

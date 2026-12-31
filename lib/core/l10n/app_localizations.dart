@@ -2779,6 +2779,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide this message'**
   String get announcementClose;
+
+  /// No description provided for @androidAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Android app'**
+  String get androidAppTitle;
+
+  /// No description provided for @androidAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the app has Sehri, Iftar and prayer reminders.'**
+  String get androidAppBody;
+
+  /// No description provided for @homeScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your home screen'**
+  String get homeScreenTitle;
+
+  /// No description provided for @homeScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens like an app and keeps your records safe.'**
+  String get homeScreenBody;
+
+  /// No description provided for @installGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'To use Deen Sathi like an app on an iPhone or iPad, do this once.'**
+  String get installGuideIntro;
+
+  /// No description provided for @installGuideShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the browser\'s Share button (a square with an arrow pointing up). If you don\'t see it, open the ••• menu first.'**
+  String get installGuideShare;
+
+  /// No description provided for @installGuideAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down and choose \"Add to Home Screen\".'**
+  String get installGuideAdd;
+
+  /// No description provided for @installGuideConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Add\".'**
+  String get installGuideConfirm;
+
+  /// No description provided for @installGuideOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'From now on, open it with the new icon on your home screen.'**
+  String get installGuideOpen;
+
+  /// No description provided for @installGuideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The first time you open the new icon, choose your language and district again. Ticks and bookmarks made in the browser don\'t move there, so it\'s best to add it early. The web version has no reminders.'**
+  String get installGuideNote;
 }
 
 class _AppLocalizationsDelegate

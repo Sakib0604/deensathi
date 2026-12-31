@@ -11,6 +11,7 @@ import 'package:deensathi/features/home/presentation/widgets/announcement_card.d
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_layout.dart';
+import 'package:deensathi/features/home/presentation/widgets/install_hint_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/last_nights_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/prayer_list_card.dart';
 import 'package:deensathi/features/khatm/presentation/widgets/khatm_home_card.dart';
@@ -84,6 +85,7 @@ class HomeScreen extends ConsumerWidget {
     final gap = SizedBox(height: compact ? AppSpacing.sm : AppSpacing.md);
     return [
       const AnnouncementCard(),
+      const InstallHintCard(),
       _LastNights(data: data),
       gap,
       _TodaysPrayers(data: data),
@@ -95,6 +97,7 @@ class HomeScreen extends ConsumerWidget {
   List<Widget> _wide(HomeData data) => [
     HomeHeader(data: data),
     const AnnouncementCard(),
+    const InstallHintCard(),
     const SizedBox(height: AppSpacing.md),
     Row(
       crossAxisAlignment: CrossAxisAlignment.start,

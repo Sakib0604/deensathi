@@ -1,8 +1,13 @@
+import 'dart:io';
+
 import 'package:deensathi/app/router/app_router.dart';
 import 'package:deensathi/app/router/route_paths.dart';
+import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
+import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_entities.dart';
 import 'package:deensathi/features/quran/domain/entities/quran_prefs.dart';
+import 'package:deensathi/features/quran/domain/repositories/quran_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +40,7 @@ Future<InMemoryQuranPrefsRepository> _open(
   String location, {
   String language = 'bn',
   QuranPrefs prefs = const QuranPrefs(),
+  QuranRepository? repository,
 }) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
@@ -45,7 +51,10 @@ Future<InMemoryQuranPrefsRepository> _open(
   );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [...overrides!, ...quranOverrides(quranPrefs)],
+      overrides: [
+        ...overrides!,
+        ...quranOverrides(quranPrefs, repository: repository),
+      ],
       child: _App(Locale(language)),
     ),
   );
@@ -57,6 +66,28 @@ Future<InMemoryQuranPrefsRepository> _open(
 }
 
 void main() {
+  testWidgets('web, offline: a surah not kept yet says so and can be retried', (
+    tester,
+  ) async {
+    var isOnline = false;
+    await _open(
+      tester,
+      '/quran/112',
+      repository: AssetQuranRepository(
+        loadString: (path) async => isOnline || path.endsWith('index.json')
+            ? File(path).readAsStringSync()
+            : throw Exception('offline'),
+        unreadable: FailureType.noInternet,
+      ),
+    );
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.textContaining('ইন্টারনেট সংযোগ নেই'), findsOneWidget);
+    isOnline = true;
+    await tester.tap(find.text('আবার চেষ্টা করুন'));
+    await _settle(tester);
+    expect(find.text('আল-ইখলাস'), findsWidgets);
+  });
+
   testWidgets('list: search, para tab, empty bookmarks', (tester) async {
     await _open(tester, RoutePaths.quran);
     expect(find.text('আল-ফাতিহা'), findsOneWidget);

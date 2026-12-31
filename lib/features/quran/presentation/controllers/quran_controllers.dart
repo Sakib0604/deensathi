@@ -8,6 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final quranIndexProvider = FutureProvider<QuranIndex>(
   (ref) async =>
       (await ref.watch(quranRepositoryProvider).index()).getOrThrow(),
+  // Here and below: show the error and its button instead of trying again
+  // behind an endless spinner.
+  retry: (_, _) => null,
 );
 
 /// Last read, bookmarks, translation choice and text size.
@@ -57,7 +60,7 @@ final activeTranslationProvider = FutureProvider<TranslationInfo>((ref) async {
     {for (final t in index.translations) t.key: t.language},
   );
   return index.translation(key)!;
-});
+}, retry: (_, _) => null);
 
 /// One surah with the active translation. Freed when the reader closes.
 final surahTextProvider = FutureProvider.autoDispose.family<SurahText, int>((
@@ -69,7 +72,7 @@ final surahTextProvider = FutureProvider.autoDispose.family<SurahText, int>((
       .watch(quranRepositoryProvider)
       .surah(id, translationKey: translation.key);
   return result.getOrThrow();
-});
+}, retry: (_, _) => null);
 
 /// Where a mushaf page begins; Al-Fatiha if the data can't be read, so a
 /// link always opens the reader (which shows its own error).
@@ -88,7 +91,7 @@ final footnotesProvider = FutureProvider.autoDispose
           .watch(quranRepositoryProvider)
           .footnotes(args.surah, args.key);
       return result.getOrThrow();
-    });
+    }, retry: (_, _) => null);
 
 enum QuranListTab { surah, para, bookmarks }
 

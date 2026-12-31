@@ -4,6 +4,7 @@ import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/config/remote_config_source.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/features/home/data/home_providers.dart';
+import 'package:deensathi/features/home/domain/repositories/closed_cards_repository.dart';
 import 'package:deensathi/features/home/presentation/controllers/announcement_controller.dart';
 import 'package:deensathi/features/home/presentation/widgets/announcement_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
@@ -132,7 +133,9 @@ void main() {
       await _settle(tester);
       expect(find.text('ঈদ মোবারক'), findsNothing);
       // Another message shows again.
-      await container.read(closedAnnouncementRepositoryProvider).save('old');
+      await container
+          .read(closedCardsRepositoryProvider)
+          .save(HomeCard.announcement, 'old');
       container.invalidate(announcementProvider);
       await _settle(tester);
       expect(find.text('ঈদ মোবারক'), findsOneWidget);

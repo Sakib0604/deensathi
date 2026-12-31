@@ -1,5 +1,7 @@
+import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/features/quran/data/repositories/asset_quran_repository.dart';
 import 'package:deensathi/features/quran/domain/repositories/quran_repository.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final quranRepositoryProvider = Provider<QuranRepository>(
   (ref) => AssetQuranRepository(
     loadString: (path) => rootBundle.loadString(path, cache: false),
+    // On the web a surah may still have to come from the server.
+    unreadable: kIsWeb ? FailureType.noInternet : FailureType.unknown,
   ),
 );
 

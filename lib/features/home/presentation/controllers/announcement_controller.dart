@@ -2,6 +2,7 @@ import 'package:deensathi/core/calendar/calendar_providers.dart';
 import 'package:deensathi/core/config/app_flags.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/features/home/data/home_providers.dart';
+import 'package:deensathi/features/home/domain/repositories/closed_cards_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The announcement to show on Home now, or null: none, over, or closed.
@@ -14,8 +15,8 @@ class AnnouncementController extends Notifier<Announcement?> {
     if (announcement == null) return null;
     if (!announcement.isShownOn(ref.watch(todayProvider))) return null;
     final closed = ref
-        .watch(closedAnnouncementRepositoryProvider)
-        .read()
+        .watch(closedCardsRepositoryProvider)
+        .read(HomeCard.announcement)
         .fold(onOk: (id) => id, onErr: (_) => null);
     return closed == announcement.id ? null : announcement;
   }
@@ -25,7 +26,9 @@ class AnnouncementController extends Notifier<Announcement?> {
     final id = state?.id;
     if (id == null) return;
     state = null;
-    await ref.read(closedAnnouncementRepositoryProvider).save(id);
+    await ref
+        .read(closedCardsRepositoryProvider)
+        .save(HomeCard.announcement, id);
   }
 }
 

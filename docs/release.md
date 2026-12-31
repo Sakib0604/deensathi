@@ -1,4 +1,4 @@
-# Releasing the Android app
+# Releasing the Android app and the web app
 
 The parts marked **once** are done a single time.
 
@@ -69,3 +69,26 @@ the proof already; **don't press Enforce yet**.
 3. Watch App Check › APIs for a week or two. Enforce Firestore only when almost
    all requests are verified **and** the web app and the admin panel use App
    Check too: they don't yet, and enforcing would lock them out.
+
+## Web app
+
+```bash
+tool/release/build_web.sh staging
+```
+
+makes `build/web-app-staging/` (`prod` likewise). Upload the whole folder to a
+static host; nothing is uploaded by the script. What the host has to do:
+
+- Serve it at the top of its own address. In a subfolder, give the folder as
+  the second argument: `build_web.sh prod /deensathi/`.
+- Answer unknown addresses such as `/quran/2` with the app. `404.html` does
+  that on GitHub Pages. Cloudflare Pages does it by itself, but only without
+  that file: delete `404.html` there.
+- Leave the files as they are. A host that changes them (added statistics,
+  "optimised" scripts) breaks the checksums and with them offline use.
+
+In Firebase, add the address under Authentication › Settings › Authorised
+domains, or Google sign-in won't work there.
+
+Try a build in a normal browser window: load it, wait ten seconds, switch the
+network off and open it again.

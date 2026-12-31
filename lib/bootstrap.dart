@@ -15,7 +15,7 @@ import 'package:deensathi/core/theme/font_licenses.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/data/repositories/prefs_hidden_members_repository.dart';
 import 'package:deensathi/features/home/data/home_providers.dart';
-import 'package:deensathi/features/home/data/repositories/prefs_closed_announcement_repository.dart';
+import 'package:deensathi/features/home/data/repositories/prefs_closed_cards_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
 import 'package:deensathi/features/khatm/data/repositories/prefs_khatm_repository.dart';
 import 'package:deensathi/features/prayer_times/data/prayer_times_providers.dart';
@@ -61,7 +61,7 @@ Future<void> bootstrap({
         ...PrefsTrackerRepository.keys,
         ...PrefsTasbihRepository.keys,
         ...PrefsHiddenMembersRepository.keys,
-        ...PrefsClosedAnnouncementRepository.keys,
+        ...PrefsClosedCardsRepository.keys,
       },
     ),
   );
@@ -112,8 +112,8 @@ Future<void> bootstrap({
         hiddenMembersRepositoryProvider.overrideWithValue(
           PrefsHiddenMembersRepository(prefs),
         ),
-        closedAnnouncementRepositoryProvider.overrideWithValue(
-          PrefsClosedAnnouncementRepository(prefs),
+        closedCardsRepositoryProvider.overrideWithValue(
+          PrefsClosedCardsRepository(prefs),
         ),
         remoteConfigSourceProvider.overrideWithValue(remoteConfig),
       ],
