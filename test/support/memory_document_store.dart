@@ -44,6 +44,9 @@ class MemoryDocumentStore implements DocumentStore {
   /// Thrown by the next commit, once.
   AppFailure? nextFailure;
 
+  /// Thrown by the next read, once.
+  AppFailure? nextReadFailure;
+
   /// Commits wait for this when set.
   Completer<void>? gate;
   int commits = 0;
@@ -62,7 +65,13 @@ class MemoryDocumentStore implements DocumentStore {
   }
 
   @override
-  Future<Map<String, Object?>?> get(String path) async => _read(path);
+  Future<Map<String, Object?>?> get(String path) async {
+    if (nextReadFailure case final failure?) {
+      nextReadFailure = null;
+      throw failure;
+    }
+    return _read(path);
+  }
 
   @override
   Future<List<StoredDoc>> list(

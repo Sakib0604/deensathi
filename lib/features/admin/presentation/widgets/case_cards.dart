@@ -11,11 +11,16 @@ import 'package:deensathi/features/admin/presentation/widgets/moderation_actions
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The reported person, with reset and block. Null when deleted.
+/// One person, with reset and block. Null when deleted.
 class PersonCard extends ConsumerWidget {
-  const PersonCard({super.key, required this.user});
+  const PersonCard({
+    super.key,
+    required this.user,
+    this.label = AdminText.personTitle,
+  });
 
   final ModeratedUser? user;
+  final String label;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,7 +30,7 @@ class PersonCard extends ConsumerWidget {
     }
     final actions = ModerationActions(context, ref);
     return _CaseCard(
-      label: AdminText.personTitle,
+      label: label,
       name: user.name,
       detail: AdminText.inGroups(user.groupIds.length),
       badge: user.isBlocked ? AdminText.isBlocked : null,
@@ -53,11 +58,17 @@ class PersonCard extends ConsumerWidget {
   }
 }
 
-/// The group a report came from, with its members. Null when deleted.
+/// One group, with its members. Null when deleted.
 class GroupCard extends ConsumerWidget {
-  const GroupCard({super.key, required this.group, this.reportedUid});
+  const GroupCard({
+    super.key,
+    required this.group,
+    required this.onOpenMember,
+    this.reportedUid,
+  });
 
   final ModeratedGroup? group;
+  final void Function(String uid) onOpenMember;
   final String? reportedUid;
 
   @override
@@ -86,21 +97,29 @@ class GroupCard extends ConsumerWidget {
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.xs,
         children: [
           const AppText.label(
             AdminText.membersTitle,
             color: AppColors.inkMuted,
           ),
           for (final MapEntry(key: uid, value: name) in group.members.entries)
-            Row(
-              spacing: AppSpacing.xs,
-              children: [
-                Flexible(child: AppText(name)),
-                if (uid == group.ownerUid) const AdminBadge(AdminText.owner),
-                if (uid == reportedUid)
-                  const AdminBadge(AdminText.reported, isWarning: true),
-              ],
+            InkWell(
+              onTap: () => onOpenMember(uid),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppSpacing.minTouchTarget,
+                ),
+                child: Row(
+                  spacing: AppSpacing.xs,
+                  children: [
+                    Flexible(child: AppText(name)),
+                    if (uid == group.ownerUid)
+                      const AdminBadge(AdminText.owner),
+                    if (uid == reportedUid)
+                      const AdminBadge(AdminText.reported, isWarning: true),
+                  ],
+                ),
+              ),
             ),
         ],
       ),

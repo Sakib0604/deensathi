@@ -12,7 +12,7 @@ import 'package:deensathi/features/admin/presentation/controllers/staff_controll
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Shows [builder] to people whose role can moderate, and what to do to
+/// Shows [builder] to people with a role, and what to do to
 /// everyone else. The database rules are the real lock; this explains it.
 class StaffGate extends ConsumerWidget {
   const StaffGate({super.key, required this.builder});
@@ -24,7 +24,7 @@ class StaffGate extends ConsumerWidget {
     void signOut() => ref.read(staffAuthRepositoryProvider).signOut();
     void check() => ref.invalidate(staffProvider);
     final value = ref.watch(staffProvider);
-    if (value.value case final staff? when staff.role?.canModerate ?? false) {
+    if (value.value case final staff? when staff.role != null) {
       return builder(staff);
     }
     return Scaffold(
@@ -39,16 +39,9 @@ class StaffGate extends ConsumerWidget {
               action: AdminText.signIn,
               onAction: () => _signIn(context, ref),
             ),
-            Staff(role: null) => _Notice(
+            _ => _Notice(
               title: AdminText.noRoleTitle,
               body: AdminText.noRoleBody(staff.label),
-              action: AdminText.checkAgain,
-              onAction: check,
-              onSignOut: signOut,
-            ),
-            _ => _Notice(
-              title: AdminText.nothingYetTitle,
-              body: AdminText.nothingYetBody,
               action: AdminText.checkAgain,
               onAction: check,
               onSignOut: signOut,

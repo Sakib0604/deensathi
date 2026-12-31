@@ -1,3 +1,5 @@
+import 'package:deensathi/features/admin/domain/entities/subject.dart';
+
 /// Everything the panel and the publishing job write down.
 enum AuditAction {
   resetUserName,
@@ -11,9 +13,19 @@ enum AuditAction {
   withdrawSwitches,
   onlineOff,
   onlineOn,
+  draftPrayerTimes,
+  withdrawPrayerTimes,
+  approvePrayerTimes,
+  rejectPrayerTimes,
+  queueMessage,
+  withdrawMessage,
 
-  /// Written by the job (`jobs/`), never by the panel.
+  // Written by the jobs (`jobs/`), never by the panel.
   publishSwitches,
+  publishPrayerTimes,
+  sendMessage;
+
+  bool get isFromJob => index >= publishSwitches.index;
 }
 
 /// One line of the audit log.
@@ -35,4 +47,13 @@ class AuditEntry {
 
   /// What the job changed.
   final String? detail;
+
+  /// The page about what was changed, if it can still exist.
+  Subject? get subject => switch (action) {
+    AuditAction.resetUserName ||
+    AuditAction.blockUser ||
+    AuditAction.unblockUser => PersonSubject(targetId),
+    AuditAction.resetGroupName => GroupSubject(targetId),
+    _ => null,
+  };
 }

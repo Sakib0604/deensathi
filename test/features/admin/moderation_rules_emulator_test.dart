@@ -7,6 +7,7 @@ import 'package:deensathi/features/admin/domain/entities/audit_entry.dart';
 import 'package:deensathi/features/admin/domain/entities/feature_switch.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
 import 'package:deensathi/features/admin/domain/entities/staff.dart';
+import 'package:deensathi/features/admin/domain/entities/subject.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/emulator_document_store.dart';
@@ -100,6 +101,26 @@ void main() {
       (await mod.deleteGroup(_mod, 'g1')).getOrThrow();
       expect((await mod.group('g1')).getOrThrow(), isNull);
       expect((await mod.user('bela')).getOrThrow()!.isBlocked, isFalse);
+    });
+
+    test('find by invite or id, not for reviewers', () async {
+      Future<Result<Subject?>> find(Staff s, String text) =>
+          _as(s).find(LookupInput.parse(text)!);
+      expect(
+        (await find(_mod, 'https://x.y/join/${'A' * 22}')).getOrThrow(),
+        const GroupSubject('g1'),
+      );
+      expect((await find(_mod, 'B' * 22)).getOrThrow(), isNull);
+      expect(
+        (await find(_mod, 'bela')).getOrThrow(),
+        const PersonSubject('bela'),
+      );
+      expect((await find(_mod, 'g1')).getOrThrow(), const GroupSubject('g1'));
+      expect((await find(_mod, 'nobody')).getOrThrow(), isNull);
+      const reviewer = Staff(uid: 'r', label: 'r', role: StaffRole.reviewer);
+      for (final text in ['A' * 22, 'bela']) {
+        expect(await find(reviewer, text), isA<Err<Subject?>>());
+      }
     });
 
     test('switches: queue, withdraw, and stop everything', () async {

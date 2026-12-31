@@ -1,3 +1,4 @@
+import 'package:deensathi/core/calendar/hijri_calendar.dart';
 import 'package:deensathi/core/calendar/hijri_date.dart';
 import 'package:deensathi/core/calendar/ramadan_period.dart';
 import 'package:deensathi/core/config/feature_flags.dart';
@@ -15,30 +16,22 @@ final todayProvider = Provider<DateTime>((ref) {
   );
 });
 
-/// Day shift from the tabular Hijri calendar to Bangladesh's sighting
-/// (Remote Config `hijri_offset_bd`, default −1; see HijriDate).
-final hijriDayOffsetProvider = Provider<int>(
-  (ref) => ref.watch(featureFlagsProvider.select((f) => f.hijriOffsetBd)),
-);
+/// Bangladesh's calendar: `hijri_offset_bd` (default −1; see HijriDate) and
+/// the announced `ramadan_start_bd` from Remote Config.
+final hijriCalendarProvider = Provider<HijriCalendar>((ref) {
+  final (offset, start) = ref.watch(
+    featureFlagsProvider.select((f) => (f.hijriOffsetBd, f.ramadanStartBd)),
+  );
+  return HijriCalendar(dayOffset: offset, announcedStart: start);
+});
 
 final todayHijriProvider = Provider<HijriDate>(
-  (ref) => HijriDate.fromGregorian(
-    ref.watch(todayProvider),
-    dayOffset: ref.watch(hijriDayOffsetProvider),
-  ),
+  (ref) => ref.watch(hijriCalendarProvider).dateOf(ref.watch(todayProvider)),
 );
 
 /// The Ramadan the timetable shows: this one, or the next once it is over.
-/// An announced start (Remote Config `ramadan_start_bd`) replaces the
-/// calculated one only when it is within [maxStartShiftDays] of it, so a typo
-/// can't move Ramadan by weeks.
-final ramadanPeriodProvider = Provider<RamadanPeriod>((ref) {
-  final calculated = RamadanPeriod.currentOrNext(
-    ref.watch(todayProvider),
-    dayOffset: ref.watch(hijriDayOffsetProvider),
-  );
-  final announced = ref.watch(
-    featureFlagsProvider.select((f) => f.ramadanStartBd),
-  );
-  return calculated.withAnnouncedStart(announced);
-});
+final ramadanPeriodProvider = Provider<RamadanPeriod>(
+  (ref) => ref
+      .watch(hijriCalendarProvider)
+      .currentOrNextRamadan(ref.watch(todayProvider)),
+);

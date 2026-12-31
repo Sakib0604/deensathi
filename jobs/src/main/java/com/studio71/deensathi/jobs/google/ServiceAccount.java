@@ -18,7 +18,8 @@ import tools.jackson.databind.json.JsonMapper;
 public record ServiceAccount(String projectId, String email, PrivateKey key, JsonMapper json) {
     private static final String TOKEN_URL = "https://oauth2.googleapis.com/token";
     private static final String SCOPES = "https://www.googleapis.com/auth/datastore"
-            + " https://www.googleapis.com/auth/firebase.remoteconfig";
+            + " https://www.googleapis.com/auth/firebase.remoteconfig"
+            + " https://www.googleapis.com/auth/firebase.messaging";
 
     public static ServiceAccount parse(String text, JsonMapper json) {
         try {

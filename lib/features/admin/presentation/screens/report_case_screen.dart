@@ -7,6 +7,7 @@ import 'package:deensathi/core/widgets/app_page.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/async_value_view.dart';
 import 'package:deensathi/features/admin/domain/entities/moderation.dart';
+import 'package:deensathi/features/admin/domain/entities/subject.dart';
 import 'package:deensathi/features/admin/presentation/admin_text.dart';
 import 'package:deensathi/features/admin/presentation/controllers/moderation_controllers.dart';
 import 'package:deensathi/features/admin/presentation/widgets/case_cards.dart';
@@ -16,9 +17,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// One reported person or group: what was said, who it is, what to do.
 class ReportCaseScreen extends ConsumerWidget {
-  const ReportCaseScreen({super.key, required this.target});
+  const ReportCaseScreen({
+    super.key,
+    required this.target,
+    required this.onOpen,
+  });
 
   final ReportTarget target;
+  final void Function(Subject) onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -70,7 +76,11 @@ class ReportCaseScreen extends ConsumerWidget {
         AsyncValueView(
           value: ref.watch(moderatedGroupProvider(target.groupId)),
           onRetry: () => ref.invalidate(moderatedGroupProvider(target.groupId)),
-          data: (group) => GroupCard(group: group, reportedUid: memberUid),
+          data: (group) => GroupCard(
+            group: group,
+            reportedUid: memberUid,
+            onOpenMember: (uid) => onOpen(PersonSubject(uid)),
+          ),
         ),
       ],
     );

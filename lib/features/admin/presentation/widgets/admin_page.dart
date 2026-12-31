@@ -7,11 +7,13 @@ import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/async_value_view.dart';
 import 'package:deensathi/features/admin/data/admin_providers.dart';
 import 'package:deensathi/features/admin/presentation/admin_text.dart';
+import 'package:deensathi/features/admin/presentation/controllers/staff_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// A main page of the panel: a title, "Refresh" and "Sign out" over a
-/// scrolling column, with optional buttons that stay at the bottom.
+/// A main page of the panel: a title, "Refresh", "Sign out" and whose account
+/// it is over a scrolling column, with optional buttons that stay at the
+/// bottom.
 class AdminPage extends ConsumerWidget {
   const AdminPage({
     super.key,
@@ -60,6 +62,7 @@ class AdminPage extends ConsumerWidget {
                         ),
                       ],
                     ),
+                    const _SignedInAs(),
                     const SizedBox(height: AppSpacing.md),
                     ...children,
                   ],
@@ -79,6 +82,22 @@ class AdminPage extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Whose account this is and what it may do: helpers often have several.
+class _SignedInAs extends ConsumerWidget {
+  const _SignedInAs();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final staff = ref.watch(staffProvider).value;
+    final role = staff?.role;
+    if (staff == null || role == null) return const SizedBox.shrink();
+    return AppText.caption(
+      AdminText.signedInAs(staff.label, role),
+      color: AppColors.inkMuted,
     );
   }
 }

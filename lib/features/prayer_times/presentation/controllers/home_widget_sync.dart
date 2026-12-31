@@ -38,7 +38,7 @@ final homeWidgetPayloadProvider = FutureProvider<String?>((ref) async {
 
   final repo = ref.watch(prayerTimesRepositoryProvider);
   final period = ref.watch(ramadanPeriodProvider);
-  final hijriOffset = ref.watch(hijriDayOffsetProvider);
+  final calendar = ref.watch(hijriCalendarProvider);
   final today = ref.watch(todayProvider);
   final bangla = language == 'bn';
   final place = ref.watch(selectedDistrictProvider)?.name(bangla: bangla) ?? '';
@@ -64,22 +64,10 @@ final homeWidgetPayloadProvider = FutureProvider<String?>((ref) async {
     'message': l10n.widgetOpenApp,
     'prayers': [for (final p in WidgetTimeline.prayers) p.label(l10n)],
     'steps': [
-      for (final step in steps)
-        text.step(step, _hijri(step.day.date, period.dayNumberOf, hijriOffset)),
+      for (final step in steps) text.step(step, calendar.dateOf(step.day.date)),
     ],
   });
 });
-
-/// In Ramadan the date follows the (possibly announced) start, as on Home.
-HijriDate _hijri(
-  DateTime date,
-  int? Function(DateTime) ramadanDayOf,
-  int offset,
-) {
-  final hijri = HijriDate.fromGregorian(date, dayOffset: offset);
-  final day = ramadanDayOf(date);
-  return day == null ? hijri : HijriDate(hijri.year, HijriDate.ramadan, day);
-}
 
 /// Keeps the home-screen widgets equal to [homeWidgetPayloadProvider].
 /// Started once from the app root.
