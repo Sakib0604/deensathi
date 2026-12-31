@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -7,6 +9,15 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The Play upload key stays outside the repository: docs/release.md.
+val uploadKeyFile = File(
+    System.getenv("DEENSATHI_UPLOAD_KEY")
+        ?: "${System.getProperty("user.home")}/keys/deensathi-upload.properties",
+)
+val uploadKey = Properties().apply {
+    if (uploadKeyFile.exists()) uploadKeyFile.inputStream().use { load(it) }
 }
 
 android {
@@ -31,6 +42,16 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("upload") {
+            storeFile = uploadKey.getProperty("storeFile")?.let { uploadKeyFile.resolveSibling(it) }
+            storePassword = uploadKey.getProperty("storePassword")
+            keyAlias = uploadKey.getProperty("keyAlias")
+            keyPassword = uploadKey.getProperty("keyPassword") ?: storePassword
+        }
+    }
+
+    // The flavor's key signs release builds; debug builds always use the debug key.
     flavorDimensions += "env"
     productFlavors {
         create("staging") {
@@ -39,20 +60,24 @@ android {
             resValue("string", "app_name", "দ্বীন সাথী (staging)")
             // Invite links; the hosts in AppUrls.
             manifestPlaceholders["inviteHost"] = "deen-sathi-staging.web.app"
+            signingConfig = signingConfigs.getByName("debug")
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "দ্বীন সাথী")
             manifestPlaceholders["inviteHost"] = "deen-sathi-35833.web.app"
+            signingConfig = signingConfigs.getByName("upload")
         }
     }
+}
 
-    buildTypes {
-        release {
-            // TODO(week3): release signing config from CI secrets (Play App Signing).
-            // Debug keys for now so `flutter run --release` works locally.
-            signingConfig = signingConfigs.getByName("debug")
-        }
+// Say what is missing at once, not somewhere inside the signing step.
+gradle.taskGraph.whenReady {
+    val releasesProd = allTasks.any {
+        it.project == project && it.name in setOf("packageProdRelease", "packageProdReleaseBundle")
+    }
+    if (releasesProd && uploadKey.getProperty("storeFile") == null) {
+        throw GradleException("No upload key: $uploadKeyFile is missing. See docs/release.md.")
     }
 }
 

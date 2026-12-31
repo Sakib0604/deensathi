@@ -6,10 +6,12 @@ import 'package:deensathi/core/config/firebase_remote_config_source.dart';
 import 'package:deensathi/core/location/asset_district_repository.dart';
 import 'package:deensathi/core/location/district.dart';
 import 'package:deensathi/core/location/location_providers.dart';
+import 'package:deensathi/core/platform/app_check/app_check.dart';
 import 'package:deensathi/core/platform/crash/crash_reporter.dart';
 import 'package:deensathi/core/platform/crash/crash_reporting.dart';
 import 'package:deensathi/core/settings/prefs_settings_repository.dart';
 import 'package:deensathi/core/settings/settings_providers.dart';
+import 'package:deensathi/core/theme/font_licenses.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/data/repositories/prefs_hidden_members_repository.dart';
 import 'package:deensathi/features/khatm/data/khatm_providers.dart';
@@ -41,6 +43,8 @@ Future<void> bootstrap({
   await Firebase.initializeApp(options: firebaseOptions);
   final crashReporter = platformCrashReporter();
   installCrashHandlers(crashReporter);
+  registerFontLicenses();
+  await startAppCheck();
 
   // Small local data the first frame needs: saved settings (language,
   // district, onboarding done) and the bundled district list.

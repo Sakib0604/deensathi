@@ -203,7 +203,7 @@ builds only visible ayahs outward from the opening ayah, saves the top ayah
 as last read when scrolling stops, toggles translation, changes text size,
 switches between the three translations, and opens footnotes on demand
 (`<b>` rendered as bold, text otherwise untouched). Reading prefs live in
-shared_preferences. The Arabic uses the system font until Amiri is bundled.
+shared_preferences. 
 
 Khatm planner (`/khatm`, card on Home, switch `feature_khatm_planner`): one
 khatm per Ramadan; today's target = ceil(pages left ÷ days left), so missed or
@@ -469,9 +469,21 @@ the flavor's `firebase_options_<flavor>.dart`; Android reads
 Crashlytics and FCM are in use. To regenerate, run `flutterfire configure`
 with the project IDs from section 1.
 
-Not set up yet: the bundled fonts (Hind Siliguri, Amiri — files go in
-`assets/fonts/`, then declare them in `pubspec.yaml`; until then the system
-font is used).
+Fonts: Hind Siliguri (400, 600, 700) and Amiri are bundled (OFL, licences in
+`assets/fonts/`, shown on the licence page). Amiri also draws the Arabic that
+translations quote. `fonts_test.dart` checks that every bundled text can be
+drawn.
+
+Android releases (`docs/release.md`): `tool/release/build_android.sh
+prod|staging` builds obfuscated and keeps the symbols in `build/symbols/`. Prod
+is signed with the upload key in `~/keys/deensathi-upload.properties` (or
+`DEENSATHI_UPLOAD_KEY`) and stops without it; staging uses the debug key. Not
+done: a release from CI, API key restrictions.
+
+App Check (`core/platform/app_check/`): the Android app sends its proof (Play
+Integrity in release builds, a debug token otherwise); nothing is registered or
+enforced in Firebase yet. The web app and the admin panel don't use it, so
+enforcing it for Firestore would lock them out.
 
 ### Branches
 
@@ -950,3 +962,6 @@ moderation for Group Khatm.
 | 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |
 | 2026-12-31 | google_sign_in approved; only its Android part (`google_sign_in_android` 7.2.11, last for Flutter 3.38.6) is used, because the full package loads Google's script for every web visitor |
 | 2026-12-31 | Tracker sync: this phone's own changes win, tick by tick; switching it off deletes the online copy for all phones; an account that only syncs needs no name |
+| 2026-12-31 | firebase_app_check 0.5.1 pinned (last for Flutter 3.38.6); Android first, monitor only; the web needs a reCAPTCHA key and Google's script, decided separately |
+| 2026-12-31 | The Play upload key stays on the owner's computer, outside the repository; releases are built there with a script, not in CI |
+| 2026-12-31 | Bundled fonts: only the weights the type scale uses (about 1.2 MB) |

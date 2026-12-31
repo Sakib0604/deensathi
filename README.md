@@ -33,29 +33,9 @@ plugin registrant is stale: run `flutter clean` (or delete
 `main` (releases) ← `dev` (integration) ← `feat/…`, `fix/…`, `chore/…`.
 Open pull requests into `dev`.
 
-## Still to set up
+## Release
 
-1. **Fonts.** Download Hind Siliguri (Regular, Medium, SemiBold, Bold) and
-   Amiri (Regular, Bold) from Google Fonts into `assets/fonts/`, then declare
-   them under `flutter:` in `pubspec.yaml`:
-
-   ```yaml
-   fonts:
-     - family: HindSiliguri
-       fonts:
-         - asset: assets/fonts/HindSiliguri-Regular.ttf
-         - asset: assets/fonts/HindSiliguri-Medium.ttf
-           weight: 500
-         - asset: assets/fonts/HindSiliguri-SemiBold.ttf
-           weight: 600
-         - asset: assets/fonts/HindSiliguri-Bold.ttf
-           weight: 700
-     - family: Amiri
-       fonts:
-         - asset: assets/fonts/Amiri-Regular.ttf
-         - asset: assets/fonts/Amiri-Bold.ttf
-           weight: 700
-   ```
+[docs/release.md](docs/release.md): upload key, build, Google Play, App Check.
 
 ## Firebase
 

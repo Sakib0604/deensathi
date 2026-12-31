@@ -27,6 +27,7 @@ abstract final class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       fontFamily: AppFonts.bangla,
+      fontFamilyFallback: AppFonts.fallback,
       dividerColor: AppColors.divider,
       textTheme: const TextTheme(
         displaySmall: AppTextStyles.countdown,
