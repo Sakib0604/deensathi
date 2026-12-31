@@ -443,10 +443,10 @@ Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 jobs run from a computer: switches, Group Khatm, reports and blocking, prayer
 times with a second person's approval, messages to one phone (OnePlus, Android
 11) with the app open and closed, and Google sign-in and tracker sync both ways
-between that phone and Chrome. Not tried yet: switching sync off or deleting an
-account that syncs, the workflows on GitHub (no key there), Hosting and invite
-links that open the app, and other phones. Prod has no database, sign-in or
-rules yet.
+between that phone and Chrome, then switched off (the online copy was deleted).
+Not tried yet: deleting an account that syncs (try it before switching sync on
+in prod), the workflows on GitHub (no key there), Hosting and invite links that
+open the app, and other phones. Prod has no database, sign-in or rules yet.
 
 Still to do before switching Group Khatm on in prod: a contact address on the
 web pages, deploy Hosting, set up prod like staging. How writes work: create,
