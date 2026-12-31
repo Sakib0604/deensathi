@@ -7,5 +7,7 @@
   "feature_last10_nights": ["android", "web"],
   "feature_widget": ["android"],
   "feature_group_khatm": ["android", "web"],
+  "feature_google_sign_in": ["android", "web"],
+  "feature_tracker_sync": ["android", "web"],
   "banner_get_android_app": ["web"]
 }

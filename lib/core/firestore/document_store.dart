@@ -21,6 +21,14 @@ class DocUpdate extends DocWrite {
   final Map<String, Object?> changes;
 }
 
+/// Like [DocUpdate], but creates the document if there is none. For data two
+/// phones may write at the same moment: neither can wipe the other's fields.
+class DocMerge extends DocWrite {
+  const DocMerge(super.path, this.changes);
+
+  final Map<String, Object?> changes;
+}
+
 class DocDelete extends DocWrite {
   const DocDelete(super.path);
 }

@@ -8,6 +8,7 @@ import 'package:deensathi/core/settings/settings_providers.dart';
 import 'package:deensathi/core/theme/app_theme.dart';
 import 'package:deensathi/features/prayer_times/presentation/controllers/home_widget_sync.dart';
 import 'package:deensathi/features/prayer_times/presentation/controllers/reminder_scheduler.dart';
+import 'package:deensathi/features/tracker/presentation/controllers/tracker_sync_runner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,6 +25,8 @@ class DeenSathiApp extends ConsumerWidget {
     // Push topics, messages while the app is open, and taps (Android only).
     ref.watch(pushSyncProvider);
     ref.watch(pushOpenerProvider);
+    // Only for people who switched tracker sync on.
+    ref.watch(trackerSyncRunnerProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,

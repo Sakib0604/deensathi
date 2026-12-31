@@ -147,7 +147,7 @@ class EmulatorDocumentStore implements DocumentStore {
     if (w is DocDelete) return {'delete': name};
     final (data, isUpdate) = switch (w) {
       DocCreate(:final data) => (data, false),
-      DocUpdate(:final changes) => (changes, true),
+      DocUpdate(:final changes) || DocMerge(:final changes) => (changes, true),
       DocDelete() => throw StateError('handled above'),
     };
     final plain = <String, Object?>{};
@@ -198,7 +198,7 @@ class EmulatorDocumentStore implements DocumentStore {
     return {
       'update': {'name': name, 'fields': _encodeFields(plain)},
       if (isUpdate) 'updateMask': {'fieldPaths': mask},
-      if (isUpdate) 'currentDocument': {'exists': true},
+      if (w is DocUpdate) 'currentDocument': {'exists': true},
       'updateTransforms': transforms,
     };
   }

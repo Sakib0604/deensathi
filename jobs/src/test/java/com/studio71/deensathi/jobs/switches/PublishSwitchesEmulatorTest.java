@@ -67,16 +67,20 @@ class PublishSwitchesEmulatorTest {
         assertThat(remote.checks).isEqualTo(1);
         assertThat(field("admin/switches", "state")).isEqualTo("published");
         assertThat(firestore.get("config/flags").orElseThrow().data())
-                .isEqualTo(Map.of("feature_group_khatm", true, "emergency_online_off", false));
+                .isEqualTo(Map.of(
+                        "feature_group_khatm", true, "feature_tracker_sync", true, "emergency_online_off", false));
         assertThat(field("admin/switchesLive", "previous")).isNull();
 
         job.run(false);
         assertThat(remote.version).isEqualTo(2);
 
         var first = field("admin/switchesLive", "values");
-        queue(SwitchTemplateTest.values(Map.of("feature_group_khatm android", 0, "feature_group_khatm web", 0)));
+        queue(SwitchTemplateTest.values(Map.of(
+                "feature_group_khatm android", 0, "feature_group_khatm web", 0,
+                "feature_tracker_sync android", 0, "feature_tracker_sync web", 0)));
         job.run(false);
         assertThat(field("config/flags", "feature_group_khatm")).isEqualTo(false);
+        assertThat(field("config/flags", "feature_tracker_sync")).isEqualTo(false);
         assertThat(field("admin/switchesLive", "previous")).isEqualTo(first);
     }
 

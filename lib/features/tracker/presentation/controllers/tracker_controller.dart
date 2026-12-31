@@ -2,6 +2,7 @@ import 'package:deensathi/core/calendar/calendar_providers.dart';
 import 'package:deensathi/core/calendar/ramadan_period.dart';
 import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:deensathi/features/tracker/domain/entities/tracker_log.dart';
+import 'package:deensathi/features/tracker/presentation/controllers/tracker_sync_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TrackerState {
@@ -72,15 +73,26 @@ class TrackerController extends Notifier<TrackerState> {
   Future<void> toggle(TrackerItem item) async {
     final day = state.selectedDay;
     if (day == null) return;
-    final log = state.log.toggled(state.period.dateOfDay(day), item);
+    final date = state.period.dateOfDay(day);
+    final log = state.log.toggled(date, item);
     state = TrackerState(
       period: state.period,
       log: log,
       today: state.today,
       selectedDay: day,
     );
-    await ref.read(trackerRepositoryProvider).saveLog(log);
+    final saved = ref.read(trackerRepositoryProvider).saveLog(log);
+    ref.read(trackerSyncProvider.notifier).changed((date, item));
+    await saved;
   }
+
+  /// Shows [log], which another phone changed; the chosen day stays.
+  void show(TrackerLog log) => state = TrackerState(
+    period: state.period,
+    log: log,
+    today: state.today,
+    selectedDay: state.selectedDay,
+  );
 }
 
 final trackerControllerProvider =

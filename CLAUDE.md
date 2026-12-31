@@ -175,7 +175,8 @@ parameter; a test keeps it equal to the app's defaults.
 Home layouts (`HomeLayout`, by window size only): compact on short phones
 (<700 high), one column on phones, two columns from 600 wide (wider when the
 system text is larger) up to 1160. The navigation rail becomes a 240-wide
-labelled sidebar from 1200.
+labelled sidebar from 1200. On phones the date and countdown stay in place
+while the rest scrolls (not with large text or in a very low window).
 
 Last 10 nights mode (switch `feature_last10_nights`): from Maghrib on the 20th
 fast to Fajr on the 30th, Home shows a gold card with tonight's number
@@ -295,8 +296,8 @@ through `NotificationService`. A `route` key in the message data (e.g.
 `/timetable`) opens that screen on tap; anything that isn't a screen of this
 app is ignored (`app/router/push_opener.dart`).
 
-Group Khatm (built, not tried on a real Firebase project yet; switch
-`feature_group_khatm` stays off): `/groups` (list, from More and the Khatm
+Group Khatm (built; on in staging, off in prod; switch
+`feature_group_khatm`): `/groups` (list, from More and the Khatm
 planner), `/groups/new`, `/groups/join` (paste a code), `/groups/:id` (progress,
 30-juz grid, my juz, members, invite code, owner's menu) and
 `/groups/:id/settings` (the new-group form again). Looking around creates no
@@ -334,53 +335,78 @@ policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]
 `assetlinks.json` (this Mac's debug key for staging only; add the Play signing
 fingerprint for prod).
 
+Google sign-in and tracker sync (built; on in staging, off in prod; switches
+`feature_google_sign_in` and `feature_tracker_sync`):
+`AuthRepository.signInWithGoogle` links Google to the anonymous account (same
+uid). If that Google account already has an account from another phone, this
+phone moves to it, after deleting its own empty profile; while it is still in
+groups the user must leave them first (`conflict`). Android uses the system's
+account sheet (`GoogleAccountPicker`, `core/platform/google/`), which needs the
+app's SHA-1 in Firebase and a new `google-services.json`; the web uses
+Firebase's pop-up; iOS has no button yet. The email is shown on the account
+screen only, never written to Firestore.
+
+Tracker sync is a switch on the account screen, off until the user turns it on.
+`users/{uid}/tracker/{yyyy-mm}` holds only `ticks: {"09_fast": true}`. The
+phone remembers which ticks changed here (`TrackerSync`, prefs `tracker.sync`);
+those win, the online copy decides the rest (`OnlineTracker.mergeInto`), and an
+online copy it doesn't know (`syncStartedAt` differs) can only add ticks. It
+reads when the app is opened or comes back after 15 minutes and sends single
+ticks 3 seconds after the last one (`DocMerge`, so two phones can't wipe each
+other's). Switching off works for the whole account and deletes the online
+copy; signing out stops only this phone. Somebody who only syncs has a user
+document without `displayName`. Staff can't read the tracker.
+
 Account (`/settings/account`, `AccountScreen`; works with the switch off):
 `AccountDeletionController` leaves every group (`deleteProfile`), deletes the
 profile, then the sign-in; repeating it after a failure finishes the rest. A
 blocked user only leaves the groups; a job must delete that profile. Data on
-the phone stays. Tracker sync must add its documents to `deleteProfile`.
+the phone stays. The online tracker is deleted first
+(`TrackerSyncController.turnOff`). The screen lives in `features/account/`.
 
-Admin panel, part 1 (moderation; not deployed, never tried on a real Firebase
-project): a separate web build of this package, `flutter build web -t
-lib/main_admin_staging.dart` (or `_prod`), with its own startup and router in
-`lib/app/admin/` and `features/admin/`; nothing of it is in the app people
-install. English only, texts in `AdminText` (not in the ARB files). `StaffGate`
-asks for Google sign-in and the `role` claim, which only
-`tool/admin/set_role.py` can give (service account key kept outside the repo;
-`--prod` for prod). Pages: open reports (one card per person or group), one
-case (reset a name, block, reset the group name, delete the group, close the
-reports), users, audit log (owner only, last 50). Users: find one person or
-group by invite link or id, and everyone blocked; each has a page (`/users/:uid`,
-`/users/groups/:id`) that reports and the audit log also lead to. Names can't be
-searched and there is no list of all users: the rules allow that to nobody. Every main
-page shows the signed-in account and its role under the title. Moderators can't
-write names of their own, only the fixed ones in `NeutralNames`, repeated in
-the rules (a test compares them). Every action is one commit with an audit
-entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
-names it; the rules refuse the action otherwise. Lists are read once and on
-"Refresh", not live (free reads). Taking a role away works within an hour
-(the old sign-in token). Before use: turn on Google sign-in, deploy the rules,
-and host the panel on its own Hosting site (the current one serves invites).
+Admin panel, part 1 (moderation; tried on staging, not hosted yet): a separate
+web build of this package, `flutter build web -t lib/main_admin_staging.dart`
+(or `_prod`), with its own startup and router in `lib/app/admin/` and
+`features/admin/`; nothing of it is in the app people install. English only,
+texts in `AdminText` (not in the ARB files). `StaffGate` asks for Google
+sign-in and the `role` claim, which only `tool/admin/set_role.py` can give
+(service account key kept outside the repo; `--prod` for prod). Pages: open
+reports (one card per person or group), one case (reset a name, block, reset
+the group name, delete the group, close the reports), users, audit log (owner
+only, last 50). Users: find one person or group by invite link or id, and
+everyone blocked; each has a page (`/users/:uid`, `/users/groups/:id`) that
+reports and the audit log also lead to. Names can't be searched and there is no
+list of all users: the rules allow that to nobody. Every main page shows the
+signed-in account and its role under the title. Moderators can't write names of
+their own, only the fixed ones in `NeutralNames`, repeated in the rules (a test
+compares them). Every action is one commit with an audit entry in
+`admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that names it;
+the rules refuse the action otherwise. Lists are read once and on "Refresh",
+not live (free reads). Taking a role away works within an hour (the old sign-in
+token). Before use in prod: turn on Google sign-in, deploy the rules, and host
+the panel on its own Hosting site (the current one serves invites). Leave
+Flutter's service worker out of that build: it reloads the panel's windows
+after the first load, which probably blanked the Google sign-in window once.
 
-Feature switches (panel page for the owner, `jobs/`, never run against a real
-Firebase project): the panel queues all switches as one request in
-`admin/switches` (percentage per platform); the job `publish-switches` checks
-it, updates Remote Config, mirrors `feature_group_khatm` (on if anyone has it)
-to `config/flags`, and writes `admin/switchesLive` (live and previous values)
-and an audit entry. A bad request is marked `refused` and the run fails, so
-GitHub emails. `firebase/switches.json` is the one list of switches (tests
-compare the panel with it, the job reads it): add a new feature there and in
-`FeatureSwitch`. Default values stay the app's; the job owns only the switch
-parameters, `emergency_online_off` and the conditions named `switch …`, so
-don't edit those by hand in the console. The report button is published equal
-to Group Khatm. "Stop everything online" writes
-`config/flags.emergency_online_off` straight from the panel: the rules obey at
-once, the app's screens follow at the next publishing. Workflow
-`publish-config.yml`: 8:37 PM daily for both projects, or by hand; set-up steps
-in `jobs/README.md`.
+Feature switches (panel page for the owner, `jobs/`; tried on staging): the
+panel queues all switches as one request in `admin/switches` (percentage per
+platform); the job `publish-switches` checks it, updates Remote Config, mirrors
+`feature_group_khatm` (on if anyone has it) and
+`feature_tracker_sync` to `config/flags`, and writes
+`admin/switchesLive` (live and previous values) and an audit entry. A bad
+request is marked `refused` and the run fails, so GitHub emails.
+`firebase/switches.json` is the one list of switches (tests compare the panel
+with it, the job reads it): add a new feature there and in `FeatureSwitch`.
+Default values stay the app's; the job owns only the switch parameters,
+`emergency_online_off` and the conditions named `switch …`, so don't edit those
+by hand in the console. The report button is published equal to Group Khatm.
+"Stop everything online" writes `config/flags.emergency_online_off` straight
+from the panel: the rules obey at once, the app's screens follow at the next
+publishing. Workflow `publish-config.yml`: 8:37 PM daily for both projects, or
+by hand; set-up steps in `jobs/README.md`.
 
 Prayer-time editor (panel page for owner and reviewers, job
-`publish-prayer-times`; never run against a real Firebase project): one draft
+`publish-prayer-times`; tried on staging): one draft
 at a time in `admin/prayerTimes` with minute offsets per district (±5) and
 1 Ramadan (calculated, or a day around the tabular date: Feb 7–9 in 2027). The
 district page shows calculated, live and new times for any day, in Bangladesh
@@ -399,26 +425,37 @@ announced start also moves the days before and after it (a day late gives
 Sha'ban 30 days), until the end of that Hijri year. To correct a later month
 with `hijri_offset_bd`, set 1 Ramadan back to "calculated" once Ramadan is over.
 
-Messages (panel page for the owner, job `send-push`; never run against a real
-Firebase project): one at a time in `admin/pushQueue`, a Bangla and/or English
-text and one of the screens in `firebase/push_screens.json` (tests compare it
-with `PushScreen` and the app's router). Each text goes to its language topic
-(`lang-bn`, `lang-en`): by country or district isn't possible, and there is no
-"send to my own phone", because the app never gives its token to us; try a
-message in the staging project first. Workflow `send-push.yml` runs at 4:40 PM
-or by hand. The job sends only from 9 AM to 5:30 PM Bangladesh time (GitHub
-may start late; the message then stays queued), phones that are offline until
-7 PM never get it, and a message older than two days is refused. It never
-retries: it marks the message `sending` first, and a run that finds that mark
-reports it instead. Not built: Khatm reminders and "group completed" messages.
+Messages (panel page for the owner, job `send-push`; tried on staging): one at
+a time in `admin/pushQueue`, a Bangla and/or English text and one of the
+screens in `firebase/push_screens.json` (tests compare it with `PushScreen` and
+the app's router). Each text goes to its language topic (`lang-bn`, `lang-en`):
+by country or district isn't possible, and there is no "send to my own phone",
+because the app never gives its token to us; try a message in the staging
+project first. Workflow `send-push.yml` runs at 4:40 PM or by hand. The job
+sends only from 9 AM to 5:30 PM Bangladesh time (GitHub may start late; the
+message then stays queued), phones that are offline until 7 PM never get it,
+and a message older than two days is refused. It never retries: it marks the
+message `sending` first, and a run that finds that mark reports it instead. Not
+built: Khatm reminders and "group completed" messages.
 
-Still to do before switching Group Khatm on: a contact address on the web
-pages, deploy Hosting and the rules (neither is deployed), try it on
-staging. How writes work: create, join, new code and delete
-are batches; removing a member must also replace the invite code; an even
-split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
-whose taker has left counts as free. A refused write may report "maximum of
-1000 expressions": the emulator says that while explaining a refusal.
+Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
+`docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
+`asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
+jobs run from a computer: switches, Group Khatm, reports and blocking, prayer
+times with a second person's approval, messages to one phone (OnePlus, Android
+11) with the app open and closed, and Google sign-in and tracker sync both ways
+between that phone and Chrome. Not tried yet: switching sync off or deleting an
+account that syncs, the workflows on GitHub (no key there), Hosting and invite
+links that open the app, and other phones. Prod has no database, sign-in or
+rules yet.
+
+Still to do before switching Group Khatm on in prod: a contact address on the
+web pages, deploy Hosting, set up prod like staging. How writes work: create,
+join, new code and delete are batches; removing a member must also replace the
+invite code; an even split is three writes (`lastJuz` `1-10`, `11-20`,
+`21-30`); a claimed juz whose taker has left counts as free. A refused write
+may report "maximum of 1000 expressions": the emulator says that while
+explaining a refusal.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
@@ -562,9 +599,10 @@ Rule: whoever creates a prayer-time draft can never approve it.
 ### Firestore model
 
 ```
-users/{uid}                     displayName, provider, blocked, groupIds (≤10),
-                                ownedGroupIds (≤5), syncEnabled
-users/{uid}/tracker/{yyyy-mm}   one doc per month, only if sync is on
+users/{uid}                     displayName (missing for someone who only syncs), provider,
+                                blocked, groupIds (≤10), ownedGroupIds (≤5), syncEnabled,
+                                syncStartedAt (only while sync is on)
+users/{uid}/tracker/{yyyy-mm}   ticks: {"09_fast": true, ...}; only if sync is on
 groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers, status,
                                 round, inviteCode, createdAt, lastJuz (the juz a write changes),
                                 members: {uid: {name, joinedAt, invite: code used}},
@@ -910,3 +948,5 @@ moderation for Group Khatm.
 | 2026-12-30 | Jobs mark a request `publishing` before changing Remote Config, so a withdrawal can't leave the app with values nobody recorded |
 | 2026-12-30 | Messages are sent at most once: a run that stops midway is reported, not repeated; the job itself refuses to send outside 9 AM–5:30 PM Bangladesh time |
 | 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |
+| 2026-12-31 | google_sign_in approved; only its Android part (`google_sign_in_android` 7.2.11, last for Flutter 3.38.6) is used, because the full package loads Google's script for every web visitor |
+| 2026-12-31 | Tracker sync: this phone's own changes win, tick by tick; switching it off deletes the online copy for all phones; an account that only syncs needs no name |

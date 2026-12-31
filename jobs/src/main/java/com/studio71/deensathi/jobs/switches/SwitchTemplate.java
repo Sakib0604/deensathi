@@ -18,6 +18,7 @@ import tools.jackson.databind.node.ObjectNode;
  */
 public class SwitchTemplate {
     static final String GROUP_KHATM = "feature_group_khatm";
+    static final String TRACKER_SYNC = "feature_tracker_sync";
     static final String REPORT_BUTTON = "feature_report_button";
     static final String EMERGENCY = "emergency_online_off";
 

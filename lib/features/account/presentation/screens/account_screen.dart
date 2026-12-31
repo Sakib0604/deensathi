@@ -9,14 +9,18 @@ import 'package:deensathi/core/widgets/app_page.dart';
 import 'package:deensathi/core/widgets/app_sheet.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/async_value_view.dart';
+import 'package:deensathi/features/account/presentation/controllers/account_deletion_controller.dart';
+import 'package:deensathi/features/account/presentation/controllers/google_account_controller.dart';
+import 'package:deensathi/features/account/presentation/widgets/google_account_card.dart';
+import 'package:deensathi/features/account/presentation/widgets/tracker_sync_card.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_profile.dart';
-import 'package:deensathi/features/group_khatm/presentation/controllers/account_deletion_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_account_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The online account and its deletion. Works while Group Khatm is switched
-/// off: people can always take their data away.
+/// The online account: Google sign-in, tracker sync and deletion. Works while
+/// the online features are switched off: people can always take their data
+/// away.
 class AccountScreen extends ConsumerWidget {
   const AccountScreen({super.key});
 
@@ -29,7 +33,14 @@ class AccountScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(groupAccountProvider),
         data: (profile) => ref.watch(hasAccountProvider)
             ? _Account(profile: profile)
-            : AppCard(child: AppText(context.l10n.accountNone)),
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppCard(child: AppText(context.l10n.accountNone)),
+                  const SizedBox(height: AppSpacing.md),
+                  const GoogleAccountCard(),
+                ],
+              ),
       ),
     ],
   );
@@ -63,7 +74,14 @@ class _Account extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpacing.md),
         ],
-        AppText(l10n.accountAbout, color: AppColors.inkMuted),
+        const GoogleAccountCard(),
+        const TrackerSyncCard(),
+        AppText(
+          ref.watch(googleEmailProvider) == null
+              ? l10n.accountAbout
+              : l10n.accountAboutGoogle,
+          color: AppColors.inkMuted,
+        ),
         const SizedBox(height: AppSpacing.lg),
         AppButton.danger(
           label: l10n.accountDelete,

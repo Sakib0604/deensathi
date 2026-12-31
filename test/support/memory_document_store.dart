@@ -14,6 +14,37 @@ class FakeAuthRepository implements AuthRepository {
   int signIns = 0;
 
   @override
+  String? googleEmail;
+
+  @override
+  bool supportsGoogle = true;
+
+  /// The account the chosen Google user already has, if any.
+  String? otherUid;
+
+  @override
+  Future<Result<void>> signInWithGoogle({
+    required Future<Result<void>> Function(String uid) leaveOld,
+  }) async {
+    if (failure case final failure?) return Err(failure);
+    if ((currentUid, otherUid) case (final old?, final _?)) {
+      final left = await leaveOld(old);
+      if (left is Err) return left;
+    }
+    currentUid = otherUid ?? currentUid ?? 'me';
+    googleEmail = 'rafi@example.com';
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> signOut() async {
+    if (failure case final failure?) return Err(failure);
+    currentUid = null;
+    googleEmail = null;
+    return const Ok(null);
+  }
+
+  @override
   Future<Result<String>> signIn() async {
     signIns++;
     if (failure case final failure?) return Err(failure);
@@ -24,6 +55,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<Result<void>> deleteAccount() async {
     if (failure case final failure?) return Err(failure);
     currentUid = null;
+    googleEmail = null;
     return const Ok(null);
   }
 }
@@ -121,6 +153,9 @@ class MemoryDocumentStore implements DocumentStore {
         case DocUpdate(:final path, :final changes):
           final doc = docs[path];
           if (doc == null) throw const AppFailure(FailureType.notFound);
+          changes.forEach((k, v) => _set(doc, k.split('.'), v));
+        case DocMerge(:final path, :final changes):
+          final doc = docs[path] ??= {};
           changes.forEach((k, v) => _set(doc, k.split('.'), v));
         case DocDelete(:final path):
           docs.remove(path);

@@ -29,23 +29,26 @@ abstract final class SwitchesText {
       'Nothing online works until the first publishing, so there is nothing '
       'to stop.';
   static const onlineRunning =
-      'Stops Group Khatm on the server at once. Use it when something is '
-      'wrong.';
+      'Stops Group Khatm and tracker sync on the server at once. Use it when '
+      'something is wrong.';
   static const onlineStopped = 'Everything online is stopped.';
   static const onlineBehind =
       'The app learns this with the next publishing. Until then people see '
       'the old state.';
   static const stop = 'Stop everything online';
   static const stopBody =
-      'Nobody can create or join groups or take juz until you allow it '
-      'again. Leaving a group and deleting an account still work.';
+      'Nobody can create or join groups, take juz or sync the tracker until '
+      'you allow it again. Leaving a group, switching sync off and deleting '
+      'an account still work.';
   static const allow = 'Allow online features';
-  static const allowBody = 'Group Khatm works again for everyone who has it.';
+  static const allowBody =
+      'Group Khatm and tracker sync work again for everyone who has them.';
 
   static const groupKhatmTitle = 'Group Khatm';
   static const groupKhatmBody =
       'Who sees it. The report button comes with it. Someone invited by a '
       "friend can't join until they have it too.";
+  static const trackerSyncSub = 'Needs Google sign-in';
   static const bannerSub = 'Shown in browsers on Android phones';
 
   static String platform(SwitchPlatform p) => switch (p) {
@@ -62,6 +65,8 @@ abstract final class SwitchesText {
     FeatureSwitch.last10Nights => 'Last 10 nights',
     FeatureSwitch.widget => 'Home-screen widget',
     FeatureSwitch.groupKhatm => 'Group Khatm',
+    FeatureSwitch.googleSignIn => 'Google sign-in',
+    FeatureSwitch.trackerSync => 'Tracker sync',
     FeatureSwitch.getAndroidAppBanner => '“Get the Android app” banner',
   };
 

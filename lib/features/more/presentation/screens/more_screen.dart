@@ -82,7 +82,6 @@ class MoreScreen extends ConsumerWidget {
                   padding: EdgeInsets.zero,
                   child: Column(
                     children: [
-                      // TODO(week6): account.
                       if (flags.groupKhatm)
                         AppNavRow(
                           label: l10n.moreGroupKhatm,
@@ -90,7 +89,11 @@ class MoreScreen extends ConsumerWidget {
                           onTap: () => context.push(RoutePaths.groups),
                         ),
                       if (flags.googleSignIn)
-                        AppNavRow(label: l10n.moreAccount, onTap: () {}),
+                        AppNavRow(
+                          label: l10n.moreAccount,
+                          isFirst: !flags.groupKhatm,
+                          onTap: () => context.push(RoutePaths.settingsAccount),
+                        ),
                       AppNavRow(
                         label: l10n.moreSources,
                         isFirst: !flags.groupKhatm && !flags.googleSignIn,
@@ -101,7 +104,11 @@ class MoreScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.md),
                 AppText.caption(
-                  flags.groupKhatm ? l10n.moreFooterOnline : l10n.moreFooter,
+                  switch (flags) {
+                    _ when flags.trackerSync => l10n.moreFooterSync,
+                    _ when flags.groupKhatm => l10n.moreFooterOnline,
+                    _ => l10n.moreFooter,
+                  },
                   color: AppColors.inkMuted,
                   align: TextAlign.center,
                 ),
