@@ -5,17 +5,19 @@ import 'package:deensathi/core/calendar/calendar_providers.dart';
 import 'package:deensathi/core/error/app_failure.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/core/firestore/firestore_document_store.dart';
+import 'package:deensathi/features/account/presentation/controllers/account_deletion_controller.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_input.dart';
 import 'package:deensathi/features/group_khatm/domain/entities/group_khatm.dart';
-import 'package:deensathi/features/group_khatm/presentation/controllers/account_deletion_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_account_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_actions_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_form_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_join_controller.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_providers.dart';
+import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fakes.dart';
 import '../../support/memory_document_store.dart';
 
 FailureType? _error(Result<Object?>? r) => switch (r) {
@@ -37,6 +39,9 @@ void main() {
         authRepositoryProvider.overrideWithValue(auth),
         documentStoreProvider.overrideWithValue(store),
         todayProvider.overrideWithValue(today),
+        trackerRepositoryProvider.overrideWithValue(
+          InMemoryTrackerRepository(),
+        ),
       ],
     );
     addTearDown(container.dispose);

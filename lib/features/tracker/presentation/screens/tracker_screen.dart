@@ -7,6 +7,7 @@ import 'package:deensathi/core/widgets/app_card.dart';
 import 'package:deensathi/core/widgets/app_text.dart';
 import 'package:deensathi/core/widgets/feature_off_view.dart';
 import 'package:deensathi/features/tracker/presentation/controllers/tracker_controller.dart';
+import 'package:deensathi/features/tracker/presentation/controllers/tracker_sync_controller.dart';
 import 'package:deensathi/features/tracker/presentation/widgets/tracker_checklist.dart';
 import 'package:deensathi/features/tracker/presentation/widgets/tracker_day_strip.dart';
 import 'package:deensathi/features/tracker/presentation/widgets/tracker_progress_card.dart';
@@ -14,7 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Ramadan tracker tab: fast, five prayers, taraweeh and Quran reading per
-/// day. Kept on the device only.
+/// day. Kept on the device only, unless the user switches sync on.
 class TrackerScreen extends ConsumerWidget {
   const TrackerScreen({super.key});
 
@@ -24,6 +25,9 @@ class TrackerScreen extends ConsumerWidget {
     if (!enabled) return const FeatureOffView();
 
     final state = ref.watch(trackerControllerProvider);
+    final isSynced = ref.watch(
+      trackerSyncProvider.select((s) => s != TrackerSyncStatus.off),
+    );
     final controller = ref.read(trackerControllerProvider.notifier);
     final l10n = context.l10n;
     final padding = AppSpacing.screen(MediaQuery.sizeOf(context).width);
@@ -46,7 +50,9 @@ class TrackerScreen extends ConsumerWidget {
                   children: [
                     AppText.headline(l10n.tabTracker),
                     AppText.label(
-                      l10n.trackerPrivateNote,
+                      isSynced
+                          ? l10n.trackerSyncedNote
+                          : l10n.trackerPrivateNote,
                       color: AppColors.inkMuted,
                     ),
                   ],

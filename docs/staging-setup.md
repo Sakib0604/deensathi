@@ -179,6 +179,30 @@ FIREBASE_SERVICE_ACCOUNT="$(cat ~/keys/staging-jobs.json)" java -jar jobs/build/
    publish. *Bring back the previous times* only appears from the second
    publishing on, and what it fills in needs sending and approval too.
 
+### Tracker sync
+
+Google sign-in in the **web app** works at once. On **Android** it first needs
+the fingerprint of the key this computer signs the staging app with:
+
+```bash
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android | grep SHA
+```
+
+1. Firebase console › Project settings › Your apps › the Android app › *Add
+   fingerprint*. Add the SHA-1, then the SHA-256.
+2. Download `google-services.json` again and put it in
+   `android/app/src/staging/`. It should now contain `"client_type": 3`.
+3. Upload the rules again (part 3), then build and install the app again.
+4. Owner window › Switches: turn on Google sign-in and Tracker sync, queue and
+   publish as above.
+5. In the app: More › Account & sync › Continue with Google, then Tracker sync.
+   Days can be ticked only in Ramadan. To try it earlier, set the phone's date
+   to a day in Ramadan, and back afterwards; if signing in fails with the wrong
+   date, sign in first.
+6. Do the same in the web app (`flutter run -d chrome -t
+   lib/main_staging.dart`) with the same Google account. Ticks from one appear
+   in the other when it is opened again.
+
 ## 7. A message on a real phone
 
 Messages reach Android only, so the web app won't show one.

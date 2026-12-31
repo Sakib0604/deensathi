@@ -77,9 +77,11 @@ class PlatformSwitches extends StatelessWidget {
           if (!f.isGradual && f.platforms.contains(platform))
             AppSwitchRow(
               label: SwitchesText.feature(f),
-              sub: f == FeatureSwitch.getAndroidAppBanner
-                  ? SwitchesText.bannerSub
-                  : SwitchesText.percent(values.of(f, platform)),
+              sub: switch (f) {
+                FeatureSwitch.getAndroidAppBanner => SwitchesText.bannerSub,
+                FeatureSwitch.trackerSync => SwitchesText.trackerSyncSub,
+                _ => SwitchesText.percent(values.of(f, platform)),
+              },
               value: values.of(f, platform) > 0,
               isFirst: f == FeatureSwitch.values.first,
               onChanged: switch (onEdit) {

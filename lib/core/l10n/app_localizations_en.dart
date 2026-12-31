@@ -1478,7 +1478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNone =>
-      'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you create or join a Group Khatm.';
+      'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you use an online feature such as Group Khatm.';
 
   @override
   String accountGroups(int count, String shown) {
@@ -1504,7 +1504,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleteBody =>
-      'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.';
+      'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. If tracker sync is on, the online copy is deleted too. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.';
 
   @override
   String get accountDeleted => 'Account deleted';
@@ -1516,4 +1516,93 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeleteBlocked =>
       'You are out of all groups. Your account was blocked, so write to us to delete the rest; the address is in the privacy policy.';
+
+  @override
+  String get accountAboutGoogle =>
+      'This account holds your Google email, your Group Khatm name and groups and, if sync is on, your tracker. Nobody in your groups can see the email.';
+
+  @override
+  String get accountGoogleTitle => 'Sign in with Google';
+
+  @override
+  String get accountGoogleBody =>
+      'Keep your groups when you change phones and, if you like, keep the tracker the same on more than one phone.';
+
+  @override
+  String get accountGoogleButton => 'Continue with Google';
+
+  @override
+  String get accountGoogleSignedIn => 'Google account';
+
+  @override
+  String get accountGoogleFailed =>
+      'Sign-in didn\'t work. Check your internet and try again.';
+
+  @override
+  String get accountGoogleConflict =>
+      'This Google account is already used on another phone. Leave the groups on this phone first, then sign in and join them again.';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountSignOutTitle => 'Sign out?';
+
+  @override
+  String get accountSignOutBody =>
+      'This phone no longer shows your groups or syncs the tracker. What is online stays, and comes back when you sign in again. The tracker on this phone stays.';
+
+  @override
+  String get accountSignOutFailed => 'Sign-out didn\'t work. Try again.';
+
+  @override
+  String get trackerSyncTitle => 'Tracker sync';
+
+  @override
+  String get trackerSyncOff => 'Off · saved only on this phone';
+
+  @override
+  String get trackerSyncOn => 'Everything is synced';
+
+  @override
+  String get trackerSyncBusy => 'Syncing…';
+
+  @override
+  String get trackerSyncWaiting =>
+      'Not synced yet; tries again when there is internet';
+
+  @override
+  String get trackerSyncPaused =>
+      'Sync is unavailable now; ticks are kept on this phone';
+
+  @override
+  String get trackerSyncStartTitle => 'Switch on tracker sync?';
+
+  @override
+  String get trackerSyncStartBody =>
+      'The ticks on this phone (fast, prayers, taraweeh, Quran) are saved online in your account. They also appear on any phone where you sign in and switch sync on. No other user of the app can see them.\n\nYou can switch it off at any time; the online copy is then deleted.';
+
+  @override
+  String get trackerSyncStart => 'Switch on';
+
+  @override
+  String get trackerSyncStopTitle => 'Switch off tracker sync?';
+
+  @override
+  String get trackerSyncStopBody =>
+      'Sync stops on all your phones and the online copy is deleted. The ticks on the phones stay.';
+
+  @override
+  String get trackerSyncStop => 'Switch off';
+
+  @override
+  String get trackerSyncFailed =>
+      'That didn\'t work. Check your internet and try again.';
+
+  @override
+  String get trackerSyncedNote => 'Synced with your account';
+
+  @override
+  String get moreFooterSync =>
+      'Ad-free · nothing personal goes online unless you choose it';
 }

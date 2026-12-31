@@ -80,6 +80,8 @@ class FirestoreDocumentStore implements DocumentStore {
               t.set(ref, _encodeMap(data));
             case DocUpdate(:final changes):
               t.update(ref, _encodeMap(changes));
+            case DocMerge(:final changes):
+              t.set(ref, _encodeMap(_nested(changes)), SetOptions(merge: true));
             case DocDelete():
               t.delete(ref);
           }
@@ -88,6 +90,20 @@ class FirestoreDocumentStore implements DocumentStore {
     } on Object catch (e) {
       throw firebaseFailure(e);
     }
+  }
+
+  /// `{'a.b': 1}` as `{'a': {'b': 1}}`: only updates understand dots.
+  static Map<String, Object?> _nested(Map<String, Object?> changes) {
+    final result = <String, Object?>{};
+    for (final MapEntry(:key, :value) in changes.entries) {
+      final path = key.split('.');
+      var node = result;
+      for (final p in path.take(path.length - 1)) {
+        node = (node[p] ??= <String, Object?>{}) as Map<String, Object?>;
+      }
+      node[path.last] = value;
+    }
+    return result;
   }
 
   static Map<String, Object?> _encodeMap(Map<Object?, Object?> map) => {

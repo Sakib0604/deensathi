@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// The server side of Group Khatm (CLAUDE.md, section 7). Everything not
+// The server side of Group Khatm and tracker sync (CLAUDE.md, section 7). Everything not
 // allowed here is denied. Jobs use the Admin SDK, which skips these rules:
 // they archive groups, block users and write config/flags.
 //
@@ -45,6 +45,11 @@ service cloud.firestore {
     function groupKhatmOn() {
       let f = flags();
       return f.feature_group_khatm == true && f.emergency_online_off == false;
+    }
+
+    function trackerSyncOn() {
+      let f = flags();
+      return f.feature_tracker_sync == true && f.emergency_online_off == false;
     }
 
     // Signed in, not blocked, and the feature is on.
@@ -104,8 +109,10 @@ service cloud.firestore {
       function validUser() {
         return after().keys().hasOnly([
             'displayName', 'provider', 'blocked', 'groupIds',
-            'ownedGroupIds', 'syncEnabled'])
-          && isName(after().displayName, maxDisplayName())
+            'ownedGroupIds', 'syncEnabled', 'syncStartedAt'])
+          // Someone who only syncs the tracker has no name.
+          && (!('displayName' in after())
+            || isName(after().displayName, maxDisplayName()))
           && after().provider in ['anonymous', 'google', 'apple']
           && after().syncEnabled is bool
           && after().groupIds is list
@@ -150,6 +157,23 @@ service cloud.firestore {
           && before().ownedGroupIds.hasAll(after().ownedGroupIds);
       }
 
+      function startsSync() {
+        return after().syncEnabled == true
+          && after().syncStartedAt == request.time
+          && trackerSyncOn();
+      }
+      // Stopping always works, also when blocked or switched off.
+      function switchesSync() {
+        return onlyChanges(['syncEnabled', 'syncStartedAt', 'provider'])
+          && ((after().syncEnabled == false
+              && !('syncStartedAt' in after()))
+            || (before().blocked == false && startsSync()));
+      }
+      function leavesSyncAlone() {
+        return !after().diff(before()).affectedKeys()
+          .hasAny(['syncEnabled', 'syncStartedAt']);
+      }
+
       // Blocking also takes the name away; unblocking doesn't bring it back.
       function moderatesUser() {
         return moderates() && (
@@ -170,13 +194,21 @@ service cloud.firestore {
       allow list: if moderates() && resource.data.blocked == true;
       allow update: if moderatesUser();
       allow create: if isSelf()
-        && groupKhatmOn()
         && validUser()
         && after().blocked == false
         && after().groupIds == []
-        && after().ownedGroupIds == [];
+        && after().ownedGroupIds == []
+        && ((after().syncEnabled == false
+            && !('syncStartedAt' in after())
+            && 'displayName' in after()
+            && groupKhatmOn())
+          || startsSync());
       allow update: if isSelf()
         && validUser()
+        && switchesSync();
+      allow update: if isSelf()
+        && validUser()
+        && leavesSyncAlone()
         && after().blocked == before().blocked
         && groupListOk()
         && ownedListOk()
@@ -187,6 +219,34 @@ service cloud.firestore {
       allow delete: if isSelf()
         && before().blocked == false
         && before().groupIds == [];
+
+      // ── The tracker, one document per month, only while sync is on ──────
+      // It shows how someone practises: nobody else reads it, staff neither.
+      match /tracker/{month} {
+        function mayWrite() {
+          let user = get(userPath(uid())).data;
+          return user.syncEnabled == true
+            && user.blocked == false
+            && trackerSyncOn();
+        }
+        // Keys like "09_fast"; keep equal to TrackerItem (a Dart test sends
+        // every one).
+        function validMonth() {
+          let ticks = after().get('ticks', {});
+          let keys = ticks.keys().join(',');
+          return month.matches('^20[0-9]{2}-(0[1-9]|1[0-2])$')
+            && after().keys().hasOnly(['ticks'])
+            && ticks.size() <= 248
+            && ticks.values().hasOnly([true])
+            && (ticks.size() == 0
+              // A key with a comma in it would otherwise pass as two.
+              || (keys.split(',').size() == ticks.size()
+                && keys.matches('^((0[1-9]|[12][0-9]|3[01])_(fast|fajr|dhuhr|asr|maghrib|isha|taraweeh|quran)(,|$))+$')));
+        }
+        allow get, list: if isSelf();
+        allow create, update: if isSelf() && validMonth() && mayWrite();
+        allow delete: if isSelf();
+      }
     }
 
     // ── inviteCodes/{code}: only useful to someone who has the code ───────
