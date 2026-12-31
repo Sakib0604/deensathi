@@ -175,7 +175,8 @@ parameter; a test keeps it equal to the app's defaults.
 Home layouts (`HomeLayout`, by window size only): compact on short phones
 (<700 high), one column on phones, two columns from 600 wide (wider when the
 system text is larger) up to 1160. The navigation rail becomes a 240-wide
-labelled sidebar from 1200.
+labelled sidebar from 1200. On phones the date and countdown stay in place
+while the rest scrolls (not with large text or in a very low window).
 
 Last 10 nights mode (switch `feature_last10_nights`): from Maghrib on the 20th
 fast to Fajr on the 30th, Home shows a gold card with tonight's number

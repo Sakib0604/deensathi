@@ -4,6 +4,7 @@ import 'package:deensathi/core/config/feature_flags.dart';
 import 'package:deensathi/core/config/remote_config_source.dart';
 import 'package:deensathi/core/l10n/app_localizations.dart';
 import 'package:deensathi/features/home/presentation/widgets/countdown_card.dart';
+import 'package:deensathi/features/home/presentation/widgets/home_header.dart';
 import 'package:deensathi/features/home/presentation/widgets/home_layout.dart';
 import 'package:deensathi/features/home/presentation/widgets/last_nights_card.dart';
 import 'package:deensathi/features/home/presentation/widgets/prayer_list_card.dart';
@@ -114,6 +115,39 @@ void main() {
       expect(tester.getBottomLeft(find.text('পরবর্তী')).dy, lessThan(nav));
     });
 
+    for (final size in const [Size(360, 640), Size(390, 844)]) {
+      testWidgets('the date and countdown stay while the rest scrolls, $size', (
+        tester,
+      ) async {
+        await _pump(tester, DateTime(2027, 2, 9, 15), size: size);
+        final header = tester.getRect(find.byType(HomeHeader));
+        final countdown = tester.getRect(find.byType(CountdownCard));
+        final prayers = tester.getTopLeft(find.byType(PrayerListCard)).dy;
+
+        await tester.drag(find.byType(ListView), const Offset(0, -150));
+        await _settle(tester);
+        expect(tester.getRect(find.byType(HomeHeader)), header);
+        expect(tester.getRect(find.byType(CountdownCard)), countdown);
+        expect(
+          tester.getTopLeft(find.byType(PrayerListCard)).dy,
+          lessThan(prayers),
+        );
+      });
+    }
+
+    testWidgets('large text: the countdown scrolls with the rest', (
+      tester,
+    ) async {
+      await _pump(tester, night22, textScale: 2);
+      final before = tester.getTopLeft(find.byType(CountdownCard)).dy;
+      await tester.drag(find.byType(ListView), const Offset(0, -100));
+      await _settle(tester);
+      expect(
+        tester.getTopLeft(find.byType(CountdownCard)).dy,
+        lessThan(before),
+      );
+    });
+
     testWidgets('tablet: countdown and prayers side by side', (tester) async {
       await _pump(tester, night22, size: const Size(800, 1100));
       final countdown = tester.getRect(find.byType(CountdownCard));
@@ -140,6 +174,18 @@ void main() {
           await _pump(tester, DateTime(2026, 11, 29, hour), size: size);
           await tester.scrollUntilVisible(find.text('পরবর্তী'), 100);
           expect(tester.takeException(), isNull, reason: 'at $hour:00');
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    }
+
+    for (final scale in const [1.15, 1.3, 1.5]) {
+      testWidgets('no overflow at text size $scale, 360x640 and 390x844', (
+        tester,
+      ) async {
+        for (final size in const [Size(360, 640), Size(390, 844)]) {
+          await _pump(tester, night22, size: size, textScale: scale);
+          expect(tester.takeException(), isNull, reason: '$size');
           await tester.pumpWidget(const SizedBox());
         }
       });
