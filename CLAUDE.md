@@ -295,8 +295,8 @@ through `NotificationService`. A `route` key in the message data (e.g.
 `/timetable`) opens that screen on tap; anything that isn't a screen of this
 app is ignored (`app/router/push_opener.dart`).
 
-Group Khatm (built, not tried on a real Firebase project yet; switch
-`feature_group_khatm` stays off): `/groups` (list, from More and the Khatm
+Group Khatm (built; on in staging, off in prod; switch
+`feature_group_khatm`): `/groups` (list, from More and the Khatm
 planner), `/groups/new`, `/groups/join` (paste a code), `/groups/:id` (progress,
 30-juz grid, my juz, members, invite code, owner's menu) and
 `/groups/:id/settings` (the new-group form again). Looking around creates no
@@ -340,47 +340,48 @@ profile, then the sign-in; repeating it after a failure finishes the rest. A
 blocked user only leaves the groups; a job must delete that profile. Data on
 the phone stays. Tracker sync must add its documents to `deleteProfile`.
 
-Admin panel, part 1 (moderation; not deployed, never tried on a real Firebase
-project): a separate web build of this package, `flutter build web -t
-lib/main_admin_staging.dart` (or `_prod`), with its own startup and router in
-`lib/app/admin/` and `features/admin/`; nothing of it is in the app people
-install. English only, texts in `AdminText` (not in the ARB files). `StaffGate`
-asks for Google sign-in and the `role` claim, which only
-`tool/admin/set_role.py` can give (service account key kept outside the repo;
-`--prod` for prod). Pages: open reports (one card per person or group), one
-case (reset a name, block, reset the group name, delete the group, close the
-reports), users, audit log (owner only, last 50). Users: find one person or
-group by invite link or id, and everyone blocked; each has a page (`/users/:uid`,
-`/users/groups/:id`) that reports and the audit log also lead to. Names can't be
-searched and there is no list of all users: the rules allow that to nobody. Every main
-page shows the signed-in account and its role under the title. Moderators can't
-write names of their own, only the fixed ones in `NeutralNames`, repeated in
-the rules (a test compares them). Every action is one commit with an audit
-entry in `admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that
-names it; the rules refuse the action otherwise. Lists are read once and on
-"Refresh", not live (free reads). Taking a role away works within an hour
-(the old sign-in token). Before use: turn on Google sign-in, deploy the rules,
-and host the panel on its own Hosting site (the current one serves invites).
+Admin panel, part 1 (moderation; tried on staging, not hosted yet): a separate
+web build of this package, `flutter build web -t lib/main_admin_staging.dart`
+(or `_prod`), with its own startup and router in `lib/app/admin/` and
+`features/admin/`; nothing of it is in the app people install. English only,
+texts in `AdminText` (not in the ARB files). `StaffGate` asks for Google
+sign-in and the `role` claim, which only `tool/admin/set_role.py` can give
+(service account key kept outside the repo; `--prod` for prod). Pages: open
+reports (one card per person or group), one case (reset a name, block, reset
+the group name, delete the group, close the reports), users, audit log (owner
+only, last 50). Users: find one person or group by invite link or id, and
+everyone blocked; each has a page (`/users/:uid`, `/users/groups/:id`) that
+reports and the audit log also lead to. Names can't be searched and there is no
+list of all users: the rules allow that to nobody. Every main page shows the
+signed-in account and its role under the title. Moderators can't write names of
+their own, only the fixed ones in `NeutralNames`, repeated in the rules (a test
+compares them). Every action is one commit with an audit entry in
+`admin/audit/entries/` and a mark in `admin/staff/marks/{uid}` that names it;
+the rules refuse the action otherwise. Lists are read once and on "Refresh",
+not live (free reads). Taking a role away works within an hour (the old sign-in
+token). Before use in prod: turn on Google sign-in, deploy the rules, and host
+the panel on its own Hosting site (the current one serves invites). Leave
+Flutter's service worker out of that build: it reloads the panel's windows
+after the first load, which probably blanked the Google sign-in window once.
 
-Feature switches (panel page for the owner, `jobs/`, never run against a real
-Firebase project): the panel queues all switches as one request in
-`admin/switches` (percentage per platform); the job `publish-switches` checks
-it, updates Remote Config, mirrors `feature_group_khatm` (on if anyone has it)
-to `config/flags`, and writes `admin/switchesLive` (live and previous values)
-and an audit entry. A bad request is marked `refused` and the run fails, so
-GitHub emails. `firebase/switches.json` is the one list of switches (tests
-compare the panel with it, the job reads it): add a new feature there and in
-`FeatureSwitch`. Default values stay the app's; the job owns only the switch
-parameters, `emergency_online_off` and the conditions named `switch …`, so
-don't edit those by hand in the console. The report button is published equal
-to Group Khatm. "Stop everything online" writes
-`config/flags.emergency_online_off` straight from the panel: the rules obey at
-once, the app's screens follow at the next publishing. Workflow
-`publish-config.yml`: 8:37 PM daily for both projects, or by hand; set-up steps
-in `jobs/README.md`.
+Feature switches (panel page for the owner, `jobs/`; tried on staging): the
+panel queues all switches as one request in `admin/switches` (percentage per
+platform); the job `publish-switches` checks it, updates Remote Config, mirrors
+`feature_group_khatm` (on if anyone has it) to `config/flags`, and writes
+`admin/switchesLive` (live and previous values) and an audit entry. A bad
+request is marked `refused` and the run fails, so GitHub emails.
+`firebase/switches.json` is the one list of switches (tests compare the panel
+with it, the job reads it): add a new feature there and in `FeatureSwitch`.
+Default values stay the app's; the job owns only the switch parameters,
+`emergency_online_off` and the conditions named `switch …`, so don't edit those
+by hand in the console. The report button is published equal to Group Khatm.
+"Stop everything online" writes `config/flags.emergency_online_off` straight
+from the panel: the rules obey at once, the app's screens follow at the next
+publishing. Workflow `publish-config.yml`: 8:37 PM daily for both projects, or
+by hand; set-up steps in `jobs/README.md`.
 
 Prayer-time editor (panel page for owner and reviewers, job
-`publish-prayer-times`; never run against a real Firebase project): one draft
+`publish-prayer-times`; tried on staging): one draft
 at a time in `admin/prayerTimes` with minute offsets per district (±5) and
 1 Ramadan (calculated, or a day around the tabular date: Feb 7–9 in 2027). The
 district page shows calculated, live and new times for any day, in Bangladesh
@@ -399,26 +400,35 @@ announced start also moves the days before and after it (a day late gives
 Sha'ban 30 days), until the end of that Hijri year. To correct a later month
 with `hijri_offset_bd`, set 1 Ramadan back to "calculated" once Ramadan is over.
 
-Messages (panel page for the owner, job `send-push`; never run against a real
-Firebase project): one at a time in `admin/pushQueue`, a Bangla and/or English
-text and one of the screens in `firebase/push_screens.json` (tests compare it
-with `PushScreen` and the app's router). Each text goes to its language topic
-(`lang-bn`, `lang-en`): by country or district isn't possible, and there is no
-"send to my own phone", because the app never gives its token to us; try a
-message in the staging project first. Workflow `send-push.yml` runs at 4:40 PM
-or by hand. The job sends only from 9 AM to 5:30 PM Bangladesh time (GitHub
-may start late; the message then stays queued), phones that are offline until
-7 PM never get it, and a message older than two days is refused. It never
-retries: it marks the message `sending` first, and a run that finds that mark
-reports it instead. Not built: Khatm reminders and "group completed" messages.
+Messages (panel page for the owner, job `send-push`; tried on staging): one at
+a time in `admin/pushQueue`, a Bangla and/or English text and one of the
+screens in `firebase/push_screens.json` (tests compare it with `PushScreen` and
+the app's router). Each text goes to its language topic (`lang-bn`, `lang-en`):
+by country or district isn't possible, and there is no "send to my own phone",
+because the app never gives its token to us; try a message in the staging
+project first. Workflow `send-push.yml` runs at 4:40 PM or by hand. The job
+sends only from 9 AM to 5:30 PM Bangladesh time (GitHub may start late; the
+message then stays queued), phones that are offline until 7 PM never get it,
+and a message older than two days is refused. It never retries: it marks the
+message `sending` first, and a run that finds that mark reports it instead. Not
+built: Khatm reminders and "group completed" messages.
 
-Still to do before switching Group Khatm on: a contact address on the web
-pages, deploy Hosting and the rules (neither is deployed), try it on
-staging. How writes work: create, join, new code and delete
-are batches; removing a member must also replace the invite code; an even
-split is three writes (`lastJuz` `1-10`, `11-20`, `21-30`); a claimed juz
-whose taker has left counts as free. A refused write may report "maximum of
-1000 expressions": the emulator says that while explaining a refusal.
+Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
+`docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
+`asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
+jobs run from a computer: switches, Group Khatm, reports and blocking, prayer
+times with a second person's approval, and messages to one phone (OnePlus,
+Android 11) with the app open and closed. Not tried yet: the workflows on
+GitHub (no key there), Hosting and invite links that open the app, and other
+phones. Prod has no database, sign-in or rules yet.
+
+Still to do before switching Group Khatm on in prod: a contact address on the
+web pages, deploy Hosting, set up prod like staging. How writes work: create,
+join, new code and delete are batches; removing a member must also replace the
+invite code; an even split is three writes (`lastJuz` `1-10`, `11-20`,
+`21-30`); a claimed juz whose taker has left counts as free. A refused write
+may report "maximum of 1000 expressions": the emulator says that while
+explaining a refusal.
 
 Shared app state lives in `core/`: `core/location/` (64 bundled districts from
 `assets/data/districts.json`, slug ids such as `dhaka`, `coxs-bazar` — the keys
