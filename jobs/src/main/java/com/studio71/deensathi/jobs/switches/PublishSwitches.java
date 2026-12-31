@@ -124,10 +124,12 @@ public class PublishSwitches {
             writes.add(new Write(REQUEST, Map.of("state", "published"), request.orElseThrow().version()));
             // The rules can't know who is among the 20%, so they allow
             // everyone as soon as anyone has it.
-            var anyone = values.get(SwitchTemplate.GROUP_KHATM).values().stream().anyMatch(n -> n > 0);
             writes.add(new Write(
                     FLAGS,
-                    Map.of(SwitchTemplate.GROUP_KHATM, anyone, SwitchTemplate.EMERGENCY, emergencyOff),
+                    Map.of(
+                            SwitchTemplate.GROUP_KHATM, anyoneHas(SwitchTemplate.GROUP_KHATM, values),
+                            SwitchTemplate.TRACKER_SYNC, anyoneHas(SwitchTemplate.TRACKER_SYNC, values),
+                            SwitchTemplate.EMERGENCY, emergencyOff),
                     flags.map(Doc::version).orElse(null)));
         }
         writes.add(new Write(LIVE, nowLive, live.map(Doc::version).orElse(null)));
@@ -142,6 +144,10 @@ public class PublishSwitches {
                         "at", now),
                 null));
         return writes;
+    }
+
+    private static boolean anyoneHas(String key, Map<String, Map<String, Integer>> values) {
+        return values.get(key).values().stream().anyMatch(n -> n > 0);
     }
 
     private String changes(

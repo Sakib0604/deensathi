@@ -91,7 +91,7 @@ test('an invite code is read by exact code, not by blocked users', async () => {
 
 test('flags, admin and unknown paths are closed', async () => {
   await seed();
-  for (const p of ['config/flags', 'admin/audit', 'users/owner/tracker/2027-02'])
+  for (const p of ['config/flags', 'admin/audit', 'users/bela/tracker/2027-02'])
     assert.equal(await read('owner', p), 'denied', p);
   await denied('owner', update('config/flags', { feature_group_khatm: true }));
 });
@@ -903,6 +903,97 @@ test('a message is withdrawn or replaced only before sending', async () => {
   await setAdmin(PQ, { state: 'sent' });
   await denied(boss, ...withdraw);
   await ok(boss, ...queueing());
+});
+
+// ── Tracker sync ───────────────────────────────────────────────────────────
+
+const syncOn = { syncEnabled: true, syncStartedAt: serverTime };
+const T = 'users/dina/tracker/2027-02';
+const ticks = (...keys) => ({ ticks: Object.fromEntries(keys.map((k) => [k, true])) });
+const seedSync = async (on = true, off = false) => {
+  await seed({}, { ...flags(false, off), feature_tracker_sync: on });
+};
+
+test('sync: only its owner reads or writes the tracker, staff neither', async () => {
+  await seedSync();
+  await denied('dina', set(T, ticks('09_fast'))); // not switched on yet
+  await ok('dina', update('users/dina', syncOn));
+  await ok('dina', set(T, ticks('09_fast', '28_quran')));
+  assert.deepEqual((await read('dina', T)).ticks, { '09_fast': true, '28_quran': true });
+  await ok('dina', update(T, { 'ticks.09_fast': remove, 'ticks.10_isha': true }));
+  await ok('dina', update(T, { 'ticks.10_isha': remove, 'ticks.28_quran': remove }));
+  for (const other of ['bela', null, staff('mod', 'moderator'), staff('boss', 'owner')]) {
+    assert.equal(await read(other, T), 'denied');
+    assert.equal(await read(other, 'users/dina/tracker'), 'denied');
+    await denied(other, set(T, ticks('09_fast')));
+    await denied(other, del(T));
+  }
+  await ok('dina', del(T));
+});
+
+test('sync: only real days and items', async () => {
+  await seedSync();
+  await ok('dina', update('users/dina', syncOn));
+  for (const bad of ['00_fast', '32_fast', '9_fast', '09_other', '09_fast_x', 'x', '09_fast,10_fast']) {
+    await denied('dina', set(T, ticks('09_fast', bad)));
+  }
+  await denied('dina', set(T, { ticks: { '09_fast': false } }));
+  await denied('dina', set(T, { ticks: { '09_fast': 'text' } }));
+  await denied('dina', set(T, { ticks: 'text' }));
+  await denied('dina', set(T, { ...ticks('09_fast'), note: 'x' }));
+  for (const month of ['2027-13', '2027-2', 'notes']) {
+    await denied('dina', set(`users/dina/tracker/${month}`, ticks('09_fast')));
+  }
+});
+
+test('sync: a person without a name, who still needs one for groups', async () => {
+  await seedSync();
+  const { displayName, ...nameless } = user('');
+  await denied('finn', create('users/finn', nameless));
+  await denied('finn', create('users/finn', { ...nameless, syncEnabled: true }));
+  await denied('finn', create('users/finn', { ...nameless, ...syncOn, blocked: true }));
+  await denied('finn', create('users/finn',
+    { ...nameless, syncEnabled: true, syncStartedAt: joined }));
+  await ok('finn', create('users/finn', { ...nameless, ...syncOn, provider: 'google' }));
+  await setAdmin('config/flags', { feature_group_khatm: true });
+  await denied('gita', create('users/gita', nameless));
+  await ok('finn', update('users/finn', { displayName: 'Finn' }));
+});
+
+test('sync: starting needs the switch; stopping and deleting always work', async () => {
+  for (const [on, off] of [[false, false], [true, true]]) {
+    await clear();
+    await seedSync(on, off);
+    await denied('dina', update('users/dina', syncOn));
+    await denied('finn', create('users/finn', user('Finn', syncOn)));
+    await setAdmin('users/dina', { syncEnabled: true, syncStartedAt: joined });
+    assert.equal(await commit(admin, create(T, ticks('09_fast'))), 'ok');
+    await denied('dina', update(T, { 'ticks.10_fast': true }));
+    await ok('dina', update('users/dina', { syncEnabled: false, syncStartedAt: remove }), del(T));
+  }
+});
+
+test('sync: a blocked user can only stop and delete', async () => {
+  await seedSync();
+  await denied('evan', update('users/evan', syncOn));
+  await setAdmin('users/evan', { syncEnabled: true, syncStartedAt: joined });
+  const mine = 'users/evan/tracker/2027-02';
+  await denied('evan', set(mine, ticks('09_fast')));
+  assert.equal(await commit(admin, create(mine, ticks('09_fast'))), 'ok');
+  await ok('evan', update('users/evan', { syncEnabled: false, syncStartedAt: remove }), del(mine));
+});
+
+test('sync: the switch comes alone, with the real time', async () => {
+  await seedSync();
+  await setAdmin('config/flags', { feature_group_khatm: true });
+  await denied('dina', update('users/dina', { syncEnabled: true }));
+  await denied('dina', update('users/dina', { syncEnabled: true, syncStartedAt: joined }));
+  await denied('dina', update('users/dina', { ...syncOn, displayName: 'New' }));
+  await denied('dina', update('users/dina', { ...syncOn, blocked: true }));
+  await denied('dina', update('users/dina', { syncStartedAt: serverTime }));
+  await ok('dina', update('users/dina', syncOn));
+  await denied('dina', update('users/dina', { syncEnabled: false }));
+  await ok('dina', update('users/dina', { displayName: 'New' }));
 });
 
 // ── Keep last ──────────────────────────────────────────────────────────────

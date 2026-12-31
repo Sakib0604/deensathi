@@ -1462,7 +1462,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountNone =>
-      'আপনার কোনো অনলাইন অ্যাকাউন্ট নেই। নামাজের সময়, কুরআন ও ট্র্যাকার ব্যবহার করতে অ্যাকাউন্ট লাগে না। শুধু গ্রুপ খতম বানালে বা যোগ দিলে তৈরি হয়।';
+      'আপনার কোনো অনলাইন অ্যাকাউন্ট নেই। নামাজের সময়, কুরআন ও ট্র্যাকার ব্যবহার করতে অ্যাকাউন্ট লাগে না। শুধু গ্রুপ খতমের মতো অনলাইন সুবিধা ব্যবহার করলে তৈরি হয়।';
 
   @override
   String accountGroups(int count, String shown) {
@@ -1487,7 +1487,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountDeleteBody =>
-      'আপনি সব গ্রুপ থেকে বের হয়ে যাবেন এবং আপনার নাম মুছে যাবে। আপনার পরিচালিত গ্রুপ সবচেয়ে পুরোনো সদস্যের কাছে যাবে; গ্রুপে শুধু আপনি থাকলে সেটি মুছে যাবে। আপনার শেষ করা পারা নাম ছাড়া গ্রুপে গোনা থাকবে। এটি আর ফেরানো যাবে না।\n\nএই ফোনের ট্র্যাকার, বুকমার্ক ও সেটিংস থাকবে।';
+      'আপনি সব গ্রুপ থেকে বের হয়ে যাবেন এবং আপনার নাম মুছে যাবে। আপনার পরিচালিত গ্রুপ সবচেয়ে পুরোনো সদস্যের কাছে যাবে; গ্রুপে শুধু আপনি থাকলে সেটি মুছে যাবে। আপনার শেষ করা পারা নাম ছাড়া গ্রুপে গোনা থাকবে। ট্র্যাকার সিঙ্ক চালু থাকলে অনলাইন কপিও মুছে যাবে। এটি আর ফেরানো যাবে না।\n\nএই ফোনের ট্র্যাকার, বুকমার্ক ও সেটিংস থাকবে।';
 
   @override
   String get accountDeleted => 'অ্যাকাউন্ট মুছে গেছে';
@@ -1499,4 +1499,92 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get accountDeleteBlocked =>
       'আপনি সব গ্রুপ থেকে বের হয়েছেন। অ্যাকাউন্টটি ব্লক করা, তাই বাকিটা মুছতে আমাদের লিখুন; ঠিকানা গোপনীয়তা নীতিতে আছে।';
+
+  @override
+  String get accountAboutGoogle =>
+      'এই অ্যাকাউন্টে থাকে আপনার Google ইমেইল, গ্রুপ খতমের নাম ও গ্রুপ, আর সিঙ্ক চালু থাকলে ট্র্যাকার। ইমেইল গ্রুপের কেউ দেখতে পায় না।';
+
+  @override
+  String get accountGoogleTitle => 'Google দিয়ে সাইন ইন';
+
+  @override
+  String get accountGoogleBody =>
+      'ফোন বদলালেও আপনার গ্রুপ থাকবে, আর চাইলে একাধিক ফোনে ট্র্যাকার মিলিয়ে রাখতে পারবেন।';
+
+  @override
+  String get accountGoogleButton => 'Google দিয়ে এগিয়ে যান';
+
+  @override
+  String get accountGoogleSignedIn => 'Google অ্যাকাউন্ট';
+
+  @override
+  String get accountGoogleFailed =>
+      'সাইন ইন হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get accountGoogleConflict =>
+      'এই Google অ্যাকাউন্ট আগে অন্য ফোনে ব্যবহার হয়েছে। আগে এই ফোনের গ্রুপগুলো ছাড়ুন, তারপর সাইন ইন করে আবার যোগ দিন।';
+
+  @override
+  String get accountSignOut => 'সাইন আউট';
+
+  @override
+  String get accountSignOutTitle => 'সাইন আউট করবেন?';
+
+  @override
+  String get accountSignOutBody =>
+      'এই ফোনে আপনার গ্রুপ দেখা যাবে না, ট্র্যাকারও সিঙ্ক হবে না। অনলাইনের তথ্য থাকবে; আবার সাইন ইন করলে ফিরে পাবেন। এই ফোনের ট্র্যাকার থেকে যাবে।';
+
+  @override
+  String get accountSignOutFailed => 'সাইন আউট হয়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get trackerSyncTitle => 'ট্র্যাকার সিঙ্ক';
+
+  @override
+  String get trackerSyncOff => 'বন্ধ · তথ্য শুধু এই ফোনে';
+
+  @override
+  String get trackerSyncOn => 'সব সিঙ্ক হয়েছে';
+
+  @override
+  String get trackerSyncBusy => 'সিঙ্ক হচ্ছে…';
+
+  @override
+  String get trackerSyncWaiting =>
+      'এখনো সিঙ্ক হয়নি; ইন্টারনেট পেলে আবার চেষ্টা হবে';
+
+  @override
+  String get trackerSyncPaused => 'সিঙ্ক এখন বন্ধ আছে; টিক এই ফোনে জমা হচ্ছে';
+
+  @override
+  String get trackerSyncStartTitle => 'ট্র্যাকার সিঙ্ক চালু করবেন?';
+
+  @override
+  String get trackerSyncStartBody =>
+      'এই ফোনে দেওয়া টিকগুলো (রোজা, নামাজ, তারাবীহ, কুরআন) আপনার অ্যাকাউন্টে অনলাইনে জমা হবে। যে ফোনে সাইন ইন করে সিঙ্ক চালু করবেন, সেখানেও দেখা যাবে। অ্যাপের আর কোনো ব্যবহারকারী তা দেখতে পাবেন না।\n\nযেকোনো সময় বন্ধ করতে পারবেন; তখন অনলাইন কপি মুছে যাবে।';
+
+  @override
+  String get trackerSyncStart => 'চালু করুন';
+
+  @override
+  String get trackerSyncStopTitle => 'ট্র্যাকার সিঙ্ক বন্ধ করবেন?';
+
+  @override
+  String get trackerSyncStopBody =>
+      'আপনার সব ফোনে সিঙ্ক বন্ধ হবে এবং অনলাইন কপি মুছে যাবে। ফোনে দেওয়া টিকগুলো থেকে যাবে।';
+
+  @override
+  String get trackerSyncStop => 'বন্ধ করুন';
+
+  @override
+  String get trackerSyncFailed =>
+      'কাজটি হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get trackerSyncedNote => 'আপনার অ্যাকাউন্টে সিঙ্ক হয়';
+
+  @override
+  String get moreFooterSync =>
+      'বিজ্ঞাপনমুক্ত · আপনি না চাইলে কিছু অনলাইনে যায় না';
 }

@@ -12,7 +12,20 @@
           "package_name": "com.studio71.deensathi.staging"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "794863017725-rhf5gpoi7mtl8p1pqa5p5lfrtlvg1a0e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.studio71.deensathi.staging",
+            "certificate_hash": "a05111f50d4cf9fefc8627453cab18d4ea96ecc7"
+          }
+        },
+        {
+          "client_id": "794863017725-qtpa5j6ra57p7pusf74oceem4o292s4a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD5nhFTI8dNsAm8z5Z2eKNboIw3aT9_mFM"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "794863017725-qtpa5j6ra57p7pusf74oceem4o292s4a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

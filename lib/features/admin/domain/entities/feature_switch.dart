@@ -5,9 +5,8 @@ enum SwitchPlatform { android, web }
 
 /// Every switch the owner can move, equal to `firebase/switches.json`, which
 /// the publishing job reads (a test compares them). Prayer times, reminders
-/// and the Quran reader can't be switched off, so they aren't here; tracker
-/// sync and Google sign-in join when they are built. The report button has no
-/// switch of its own: it always follows Group Khatm.
+/// and the Quran reader can't be switched off, so they aren't here. The report
+/// button has no switch of its own: it always follows Group Khatm.
 enum FeatureSwitch {
   khatmPlanner(FlagKeys.khatmPlanner),
   tracker(FlagKeys.tracker),
@@ -17,6 +16,8 @@ enum FeatureSwitch {
   last10Nights(FlagKeys.last10Nights),
   widget(FlagKeys.widget, platforms: {SwitchPlatform.android}),
   groupKhatm(FlagKeys.groupKhatm, isGradual: true),
+  googleSignIn(FlagKeys.googleSignIn),
+  trackerSync(FlagKeys.trackerSync),
   getAndroidAppBanner(
     FlagKeys.getAndroidAppBanner,
     platforms: {SwitchPlatform.web},

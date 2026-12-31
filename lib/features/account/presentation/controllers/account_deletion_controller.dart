@@ -2,6 +2,7 @@ import 'package:deensathi/core/auth/auth_providers.dart';
 import 'package:deensathi/core/error/result.dart';
 import 'package:deensathi/features/group_khatm/data/group_khatm_providers.dart';
 import 'package:deensathi/features/group_khatm/presentation/controllers/group_account_controller.dart';
+import 'package:deensathi/features/tracker/presentation/controllers/tracker_sync_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Deletes the online account. The state is true while it runs. If it stops
@@ -26,7 +27,9 @@ class AccountDeletionController extends Notifier<bool> {
     final auth = ref.read(authRepositoryProvider);
     final uid = auth.currentUid;
     if (uid == null) return const Ok(null);
-    // The profile first: without the sign-in nobody could delete it.
+    // The data first: without the sign-in nobody could delete it.
+    final stopped = await ref.read(trackerSyncProvider.notifier).turnOff();
+    if (stopped is Err) return stopped;
     final erased = await ref
         .read(groupKhatmRepositoryProvider)
         .deleteProfile(uid);

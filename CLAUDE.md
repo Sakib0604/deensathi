@@ -334,11 +334,34 @@ policy and `/delete-account` (**drafts**: the contact address is marked `[[…]]
 `assetlinks.json` (this Mac's debug key for staging only; add the Play signing
 fingerprint for prod).
 
+Google sign-in and tracker sync (built; on in staging, off in prod; switches
+`feature_google_sign_in` and `feature_tracker_sync`):
+`AuthRepository.signInWithGoogle` links Google to the anonymous account (same
+uid). If that Google account already has an account from another phone, this
+phone moves to it, after deleting its own empty profile; while it is still in
+groups the user must leave them first (`conflict`). Android uses the system's
+account sheet (`GoogleAccountPicker`, `core/platform/google/`), which needs the
+app's SHA-1 in Firebase and a new `google-services.json`; the web uses
+Firebase's pop-up; iOS has no button yet. The email is shown on the account
+screen only, never written to Firestore.
+
+Tracker sync is a switch on the account screen, off until the user turns it on.
+`users/{uid}/tracker/{yyyy-mm}` holds only `ticks: {"09_fast": true}`. The
+phone remembers which ticks changed here (`TrackerSync`, prefs `tracker.sync`);
+those win, the online copy decides the rest (`OnlineTracker.mergeInto`), and an
+online copy it doesn't know (`syncStartedAt` differs) can only add ticks. It
+reads when the app is opened or comes back after 15 minutes and sends single
+ticks 3 seconds after the last one (`DocMerge`, so two phones can't wipe each
+other's). Switching off works for the whole account and deletes the online
+copy; signing out stops only this phone. Somebody who only syncs has a user
+document without `displayName`. Staff can't read the tracker.
+
 Account (`/settings/account`, `AccountScreen`; works with the switch off):
 `AccountDeletionController` leaves every group (`deleteProfile`), deletes the
 profile, then the sign-in; repeating it after a failure finishes the rest. A
 blocked user only leaves the groups; a job must delete that profile. Data on
-the phone stays. Tracker sync must add its documents to `deleteProfile`.
+the phone stays. The online tracker is deleted first
+(`TrackerSyncController.turnOff`). The screen lives in `features/account/`.
 
 Admin panel, part 1 (moderation; tried on staging, not hosted yet): a separate
 web build of this package, `flutter build web -t lib/main_admin_staging.dart`
@@ -367,7 +390,8 @@ after the first load, which probably blanked the Google sign-in window once.
 Feature switches (panel page for the owner, `jobs/`; tried on staging): the
 panel queues all switches as one request in `admin/switches` (percentage per
 platform); the job `publish-switches` checks it, updates Remote Config, mirrors
-`feature_group_khatm` (on if anyone has it) to `config/flags`, and writes
+`feature_group_khatm` (on if anyone has it) and
+`feature_tracker_sync` to `config/flags`, and writes
 `admin/switchesLive` (live and previous values) and an audit entry. A bad
 request is marked `refused` and the run fails, so GitHub emails.
 `firebase/switches.json` is the one list of switches (tests compare the panel
@@ -417,10 +441,12 @@ Staging (`deen-sathi-staging`) has been set up since 2026-12-31 as in
 `docs/staging-setup.md`: Google and anonymous sign-in, Firestore in
 `asia-south1`, the rules, an owner and a reviewer. Tried there by hand with the
 jobs run from a computer: switches, Group Khatm, reports and blocking, prayer
-times with a second person's approval, and messages to one phone (OnePlus,
-Android 11) with the app open and closed. Not tried yet: the workflows on
-GitHub (no key there), Hosting and invite links that open the app, and other
-phones. Prod has no database, sign-in or rules yet.
+times with a second person's approval, messages to one phone (OnePlus, Android
+11) with the app open and closed, and Google sign-in and tracker sync both ways
+between that phone and Chrome. Not tried yet: switching sync off or deleting an
+account that syncs, the workflows on GitHub (no key there), Hosting and invite
+links that open the app, and other phones. Prod has no database, sign-in or
+rules yet.
 
 Still to do before switching Group Khatm on in prod: a contact address on the
 web pages, deploy Hosting, set up prod like staging. How writes work: create,
@@ -572,9 +598,10 @@ Rule: whoever creates a prayer-time draft can never approve it.
 ### Firestore model
 
 ```
-users/{uid}                     displayName, provider, blocked, groupIds (≤10),
-                                ownedGroupIds (≤5), syncEnabled
-users/{uid}/tracker/{yyyy-mm}   one doc per month, only if sync is on
+users/{uid}                     displayName (missing for someone who only syncs), provider,
+                                blocked, groupIds (≤10), ownedGroupIds (≤5), syncEnabled,
+                                syncStartedAt (only while sync is on)
+users/{uid}/tracker/{yyyy-mm}   ticks: {"09_fast": true, ...}; only if sync is on
 groups/{groupId}                name, ownerUid, splitMode, deadline, maxMembers, status,
                                 round, inviteCode, createdAt, lastJuz (the juz a write changes),
                                 members: {uid: {name, joinedAt, invite: code used}},
@@ -920,3 +947,5 @@ moderation for Group Khatm.
 | 2026-12-30 | Jobs mark a request `publishing` before changing Remote Config, so a withdrawal can't leave the app with values nobody recorded |
 | 2026-12-30 | Messages are sent at most once: a run that stops midway is reported, not repeated; the job itself refuses to send outside 9 AM–5:30 PM Bangladesh time |
 | 2026-12-30 | Users page = look up one person or group by invite link or id; no list, count or name search of all users, to keep them private and save reads |
+| 2026-12-31 | google_sign_in approved; only its Android part (`google_sign_in_android` 7.2.11, last for Flutter 3.38.6) is used, because the full package loads Google's script for every web visitor |
+| 2026-12-31 | Tracker sync: this phone's own changes win, tick by tick; switching it off deletes the online copy for all phones; an account that only syncs needs no name |

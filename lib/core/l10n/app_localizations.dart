@@ -2567,7 +2567,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountNone.
   ///
   /// In en, this message translates to:
-  /// **'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you create or join a Group Khatm.'**
+  /// **'You have no online account. Prayer times, the Quran and the tracker don\'t need one. One is made only when you use an online feature such as Group Khatm.'**
   String get accountNone;
 
   /// No description provided for @accountGroups.
@@ -2597,7 +2597,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.'**
+  /// **'You leave all your groups and your name is deleted. Groups you run pass to the longest-standing member; if you are the only member, the group is deleted. Juz you have finished still count for the group, without your name. If tracker sync is on, the online copy is deleted too. This can\'t be undone.\n\nThe tracker, bookmarks and settings on this phone stay.'**
   String get accountDeleteBody;
 
   /// No description provided for @accountDeleted.
@@ -2617,6 +2617,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are out of all groups. Your account was blocked, so write to us to delete the rest; the address is in the privacy policy.'**
   String get accountDeleteBlocked;
+
+  /// No description provided for @accountAboutGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'This account holds your Google email, your Group Khatm name and groups and, if sync is on, your tracker. Nobody in your groups can see the email.'**
+  String get accountAboutGoogle;
+
+  /// No description provided for @accountGoogleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get accountGoogleTitle;
+
+  /// No description provided for @accountGoogleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your groups when you change phones and, if you like, keep the tracker the same on more than one phone.'**
+  String get accountGoogleBody;
+
+  /// No description provided for @accountGoogleButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get accountGoogleButton;
+
+  /// No description provided for @accountGoogleSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google account'**
+  String get accountGoogleSignedIn;
+
+  /// No description provided for @accountGoogleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in didn\'t work. Check your internet and try again.'**
+  String get accountGoogleFailed;
+
+  /// No description provided for @accountGoogleConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google account is already used on another phone. Leave the groups on this phone first, then sign in and join them again.'**
+  String get accountGoogleConflict;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get accountSignOutTitle;
+
+  /// No description provided for @accountSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone no longer shows your groups or syncs the tracker. What is online stays, and comes back when you sign in again. The tracker on this phone stays.'**
+  String get accountSignOutBody;
+
+  /// No description provided for @accountSignOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-out didn\'t work. Try again.'**
+  String get accountSignOutFailed;
+
+  /// No description provided for @trackerSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracker sync'**
+  String get trackerSyncTitle;
+
+  /// No description provided for @trackerSyncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off · saved only on this phone'**
+  String get trackerSyncOff;
+
+  /// No description provided for @trackerSyncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is synced'**
+  String get trackerSyncOn;
+
+  /// No description provided for @trackerSyncBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get trackerSyncBusy;
+
+  /// No description provided for @trackerSyncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet; tries again when there is internet'**
+  String get trackerSyncWaiting;
+
+  /// No description provided for @trackerSyncPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is unavailable now; ticks are kept on this phone'**
+  String get trackerSyncPaused;
+
+  /// No description provided for @trackerSyncStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on tracker sync?'**
+  String get trackerSyncStartTitle;
+
+  /// No description provided for @trackerSyncStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The ticks on this phone (fast, prayers, taraweeh, Quran) are saved online in your account. They also appear on any phone where you sign in and switch sync on. No other user of the app can see them.\n\nYou can switch it off at any time; the online copy is then deleted.'**
+  String get trackerSyncStartBody;
+
+  /// No description provided for @trackerSyncStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get trackerSyncStart;
+
+  /// No description provided for @trackerSyncStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off tracker sync?'**
+  String get trackerSyncStopTitle;
+
+  /// No description provided for @trackerSyncStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync stops on all your phones and the online copy is deleted. The ticks on the phones stay.'**
+  String get trackerSyncStopBody;
+
+  /// No description provided for @trackerSyncStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off'**
+  String get trackerSyncStop;
+
+  /// No description provided for @trackerSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Check your internet and try again.'**
+  String get trackerSyncFailed;
+
+  /// No description provided for @trackerSyncedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced with your account'**
+  String get trackerSyncedNote;
+
+  /// No description provided for @moreFooterSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad-free · nothing personal goes online unless you choose it'**
+  String get moreFooterSync;
 }
 
 class _AppLocalizationsDelegate

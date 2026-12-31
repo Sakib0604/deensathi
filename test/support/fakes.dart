@@ -38,6 +38,7 @@ import 'package:deensathi/features/tasbih/domain/entities/tasbih_state.dart';
 import 'package:deensathi/features/tasbih/domain/repositories/tasbih_repository.dart';
 import 'package:deensathi/features/tracker/data/tracker_providers.dart';
 import 'package:deensathi/features/tracker/domain/entities/tracker_log.dart';
+import 'package:deensathi/features/tracker/domain/entities/tracker_sync.dart';
 import 'package:deensathi/features/tracker/domain/repositories/tracker_repository.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -362,6 +363,17 @@ class InMemoryTrackerRepository implements TrackerRepository {
   @override
   Future<Result<void>> saveLog(TrackerLog next) async {
     log = next;
+    return const Ok(null);
+  }
+
+  TrackerSync sync = const TrackerSync();
+
+  @override
+  Result<TrackerSync> readSync() => Ok(sync);
+
+  @override
+  Future<Result<void>> saveSync(TrackerSync next) async {
+    sync = next;
     return const Ok(null);
   }
 }
